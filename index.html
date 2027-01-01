@@ -49,8 +49,12 @@
     @keyframes flashRed { 0% { background-color: rgba(244, 63, 94, 0.24); } 100% { background-color: transparent; } }
     .flash-up { animation: flashGreen 0.9s ease-out; }
     .flash-down { animation: flashRed 0.9s ease-out; }
-    .tab-btn.active { background-color: #10b981; color: #04130d; font-weight: 700; }
-    .subtab-btn.active { background-color: #10b981; color: #04130d; font-weight: 700; }
+    .tab-btn.active,
+.subtab-btn.active {
+  background-color: #10b981 !important;
+  color: #04130d !important;
+  font-weight: 700 !important;
+}
     .mnav-btn.active { color: #10b981; }
     .sort-th { cursor: pointer; user-select: none; transition: color 0.15s ease; }
     .sort-th:hover, .sort-th.sorted { color: #10b981; }
