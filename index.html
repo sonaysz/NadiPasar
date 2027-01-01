@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07090D" />
   <title>NadiPasar - Semua Pasar, Satu Nadi</title>
-  <meta name="description" content="Portal finansial real-time untuk saham IDX, konglomerasi, top 20 kripto, forex, komoditas, kalender ekonomi, kalkulator BEI, dan berita pasar Indonesia." />
+  <meta name="description" content="Portal finansial real-time untuk saham IDX, konglomerasi, top 20 kripto, forex, komoditas, kalender ekonomi, kalkulator BEI, portofolio, dan berita pasar Indonesia." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sonaysz.github.io/NadiPasar/" />
   <meta property="og:title" content="NadiPasar - Semua Pasar, Satu Nadi" />
@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="NadiPasar - Semua Pasar, Satu Nadi" />
   <meta name="twitter:description" content="Portal finansial real-time untuk pasar Indonesia dan global." />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Cpolyline points='8 33 19 33 26 14 35 50 43 25 49 33 56 33' fill='none' stroke='%2303120c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,11 +51,7 @@
     .flash-up { animation: flashGreen 0.9s ease-out; }
     .flash-down { animation: flashRed 0.9s ease-out; }
     .tab-btn.active,
-.subtab-btn.active {
-  background-color: #10b981 !important;
-  color: #04130d !important;
-  font-weight: 700 !important;
-}
+    .subtab-btn.active { background-color: #10b981 !important; color: #04130d !important; font-weight: 700 !important; }
     .mnav-btn.active { color: #10b981; }
     .sort-th { cursor: pointer; user-select: none; transition: color 0.15s ease; }
     .sort-th:hover, .sort-th.sorted { color: #10b981; }
@@ -66,6 +63,9 @@
   </style>
 </head>
 <body class="bg-[#F4F6F9] text-[#0B0F17] dark:bg-obsidian dark:text-zinc-100 min-h-screen transition-colors font-sans pb-20 md:pb-6">
+
+  <!-- Banner Peringatan Harga -->
+  <div id="alert-toast-wrap" class="fixed top-16 right-3 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
 
   <!-- Top Ticker Tape -->
   <div class="w-full overflow-hidden border-b border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0B0E14] text-[11px] font-mono num">
@@ -112,7 +112,6 @@
       </div>
     </div>
 
-    <!-- Compact Mobile/Tablet Status Bar + Desktop Nav -->
     <div class="lg:hidden border-t border-zinc-200/70 dark:border-white/[0.06] bg-zinc-50/80 dark:bg-[#0A0D13] px-3 py-1 flex items-center justify-between text-[10px]">
       <div class="flex items-center gap-1.5 min-w-0">
         <span id="bei-dot-sm" class="w-1.5 h-1.5 rounded-full bg-zinc-400 shrink-0"></span>
@@ -127,6 +126,7 @@
       <button data-tab="berita" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition">Berita Pasar</button>
       <button data-tab="kalender" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition">Kalender Ekonomi</button>
       <button data-tab="kalkulator" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition">Kalkulator &amp; Alat</button>
+      <button data-tab="portofolio" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition">Portofolio &amp; Alert</button>
     </nav>
   </header>
 
@@ -193,7 +193,6 @@
 
     <!-- TAB: PASAR UTAMA -->
     <section id="tab-pasar" class="tab-panel space-y-3">
-      <!-- Top Gainer & Loser Strip -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
         <div class="surface-card rounded-xl px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
           <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shrink-0">▲ Kenaikan</span>
@@ -205,7 +204,6 @@
         </div>
       </div>
 
-      <!-- Group Heatmap -->
       <div class="surface-card rounded-xl p-3 sm:p-3.5 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -217,7 +215,6 @@
         <div id="group-heatmap-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2"></div>
       </div>
 
-      <!-- Market Table Container -->
       <div class="surface-card rounded-xl shadow-sm overflow-hidden">
         <div class="p-3 sm:p-4 border-b border-zinc-200 dark:border-white/[0.07] space-y-2.5">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
@@ -240,7 +237,7 @@
                 <option value="changePct:desc">Kenaikan Tertinggi → Terendah</option>
                 <option value="changePct:asc">Penurunan Terdalam → Tertinggi</option>
                 <option value="price:desc">Harga Tertinggi → Terendah</option>
-                <option value="price:asc">Harga Terendah → Tertinggi</option>
+                <option value="price:asc">Harga Terendah → Terendah</option>
                 <option value="high:desc">Tertinggi Harian → Terendah</option>
                 <option value="low:asc">Terendah Harian → Tertinggi</option>
                 <option value="name:asc">Nama A → Z</option>
@@ -280,7 +277,7 @@
                 <th data-sort="high" class="sort-th py-3 px-3 text-right">Tertinggi <span class="sort-arrow ml-0.5 opacity-40">⇅</span></th>
                 <th data-sort="low" class="sort-th py-3 px-3 text-right">Terendah <span class="sort-arrow ml-0.5 opacity-40">⇅</span></th>
                 <th class="py-3 px-3 text-right hidden lg:table-cell">Sumber</th>
-                <th class="py-3 px-3 text-center">Grafik</th>
+                <th class="py-3 px-3 text-center">Detail</th>
               </tr>
             </thead>
             <tbody id="market-table-body" class="divide-y divide-zinc-200/80 dark:divide-white/[0.05]"></tbody>
@@ -391,9 +388,19 @@
           </div>
           <div class="rounded-xl p-3.5 border border-zinc-200 dark:border-white/[0.07] bg-zinc-50/70 dark:bg-[#0B0E14] space-y-1.5">
             <div class="font-bold text-sm text-zinc-900 dark:text-zinc-100">Pola Musiman Dividen BEI</div>
-            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              <strong>Maret – Mei:</strong> musim RUPST dan dividen final tahun buku sebelumnya, umumnya dipimpin perbankan Himbara (`BMRI`, `BBRI`, `BBNI`), `BBCA`, serta sektor energi dan tambang.<br />
-              <strong>Oktober – Desember:</strong> periode dividen interim bagi emiten berkinerja kas kuat seperti `ITMG`, `ADRO`, `BBCA`, dan `UNVR`.
+            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed flex flex-wrap items-center gap-1">
+              <span><strong>Maret – Mei:</strong> musim RUPST dan dividen final tahun buku sebelumnya, umumnya dipimpin perbankan Himbara</span>
+              <button type="button" data-open-sym="BMRI.JK" class="div-sym-btn px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">BMRI</button>
+              <button type="button" data-open-sym="BBRI.JK" class="div-sym-btn px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">BBRI</button>
+              <button type="button" data-open-sym="BBNI.JK" class="div-sym-btn px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">BBNI</button>
+              <button type="button" data-open-sym="BBCA.JK" class="div-sym-btn px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">BBCA</button>
+              <span>serta sektor energi dan tambang.</span>
+            </p>
+            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed flex flex-wrap items-center gap-1">
+              <span><strong>Oktober – Desember:</strong> periode dividen interim bagi emiten berkinerja kas kuat seperti</span>
+              <button type="button" data-open-sym="ITMG.JK" class="div-sym-btn px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">ITMG</button>
+              <button type="button" data-open-sym="ADRO.JK" class="div-sym-btn px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">ADRO</button>
+              <button type="button" data-open-sym="UNVR.JK" class="div-sym-btn px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">UNVR</button>.
             </p>
           </div>
         </div>
@@ -408,7 +415,6 @@
         <button data-csub="trading" class="subtab-btn csub-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300">Kurs &amp; Risk/Reward</button>
       </div>
 
-      <!-- Subtab: BEI (Average Down/Up + ARA/ARB) -->
       <div id="calc-bei" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         <div class="surface-card rounded-xl p-4 shadow-sm space-y-3">
           <div>
@@ -452,7 +458,6 @@
         </div>
       </div>
 
-      <!-- Subtab: Dividend Yield -->
       <div id="calc-yield" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         <div class="surface-card rounded-xl p-4 shadow-sm space-y-3">
           <div>
@@ -475,7 +480,6 @@
         </div>
       </div>
 
-      <!-- Subtab: Trading & Kurs -->
       <div id="calc-trading" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         <div class="surface-card rounded-xl p-4 shadow-sm space-y-3">
           <h2 class="font-bold text-base tracking-tight">Konverter USD ↔ IDR Live</h2>
@@ -497,7 +501,79 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB: PORTOFOLIO & ALERT -->
+    <section id="tab-portofolio" class="tab-panel hidden space-y-3.5">
+      <div class="surface-card rounded-xl p-4 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base sm:text-lg tracking-tight">Portofolio Lokal &amp; Cadangan Data</h2>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Tersimpan di browser (localStorage). Saham dihitung per lot (100 lembar), kripto per unit, dan konversi USD memakai kurs live.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="export-json-btn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-elevated border border-zinc-200 dark:border-white/[0.08]">Ekspor JSON</button>
+            <label class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-elevated border border-zinc-200 dark:border-white/[0.08] cursor-pointer">
+              Impor JSON<input id="import-json-input" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <select id="pf-symbol" class="px-2.5 py-2 rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-elevated font-mono"></select>
+          <input id="pf-qty" type="number" step="any" placeholder="Lot (saham) / Unit" class="px-2.5 py-2 rounded-lg font-mono num border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-elevated" />
+          <input id="pf-avg" type="number" step="any" placeholder="Harga beli rata-rata" class="px-2.5 py-2 rounded-lg font-mono num border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-elevated" />
+          <button id="pf-add-btn" type="button" class="px-3 py-2 rounded-lg font-bold bg-emerald-500 text-[#03120c]">+ Simpan Posisi</button>
+        </div>
+
+        <div id="pf-summary" class="text-xs font-mono num flex flex-wrap gap-4 p-3 rounded-lg bg-zinc-50 dark:bg-[#0B0E14] border border-zinc-200/70 dark:border-white/[0.06]"></div>
+        <div id="pf-list" class="divide-y divide-zinc-200/70 dark:divide-white/[0.06] text-xs"></div>
+      </div>
+
+      <div class="surface-card rounded-xl p-4 shadow-sm space-y-3">
+        <div>
+          <h2 class="font-bold text-base tracking-tight">Pengingat Target Harga</h2>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Klik baris aset di tabel Pasar Utama untuk memasang target harga baru.</p>
+        </div>
+        <div id="alerts-list" class="space-y-1.5 text-xs"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- Drawer Detail Aset -->
+  <div id="asset-drawer-backdrop" class="fixed inset-0 z-50 bg-black/60 hidden"></div>
+  <aside id="asset-drawer" class="fixed right-0 top-0 bottom-0 z-50 w-full max-w-sm bg-white dark:bg-[#0E1219] border-l border-zinc-200 dark:border-white/[0.08] p-4 transform translate-x-full transition-transform duration-200 overflow-y-auto space-y-4">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <div id="drw-symbol" class="font-bold text-lg text-zinc-900 dark:text-white">-</div>
+        <div id="drw-desc" class="text-xs text-zinc-500 dark:text-zinc-400">-</div>
+      </div>
+      <button id="drw-close-btn" type="button" class="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-elevated text-xs font-bold">✕</button>
+    </div>
+    <div class="p-3 rounded-xl bg-zinc-50 dark:bg-[#0B0E14] border border-zinc-200/70 dark:border-white/[0.06] space-y-1 font-mono num">
+      <div id="drw-price" class="text-2xl font-bold">-</div>
+      <div id="drw-chg" class="text-xs font-semibold">-</div>
+      <div id="drw-hl" class="text-[11px] text-zinc-500 pt-1">R: - · T: -</div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button id="drw-btn-chart" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-[#03120c]">Buka Grafik</button>
+      <button id="drw-btn-calc" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-elevated border border-zinc-200 dark:border-white/[0.08]">Ke Kalkulator</button>
+    </div>
+    <div class="space-y-2 border-t border-zinc-200 dark:border-white/[0.07] pt-3">
+      <div class="text-xs font-bold">Pasang Pengingat Target Harga</div>
+      <div class="flex gap-2 text-xs">
+        <select id="drw-alert-cond" class="px-2 py-1.5 rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-elevated font-semibold">
+          <option value="gte">≥ Di atas</option>
+          <option value="lte">≤ Di bawah</option>
+        </select>
+        <input id="drw-alert-target" type="number" step="any" placeholder="Target harga" class="flex-1 px-2.5 py-1.5 rounded-lg font-mono num border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-elevated" />
+      </div>
+      <button id="drw-alert-save" type="button" class="w-full py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-500 border border-amber-500/30 hover:bg-amber-500/30">Simpan Pengingat</button>
+    </div>
+    <div class="space-y-2 border-t border-zinc-200 dark:border-white/[0.07] pt-3">
+      <div class="text-xs font-bold">Berita Terkait</div>
+      <div id="drw-news" class="space-y-2 text-xs text-zinc-500">Memuat...</div>
+    </div>
+  </aside>
 
   <footer class="max-w-7xl mx-auto px-4 py-6 text-center text-[11px] text-zinc-500 border-t border-zinc-200 dark:border-white/[0.06] mt-6">
     © 2027 <strong>NadiPasar</strong> — <em>Semua Pasar, Satu Nadi</em> • Kripto: Binance WS • Saham IDX, Forex, Komoditas &amp; Berita: Cloudflare Worker &amp; Yahoo Finance.<br />
@@ -506,26 +582,30 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-zinc-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#0B0E14]/95 backdrop-blur-md pb-safe">
-    <div class="grid grid-cols-5 h-14">
-      <button data-tab="pasar" class="mnav-btn active flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+    <div class="grid grid-cols-6 h-14">
+      <button data-tab="pasar" class="mnav-btn active flex flex-col items-center justify-center gap-0.5 text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
         <span>Pasar</span>
       </button>
-      <button data-tab="grafik" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M9 17V9M13 17V5M17 17v-6"/></svg>
+      <button data-tab="grafik" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M9 17V9M13 17V5M17 17v-6"/></svg>
         <span>Grafik</span>
       </button>
-      <button data-tab="berita" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
+      <button data-tab="berita" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
         <span>Berita</span>
       </button>
-      <button data-tab="kalender" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <button data-tab="kalender" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         <span>Kalender</span>
       </button>
-      <button data-tab="kalkulator" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
+      <button data-tab="kalkulator" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/></svg>
         <span>Alat</span>
+      </button>
+      <button data-tab="portofolio" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        <span>Porto</span>
       </button>
     </div>
   </nav>
@@ -537,9 +617,10 @@
     const WATCHLIST_KEY = "nadipasar_watchlist_v1";
     const SNAPSHOT_KEY = "nadipasar_snapshot_v1";
     const THEME_KEY = "nadipasar_theme_v1";
+    const PF_KEY = "nadipasar_portfolio_v1";
+    const ALERT_KEY = "nadipasar_alerts_v1";
     const NEWS_PAGE_SIZE = 12;
 
-    // Daftar libur BEI 2027 (tambahkan tanggal hari raya keagamaan & cuti bersama sesuai pengumuman resmi BEI)
     const BEI_HOLIDAYS_2027 = {
       "2027-01-01": "Libur Tahun Baru",
       "2027-03-26": "Wafat Yesus Kristus",
@@ -557,11 +638,7 @@
       "Aguan", "Happy Hapsoro", "MNC", "Danantara", "Saratoga",
       "Djarum", "Sinar Mas", "LQ45"
     ];
-    const HEATMAP_GROUPS = [
-      ...GROUP_CHIPS.slice(0, 11),
-      "LQ45",
-      "Kripto"
-    ];
+    const HEATMAP_GROUPS = [...GROUP_CHIPS.slice(0, 11), "LQ45", "Kripto"];
     const QUICK_CHART_IDS = ["BTCUSDT", "ETHUSDT", "^JKSE", "BBCA.JK", "BMRI.JK", "BREN.JK", "ADRO.JK", "IDR=X", "GC=F"];
     const AMBIGUOUS_TICKERS = new Set(["EMAS","BUMI","RAJA","RATU","SINI","WIFI","FAST","MINA","PALM","TRIM","ELSA","ALII","INCO"]);
 
@@ -577,7 +654,7 @@
 
     const MACRO_ASSETS = [
       { id: "IDR=X", name: "USD/IDR", desc: "Dolar AS / Rupiah", category: "FOREX", keywords: "kurs rupiah dollar forex", source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "FX_IDC:USDIDR" },
-      { id: "GC=F", name: "Emas", desc: "Gold Futures (XAU)", category: "COMMODITY", keywords: "gold xau emas komoditas", source: "Yahoo Finance", decimals: 2, prefix: "$", tvSymbol: "TVC:GOLD" },
+      { id: "GC=F", name: "Emas (GC=F)", desc: "Gold Futures (XAU)", category: "COMMODITY", keywords: "gold xau emas komoditas", source: "Yahoo Finance", decimals: 2, prefix: "$", tvSymbol: "TVC:GOLD" },
       { id: "CL=F", name: "Minyak WTI", desc: "Crude Oil WTI Futures", category: "COMMODITY", keywords: "oil crude minyak wti", source: "Yahoo Finance", decimals: 2, prefix: "$", tvSymbol: "TVC:USOIL" }
     ];
 
@@ -696,13 +773,8 @@
       return {
         id: isIndex ? ticker : `${ticker}.JK`,
         name: isIndex ? "IHSG" : `${ticker}.JK`,
-        ticker,
-        desc,
-        category: "STOCK",
-        keywords,
-        source: "Yahoo Finance",
-        decimals: isIndex ? 2 : 0,
-        prefix: isIndex ? "" : "Rp ",
+        ticker, desc, category: "STOCK", keywords, source: "Yahoo Finance",
+        decimals: isIndex ? 2 : 0, prefix: isIndex ? "" : "Rp ",
         tvSymbol: isIndex ? "IDX:COMPOSITE" : `IDX:${ticker}`
       };
     });
@@ -720,30 +792,15 @@
       assetState[a.id] = { ...a, _idx: idx, price: null, prevPrice: null, change: null, changePct: null, high: null, low: null };
     });
 
-    let activeCategory = "ALL";
-    let searchQuery = "";
-    let sortKey = "default";
-    let sortDir = "asc";
-    let wsConnected = false;
-    let workerConnected = false;
-    let isFetchingWorker = false;
-    let isHoveringTable = false;
-    let currentUsdIdr = 16250;
-    let lastMoversRefresh = 0;
-    let lastSnapshotSave = 0;
-
-    let allNewsItems = [];
-    let activeNewsCategory = "ALL";
-    let newsSearchQuery = "";
-    let newsVisibleLimit = NEWS_PAGE_SIZE;
+    let activeCategory = "ALL", searchQuery = "", sortKey = "default", sortDir = "asc";
+    let wsConnected = false, workerConnected = false, isFetchingWorker = false, isHoveringTable = false;
+    let currentUsdIdr = 16250, lastMoversRefresh = 0, lastSnapshotSave = 0;
+    let allNewsItems = [], activeNewsCategory = "ALL", newsSearchQuery = "", newsVisibleLimit = NEWS_PAGE_SIZE;
     const domCache = {};
 
     function safeId(id) { return id.replace(/[^a-zA-Z0-9]/g, "_"); }
     function normText(s) {
-      return (s || "").toLowerCase()
-        .replace(/thohir/g, "tohir")
-        .replace(/anthony/g, "anthoni")
-        .replace(/sinarmas/g, "sinar mas");
+      return (s || "").toLowerCase().replace(/thohir/g, "tohir").replace(/anthony/g, "anthoni").replace(/sinarmas/g, "sinar mas");
     }
     function isDark() { return document.documentElement.classList.contains("dark"); }
 
@@ -761,80 +818,73 @@
       if (meta) meta.setAttribute("content", dark ? "#07090D" : "#F4F6F9");
     }
 
-    function loadWatchlist() {
+    function readJsonStorage(key, fallback) {
       try {
-        const raw = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || "[]");
-        if (Array.isArray(raw)) return new Set(raw.filter((id) => Boolean(assetState[id])));
-      } catch (_) {}
-      return new Set();
+        const parsed = JSON.parse(localStorage.getItem(key) || "null");
+        return parsed ?? fallback;
+      } catch (_) { return fallback; }
     }
-    const watchlist = loadWatchlist();
-    function saveWatchlist() {
-      try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify([...watchlist])); } catch (_) {}
+    function writeJsonStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
     }
+
+    const watchlist = new Set((readJsonStorage(WATCHLIST_KEY, []) || []).filter((id) => Boolean(assetState[id])));
+    let portfolio = (readJsonStorage(PF_KEY, []) || []).filter((p) => p && assetState[p.id]);
+    let priceAlerts = (readJsonStorage(ALERT_KEY, []) || []).filter((a) => a && assetState[a.id]);
+
+    function saveWatchlist() { writeJsonStorage(WATCHLIST_KEY, [...watchlist]); }
+    function savePortfolio() { writeJsonStorage(PF_KEY, portfolio); }
+    function saveAlerts() { writeJsonStorage(ALERT_KEY, priceAlerts); }
 
     function saveSnapshot(force = false) {
       const now = Date.now();
       if (!force && now - lastSnapshotSave < 12000) return;
       lastSnapshotSave = now;
-      try {
-        const items = {};
-        ALL_ASSETS.forEach((a) => {
-          const s = assetState[a.id];
-          if (s.price != null) items[a.id] = [s.price, s.changePct, s.high, s.low, s.change];
-        });
-        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ ts: now, items }));
-      } catch (_) {}
+      const items = {};
+      ALL_ASSETS.forEach((a) => {
+        const s = assetState[a.id];
+        if (s.price != null) items[a.id] = [s.price, s.changePct, s.high, s.low, s.change];
+      });
+      writeJsonStorage(SNAPSHOT_KEY, { ts: now, items });
     }
 
     function loadSnapshot() {
-      try {
-        const snap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "null");
-        if (!snap || !snap.items) return;
-        let restored = 0;
-        Object.entries(snap.items).forEach(([id, vals]) => {
-          if (!assetState[id] || !Array.isArray(vals)) return;
-          updateAssetDOM(id, vals[0], vals[1], vals[2], vals[3], vals[4], true);
-          restored++;
-        });
-        if (restored > 0) {
-          const syncEl = document.getElementById("last-worker-sync");
-          const tStr = new Date(snap.ts).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-          if (syncEl) syncEl.textContent = `Snapshot tersimpan (${tStr}) · memperbarui data langsung...`;
-          renderHeatmap();
-          renderTopMovers();
-        }
-      } catch (_) {}
+      const snap = readJsonStorage(SNAPSHOT_KEY, null);
+      if (!snap || !snap.items) return;
+      let restored = 0;
+      Object.entries(snap.items).forEach(([id, vals]) => {
+        if (!assetState[id] || !Array.isArray(vals)) return;
+        updateAssetDOM(id, vals[0], vals[1], vals[2], vals[3], vals[4], true);
+        restored++;
+      });
+      if (restored > 0) {
+        const syncEl = document.getElementById("last-worker-sync");
+        const tStr = new Date(snap.ts).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        if (syncEl) syncEl.textContent = `Snapshot tersimpan (${tStr}) · memperbarui data langsung...`;
+        renderHeatmap(); renderTopMovers(); renderPortfolio();
+      }
     }
 
     function formatPrice(asset, value) {
       if (value == null || !Number.isFinite(Number(value))) return "-";
       const locale = asset.prefix === "Rp " || asset.id === "^JKSE" ? "id-ID" : "en-US";
-      return asset.prefix + Number(value).toLocaleString(locale, {
-        minimumFractionDigits: asset.decimals,
-        maximumFractionDigits: asset.decimals
-      });
+      return asset.prefix + Number(value).toLocaleString(locale, { minimumFractionDigits: asset.decimals, maximumFractionDigits: asset.decimals });
     }
     function formatSignedDelta(asset, delta) {
       if (delta == null || !Number.isFinite(Number(delta))) return "-";
-      const sign = delta > 0 ? "+" : delta < 0 ? "-" : "";
-      return `${sign}${formatPrice(asset, Math.abs(delta))}`;
+      return `${delta > 0 ? "+" : delta < 0 ? "-" : ""}${formatPrice(asset, Math.abs(delta))}`;
     }
     function triggerFlash(el, newPrice, oldPrice) {
       if (!el || oldPrice == null || newPrice == null || newPrice === oldPrice) return;
-      el.classList.remove("flash-up", "flash-down");
-      void el.offsetWidth;
+      el.classList.remove("flash-up", "flash-down"); void el.offsetWidth;
       el.classList.add(newPrice > oldPrice ? "flash-up" : "flash-down");
     }
 
     function updateStatusBadge() {
-      const dot = document.getElementById("status-dot");
-      const text = document.getElementById("status-text");
+      const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
       if (wsConnected || workerConnected) {
         dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse";
-        const parts = [];
-        if (wsConnected) parts.push("WS");
-        if (workerConnected) parts.push("Worker");
+        const parts = []; if (wsConnected) parts.push("WS"); if (workerConnected) parts.push("Worker");
         text.textContent = `Live · ${parts.join("+")}`;
       } else {
         dot.className = "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500 animate-pulse";
@@ -845,62 +895,30 @@
     function updateBeiStatus() {
       const now = new Date();
       const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Jakarta",
-        year: "numeric", month: "2-digit", day: "2-digit",
+        timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
         weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
       }).formatToParts(now);
-      const map = {};
-      parts.forEach((p) => { map[p.type] = p.value; });
-      let hour = parseInt(map.hour, 10);
-      if (hour === 24) hour = 0;
-      const minute = parseInt(map.minute, 10);
-      const second = String(map.second).padStart(2, "0");
-      const dateKey = `${map.year}-${map.month}-${map.day}`;
-      const weekday = map.weekday;
-      const mins = hour * 60 + minute;
+      const map = {}; parts.forEach((p) => { map[p.type] = p.value; });
+      let hour = parseInt(map.hour, 10); if (hour === 24) hour = 0;
+      const minute = parseInt(map.minute, 10), second = String(map.second).padStart(2, "0");
+      const dateKey = `${map.year}-${map.month}-${map.day}`, weekday = map.weekday, mins = hour * 60 + minute;
 
-      let label = "BEI Tutup";
-      let dotLg = "w-2 h-2 rounded-full bg-rose-500";
-      let dotSm = "w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0";
-
+      let label = "BEI Tutup", dotLg = "w-2 h-2 rounded-full bg-rose-500", dotSm = "w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0";
       const holidayName = BEI_HOLIDAYS_2027[dateKey];
-      if (holidayName) {
-        label = `BEI Tutup · ${holidayName}`;
-      } else if (weekday === "Sat" || weekday === "Sun") {
-        label = "BEI Tutup · Akhir Pekan";
-      } else if (mins >= 525 && mins < 540) {
-        label = "BEI Pra-Pembukaan";
-        dotLg = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        dotSm = "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0";
-      } else {
-        const s1End = weekday === "Fri" ? 690 : 720;
-        const s2Start = weekday === "Fri" ? 840 : 810;
-        if (mins >= 540 && mins < s1End) {
-          label = "BEI Buka · Sesi I";
-          dotLg = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-          dotSm = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0";
-        } else if (mins >= s1End && mins < s2Start) {
-          label = "BEI Istirahat Siang";
-          dotLg = "w-2 h-2 rounded-full bg-amber-400";
-          dotSm = "w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0";
-        } else if (mins >= s2Start && mins < 950) {
-          label = "BEI Buka · Sesi II";
-          dotLg = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
-          dotSm = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0";
-        } else if (mins >= 950 && mins <= 975) {
-          label = mins < 960 ? "BEI Pra-Penutupan" : "BEI Pasca-Penutupan";
-          dotLg = "w-2 h-2 rounded-full bg-amber-400";
-          dotSm = "w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0";
-        }
+      if (holidayName) label = `BEI Tutup · ${holidayName}`;
+      else if (weekday === "Sat" || weekday === "Sun") label = "BEI Tutup · Akhir Pekan";
+      else if (mins >= 525 && mins < 540) { label = "BEI Pra-Pembukaan"; dotLg = "w-2 h-2 rounded-full bg-amber-400 animate-pulse"; dotSm = "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0"; }
+      else {
+        const s1End = weekday === "Fri" ? 690 : 720, s2Start = weekday === "Fri" ? 840 : 810;
+        if (mins >= 540 && mins < s1End) { label = "BEI Buka · Sesi I"; dotLg = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"; dotSm = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"; }
+        else if (mins >= s1End && mins < s2Start) { label = "BEI Istirahat Siang"; dotLg = "w-2 h-2 rounded-full bg-amber-400"; dotSm = "w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"; }
+        else if (mins >= s2Start && mins < 950) { label = "BEI Buka · Sesi II"; dotLg = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse"; dotSm = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"; }
+        else if (mins >= 950 && mins <= 975) { label = mins < 960 ? "BEI Pra-Penutupan" : "BEI Pasca-Penutupan"; dotLg = "w-2 h-2 rounded-full bg-amber-400"; dotSm = "w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"; }
       }
-
-      const hh = String(hour).padStart(2, "0");
-      const mm = String(minute).padStart(2, "0");
-      document.getElementById("bei-dot-lg").className = dotLg;
-      document.getElementById("bei-label-lg").textContent = label;
+      const hh = String(hour).padStart(2, "0"), mm = String(minute).padStart(2, "0");
+      document.getElementById("bei-dot-lg").className = dotLg; document.getElementById("bei-label-lg").textContent = label;
       document.getElementById("wib-clock-lg").textContent = `${hh}:${mm}:${second} WIB`;
-      document.getElementById("bei-dot-sm").className = dotSm;
-      document.getElementById("bei-label-sm").textContent = label;
+      document.getElementById("bei-dot-sm").className = dotSm; document.getElementById("bei-label-sm").textContent = label;
       document.getElementById("wib-clock-sm").textContent = `Kripto 24/7 · ${hh}:${mm} WIB`;
     }
 
@@ -916,20 +934,12 @@
     }
 
     function filterByGroupChip(groupName) {
-      if (groupName === "Kripto") {
-        searchQuery = "";
-        activeCategory = activeCategory === "CRYPTO" ? "ALL" : "CRYPTO";
-      } else if (normText(searchQuery) === normText(groupName)) {
-        searchQuery = "";
-      } else {
-        searchQuery = groupName;
-        activeCategory = "STOCK";
-      }
+      if (groupName === "Kripto") { searchQuery = ""; activeCategory = activeCategory === "CRYPTO" ? "ALL" : "CRYPTO"; }
+      else if (normText(searchQuery) === normText(groupName)) searchQuery = "";
+      else { searchQuery = groupName; activeCategory = "STOCK"; }
       document.getElementById("search-input").value = searchQuery;
       document.getElementById("clear-search-btn").classList.toggle("hidden", !searchQuery);
-      syncCategoryButtons();
-      syncGroupChips();
-      applyFiltersAndSort();
+      syncCategoryButtons(); syncGroupChips(); applyFiltersAndSort();
     }
 
     function initGroupChips() {
@@ -937,7 +947,6 @@
       wrap.innerHTML = GROUP_CHIPS.map((g) => `<button type="button" data-group="${g}" class="group-chip px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50 transition">${g}</button>`).join("");
       wrap.querySelectorAll(".group-chip").forEach((btn) => btn.addEventListener("click", () => filterByGroupChip(btn.dataset.group)));
     }
-
     function syncGroupChips() {
       const q = normText(searchQuery.trim());
       document.querySelectorAll(".group-chip").forEach((btn) => {
@@ -947,7 +956,6 @@
           : "group-chip px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50 transition";
       });
     }
-
     function syncCategoryButtons() {
       document.querySelectorAll(".cat-btn").forEach((b) => {
         const active = b.dataset.cat === activeCategory;
@@ -960,14 +968,13 @@
     function renderHeatmap() {
       const grid = document.getElementById("group-heatmap-grid");
       if (!grid || grid.classList.contains("hidden")) return;
-      const cards = HEATMAP_GROUPS.map((group) => {
+      grid.innerHTML = HEATMAP_GROUPS.map((group) => {
         const members = group === "Kripto"
           ? ALL_ASSETS.filter((a) => a.category === "CRYPTO")
           : ALL_ASSETS.filter((a) => a.category === "STOCK" && normText(`${a.name} ${a.desc} ${a.keywords}`).includes(normText(group)));
         const withData = members.map((m) => assetState[m.id]).filter((s) => s.changePct != null && Number.isFinite(s.changePct));
         const avg = withData.length ? withData.reduce((acc, s) => acc + s.changePct, 0) / withData.length : null;
         const leader = withData.length ? [...withData].sort((a, b) => b.changePct - a.changePct)[0] : null;
-
         let tone = "bg-zinc-100 dark:bg-elevated border-zinc-200 dark:border-white/[0.07] text-zinc-500";
         if (avg != null) {
           if (avg >= 1.5) tone = "bg-emerald-500/25 border-emerald-500/50 text-emerald-800 dark:text-emerald-200";
@@ -975,21 +982,13 @@
           else if (avg <= -1.5) tone = "bg-rose-500/25 border-rose-500/50 text-rose-800 dark:text-rose-200";
           else if (avg < -0.05) tone = "bg-rose-500/12 border-rose-500/30 text-rose-700 dark:text-rose-300";
         }
-        const avgStr = avg != null ? `${avg >= 0 ? "+" : ""}${avg.toFixed(2)}%` : "-";
-        const leadStr = leader ? `${leader.name.replace(".JK","").replace("/USDT","")} ${leader.changePct >= 0 ? "+" : ""}${leader.changePct.toFixed(1)}%` : `${withData.length}/${members.length}`;
         return `<button type="button" data-hgroup="${group}" class="hmap-tile text-left rounded-lg px-2.5 py-2 border transition hover:scale-[1.02] ${tone}">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-[11px] font-bold truncate">${group}</span>
-            <span class="text-[9px] font-mono opacity-75">${withData.length}/${members.length}</span>
-          </div>
-          <div class="text-sm font-mono font-bold num mt-0.5">${avgStr}</div>
-          <div class="text-[9px] font-mono num opacity-80 truncate mt-0.5">${leadStr}</div>
+          <div class="flex items-center justify-between gap-1"><span class="text-[11px] font-bold truncate">${group}</span><span class="text-[9px] font-mono opacity-75">${withData.length}/${members.length}</span></div>
+          <div class="text-sm font-mono font-bold num mt-0.5">${avg != null ? `${avg >= 0 ? "+" : ""}${avg.toFixed(2)}%` : "-"}</div>
+          <div class="text-[9px] font-mono num opacity-80 truncate mt-0.5">${leader ? `${leader.name.replace(".JK","").replace("/USDT","")} ${leader.changePct >= 0 ? "+" : ""}${leader.changePct.toFixed(1)}%` : `${withData.length}/${members.length}`}</div>
         </button>`;
-      });
-      grid.innerHTML = cards.join("");
-      grid.querySelectorAll(".hmap-tile").forEach((btn) => {
-        btn.addEventListener("click", () => filterByGroupChip(btn.dataset.hgroup));
-      });
+      }).join("");
+      grid.querySelectorAll(".hmap-tile").forEach((btn) => btn.addEventListener("click", () => filterByGroupChip(btn.dataset.hgroup)));
     }
 
     function initTickerTape() {
@@ -1004,20 +1003,15 @@
     }
 
     function initMarketLists() {
-      const tbody = document.getElementById("market-table-body");
-      const mlist = document.getElementById("mobile-market-list");
-      const rowHtml = [];
-      const cardHtml = [];
-
+      const tbody = document.getElementById("market-table-body"), mlist = document.getElementById("mobile-market-list");
+      const rowHtml = [], cardHtml = [];
       ALL_ASSETS.forEach((a) => {
-        const sid = safeId(a.id);
-        const catLabel = CATEGORY_LABELS[a.category] || a.category;
-        const starred = watchlist.has(a.id);
-        const starText = starred ? "★" : "☆";
+        const sid = safeId(a.id), catLabel = CATEGORY_LABELS[a.category] || a.category;
+        const starred = watchlist.has(a.id), starText = starred ? "★" : "☆";
         const starClass = starred ? "text-amber-400" : "text-zinc-400 hover:text-amber-400";
         const pinClass = starred ? "border-l-2 border-l-amber-400" : "";
 
-        rowHtml.push(`<tr id="row-${sid}" class="hover:bg-zinc-50 dark:hover:bg-elevated/80 transition ${pinClass}">
+        rowHtml.push(`<tr id="row-${sid}" data-drawer-id="${a.id}" class="hover:bg-zinc-50 dark:hover:bg-elevated/80 transition cursor-pointer ${pinClass}">
           <td class="py-2.5 pl-4 pr-1 text-center"><button type="button" data-star-id="${a.id}" id="star-d-${sid}" aria-label="Pantau ${a.name}" class="star-btn text-base leading-none ${starClass} transition">${starText}</button></td>
           <td class="py-2.5 px-3 max-w-[260px]"><div class="font-bold text-zinc-900 dark:text-white text-[13px]">${a.name}</div><div class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">${a.desc}</div></td>
           <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300 border border-zinc-200/60 dark:border-white/[0.06]">${catLabel}</span></td>
@@ -1029,7 +1023,7 @@
           <td class="py-2.5 px-3 text-center"><button type="button" data-chart-id="${a.id}" class="open-chart-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500 hover:text-[#03120c] transition">Grafik</button></td>
         </tr>`);
 
-        cardHtml.push(`<div id="mcard-${sid}" data-chart-id="${a.id}" class="mcard-item px-3 py-3 flex items-center justify-between gap-2.5 active:bg-zinc-100 dark:active:bg-elevated transition cursor-pointer ${pinClass}">
+        cardHtml.push(`<div id="mcard-${sid}" data-drawer-id="${a.id}" class="mcard-item px-3 py-3 flex items-center justify-between gap-2.5 active:bg-zinc-100 dark:active:bg-elevated transition cursor-pointer ${pinClass}">
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
             <button type="button" data-star-id="${a.id}" id="star-m-${sid}" aria-label="Pantau ${a.name}" class="star-btn text-lg leading-none p-1 shrink-0 ${starClass}">${starText}</button>
             <div class="min-w-0 flex-1">
@@ -1045,64 +1039,41 @@
         </div>`);
       });
 
-      tbody.innerHTML = rowHtml.join("");
-      mlist.innerHTML = cardHtml.join("");
-
+      tbody.innerHTML = rowHtml.join(""); mlist.innerHTML = cardHtml.join("");
       ALL_ASSETS.forEach((a) => {
         const sid = safeId(a.id);
         domCache[a.id] = {
-          row: document.getElementById(`row-${sid}`),
-          mcard: document.getElementById(`mcard-${sid}`),
-          price: document.getElementById(`price-${sid}`),
-          chg: document.getElementById(`chg-${sid}`),
-          high: document.getElementById(`high-${sid}`),
-          low: document.getElementById(`low-${sid}`),
-          mprice: document.getElementById(`mprice-${sid}`),
-          mchg: document.getElementById(`mchg-${sid}`),
-          mhl: document.getElementById(`mhl-${sid}`),
-          starD: document.getElementById(`star-d-${sid}`),
-          starM: document.getElementById(`star-m-${sid}`),
-          cardPrice: document.getElementById(`card-price-${sid}`),
-          cardChg: document.getElementById(`card-chg-${sid}`),
-          cardDelta: document.getElementById(`card-delta-${sid}`),
-          cardBar: document.getElementById(`card-bar-${sid}`),
-          cardRange: document.getElementById(`card-range-${sid}`),
+          row: document.getElementById(`row-${sid}`), mcard: document.getElementById(`mcard-${sid}`),
+          price: document.getElementById(`price-${sid}`), chg: document.getElementById(`chg-${sid}`),
+          high: document.getElementById(`high-${sid}`), low: document.getElementById(`low-${sid}`),
+          mprice: document.getElementById(`mprice-${sid}`), mchg: document.getElementById(`mchg-${sid}`),
+          mhl: document.getElementById(`mhl-${sid}`), starD: document.getElementById(`star-d-${sid}`),
+          starM: document.getElementById(`star-m-${sid}`), cardPrice: document.getElementById(`card-price-${sid}`),
+          cardChg: document.getElementById(`card-chg-${sid}`), cardDelta: document.getElementById(`card-delta-${sid}`),
+          cardBar: document.getElementById(`card-bar-${sid}`), cardRange: document.getElementById(`card-range-${sid}`),
           cardBox: document.getElementById(`card-${sid}`),
-          tprices: document.querySelectorAll(`[data-tprice="${sid}"]`),
-          tchgs: document.querySelectorAll(`[data-tchg="${sid}"]`),
+          tprices: document.querySelectorAll(`[data-tprice="${sid}"]`), tchgs: document.querySelectorAll(`[data-tchg="${sid}"]`),
         };
       });
 
-      document.querySelectorAll(".open-chart-btn").forEach((b) => b.addEventListener("click", () => openChartForAsset(b.dataset.chartId)));
-      document.querySelectorAll(".mcard-item").forEach((c) => c.addEventListener("click", () => openChartForAsset(c.dataset.chartId)));
+      document.querySelectorAll(".open-chart-btn").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openChartForAsset(b.dataset.chartId); }));
+      document.querySelectorAll("tr[data-drawer-id], .mcard-item[data-drawer-id]").forEach((el) => el.addEventListener("click", () => openAssetDrawer(el.dataset.drawerId)));
       document.querySelectorAll(".star-btn").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleWatchlist(b.dataset.starId); }));
       tbody.addEventListener("mouseenter", () => { isHoveringTable = true; });
       tbody.addEventListener("mouseleave", () => { isHoveringTable = false; });
 
-      updateCategoryCounts();
-      syncSortUI();
-      applyFiltersAndSort();
+      updateCategoryCounts(); syncSortUI(); applyFiltersAndSort();
     }
 
     function toggleWatchlist(id) {
       if (!assetState[id]) return;
       const d = domCache[id];
-      if (watchlist.has(id)) watchlist.delete(id);
-      else watchlist.add(id);
+      if (watchlist.has(id)) watchlist.delete(id); else watchlist.add(id);
       saveWatchlist();
       const starred = watchlist.has(id);
       if (d) {
-        [d.starD, d.starM].forEach((el) => {
-          if (!el) return;
-          el.textContent = starred ? "★" : "☆";
-          el.classList.toggle("text-amber-400", starred);
-          el.classList.toggle("text-zinc-400", !starred);
-        });
-        [d.row, d.mcard].forEach((el) => {
-          if (!el) return;
-          el.classList.toggle("border-l-2", starred);
-          el.classList.toggle("border-l-amber-400", starred);
-        });
+        [d.starD, d.starM].forEach((el) => { if (!el) return; el.textContent = starred ? "★" : "☆"; el.classList.toggle("text-amber-400", starred); el.classList.toggle("text-zinc-400", !starred); });
+        [d.row, d.mcard].forEach((el) => { if (!el) return; el.classList.toggle("border-l-2", starred); el.classList.toggle("border-l-amber-400", starred); });
       }
       updateCategoryCounts();
       if (activeCategory === "WATCHLIST" || sortKey === "default") applyFiltersAndSort();
@@ -1110,136 +1081,82 @@
 
     function getSortedAssets() {
       const list = [...ALL_ASSETS].map((a) => assetState[a.id]);
-      if (sortKey === "default") {
-        list.sort((a, b) => {
-          const wa = watchlist.has(a.id) ? 0 : 1;
-          const wb = watchlist.has(b.id) ? 0 : 1;
-          return wa !== wb ? wa - wb : a._idx - b._idx;
-        });
-        return list;
-      }
-      list.sort((a, b) => {
+      if (sortKey === "default") return list.sort((a, b) => (watchlist.has(a.id) ? 0 : 1) - (watchlist.has(b.id) ? 0 : 1) || a._idx - b._idx);
+      return list.sort((a, b) => {
         const va = a[sortKey], vb = b[sortKey];
         if (sortKey === "name" || sortKey === "category") {
-          const sa = sortKey === "category" ? (CATEGORY_LABELS[va] || va) : va;
-          const sb = sortKey === "category" ? (CATEGORY_LABELS[vb] || vb) : vb;
+          const sa = sortKey === "category" ? (CATEGORY_LABELS[va] || va) : va, sb = sortKey === "category" ? (CATEGORY_LABELS[vb] || vb) : vb;
           const cmp = String(sa).localeCompare(String(sb), "id");
           return sortDir === "asc" ? cmp : -cmp;
         }
-        const aNull = va == null || !Number.isFinite(Number(va));
-        const bNull = vb == null || !Number.isFinite(Number(vb));
-        if (aNull && bNull) return a._idx - b._idx;
-        if (aNull) return 1;
-        if (bNull) return -1;
+        const aNull = va == null || !Number.isFinite(Number(va)), bNull = vb == null || !Number.isFinite(Number(vb));
+        if (aNull && bNull) return a._idx - b._idx; if (aNull) return 1; if (bNull) return -1;
         const diff = Number(va) - Number(vb);
         return diff === 0 ? a._idx - b._idx : (sortDir === "asc" ? diff : -diff);
       });
-      return list;
     }
 
     function syncSortUI() {
       document.querySelectorAll(".sort-th").forEach((th) => {
-        const arrow = th.querySelector(".sort-arrow");
-        const active = th.dataset.sort === sortKey;
+        const arrow = th.querySelector(".sort-arrow"), active = th.dataset.sort === sortKey;
         th.classList.toggle("sorted", active);
-        if (arrow) {
-          arrow.textContent = active ? (sortDir === "desc" ? "▼" : "▲") : "⇅";
-          arrow.classList.toggle("opacity-40", !active);
-        }
+        if (arrow) { arrow.textContent = active ? (sortDir === "desc" ? "▼" : "▲") : "⇅"; arrow.classList.toggle("opacity-40", !active); }
       });
-      const sel = document.getElementById("sort-select");
-      const val = sortKey === "default" ? "default:asc" : `${sortKey}:${sortDir}`;
+      const sel = document.getElementById("sort-select"), val = sortKey === "default" ? "default:asc" : `${sortKey}:${sortDir}`;
       if ([...sel.options].some((o) => o.value === val)) sel.value = val;
     }
 
     function applyFiltersAndSort(skipReorderIfHovered = false) {
-      const q = normText(searchQuery.trim());
-      const ordered = getSortedAssets();
-      const tbody = document.getElementById("market-table-body");
-      const mlist = document.getElementById("mobile-market-list");
-      const tFrag = document.createDocumentFragment();
-      const mFrag = document.createDocumentFragment();
+      const q = normText(searchQuery.trim()), ordered = getSortedAssets();
+      const tbody = document.getElementById("market-table-body"), mlist = document.getElementById("mobile-market-list");
+      const tFrag = document.createDocumentFragment(), mFrag = document.createDocumentFragment();
       const doReorder = !(skipReorderIfHovered && isHoveringTable);
       let visible = 0;
-
       ordered.forEach((a) => {
-        const d = domCache[a.id];
-        if (!d) return;
-        let matchCat = true;
-        if (activeCategory === "WATCHLIST") matchCat = watchlist.has(a.id);
-        else if (activeCategory !== "ALL") matchCat = a.category === activeCategory;
+        const d = domCache[a.id]; if (!d) return;
+        const matchCat = activeCategory === "WATCHLIST" ? watchlist.has(a.id) : (activeCategory === "ALL" || a.category === activeCategory);
         const show = matchCat && (!q || normText(`${a.name} ${a.desc} ${a.id} ${a.keywords || ""}`).includes(q));
-        d.row.classList.toggle("hidden", !show);
-        d.mcard.classList.toggle("hidden", !show);
+        d.row.classList.toggle("hidden", !show); d.mcard.classList.toggle("hidden", !show);
         if (doReorder) { tFrag.appendChild(d.row); mFrag.appendChild(d.mcard); }
         if (show) visible++;
       });
-
       if (doReorder) { tbody.appendChild(tFrag); mlist.appendChild(mFrag); }
       document.getElementById("visible-count").textContent = `${visible}/${ALL_ASSETS.length}`;
       const emptyBox = document.getElementById("market-empty");
       emptyBox.classList.toggle("hidden", visible > 0);
       if (visible === 0) {
-        if (activeCategory === "WATCHLIST" && watchlist.size === 0) {
-          document.getElementById("market-empty-title").textContent = "Daftar pantauan masih kosong";
-          document.getElementById("market-empty-desc").textContent = "Klik ikon bintang (☆) pada aset pilihan untuk menyematkannya di sini.";
-        } else {
-          document.getElementById("market-empty-title").textContent = "Tidak ada aset yang cocok";
-          document.getElementById("market-empty-desc").textContent = "Ubah kata kunci pencarian atau pilih kategori lain.";
-        }
+        document.getElementById("market-empty-title").textContent = activeCategory === "WATCHLIST" && watchlist.size === 0 ? "Daftar pantauan masih kosong" : "Tidak ada aset yang cocok";
+        document.getElementById("market-empty-desc").textContent = activeCategory === "WATCHLIST" && watchlist.size === 0 ? "Klik ikon bintang (☆) pada aset pilihan untuk menyematkannya di sini." : "Ubah kata kunci pencarian atau pilih kategori lain.";
       }
       renderTopMovers();
     }
 
     function renderTopMovers() {
-      const pool = ALL_ASSETS.map((a) => assetState[a.id]).filter((a) => {
-        if (a.changePct == null || !Number.isFinite(a.changePct)) return false;
-        if (activeCategory === "WATCHLIST") return watchlist.has(a.id);
-        if (activeCategory !== "ALL") return a.category === activeCategory;
-        return true;
-      });
+      const pool = ALL_ASSETS.map((a) => assetState[a.id]).filter((a) => a.changePct != null && Number.isFinite(a.changePct) && (activeCategory === "WATCHLIST" ? watchlist.has(a.id) : (activeCategory === "ALL" || a.category === activeCategory)));
       const gainers = pool.filter((a) => a.changePct > 0).sort((a, b) => b.changePct - a.changePct).slice(0, 3);
       const losers = pool.filter((a) => a.changePct < 0).sort((a, b) => a.changePct - b.changePct).slice(0, 3);
-      const gBar = document.getElementById("top-gainers-bar");
-      const lBar = document.getElementById("top-losers-bar");
-      gBar.innerHTML = gainers.length
-        ? gainers.map((a) => `<button type="button" data-chart-id="${a.id}" class="mover-chip px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap transition"><strong>${a.name.replace(".JK","")}</strong> +${a.changePct.toFixed(2)}%</button>`).join("")
-        : `<span class="text-zinc-400">Menunggu data...</span>`;
-      lBar.innerHTML = losers.length
-        ? losers.map((a) => `<button type="button" data-chart-id="${a.id}" class="mover-chip px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 whitespace-nowrap transition"><strong>${a.name.replace(".JK","")}</strong> ${a.changePct.toFixed(2)}%</button>`).join("")
-        : `<span class="text-zinc-400">Menunggu data...</span>`;
+      document.getElementById("top-gainers-bar").innerHTML = gainers.length ? gainers.map((a) => `<button type="button" data-chart-id="${a.id}" class="mover-chip px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap transition"><strong>${a.name.replace(".JK","")}</strong> +${a.changePct.toFixed(2)}%</button>`).join("") : `<span class="text-zinc-400">Menunggu data...</span>`;
+      document.getElementById("top-losers-bar").innerHTML = losers.length ? losers.map((a) => `<button type="button" data-chart-id="${a.id}" class="mover-chip px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 whitespace-nowrap transition"><strong>${a.name.replace(".JK","")}</strong> ${a.changePct.toFixed(2)}%</button>`).join("") : `<span class="text-zinc-400">Menunggu data...</span>`;
       document.querySelectorAll(".mover-chip").forEach((b) => b.addEventListener("click", () => openChartForAsset(b.dataset.chartId)));
     }
 
     function updateAssetDOM(id, newPrice, changePct, high, low, absChange, silent = false) {
-      const state = assetState[id];
-      const d = domCache[id];
+      const state = assetState[id], d = domCache[id];
       if (!state || !d || newPrice == null || !Number.isFinite(Number(newPrice))) return;
-
-      const oldPrice = state.price;
-      state.prevPrice = oldPrice;
-      state.price = Number(newPrice);
+      const oldPrice = state.price; state.prevPrice = oldPrice; state.price = Number(newPrice);
       if (changePct != null && Number.isFinite(Number(changePct))) state.changePct = Number(changePct);
       if (absChange != null && Number.isFinite(Number(absChange))) state.change = Number(absChange);
       if (high != null && Number.isFinite(Number(high)) && Number(high) > 0) state.high = Number(high);
       if (low != null && Number.isFinite(Number(low)) && Number(low) > 0) state.low = Number(low);
 
-      const formatted = formatPrice(state, state.price);
-      const hasChg = state.changePct != null;
-      const isUp = (state.changePct ?? 0) >= 0;
+      const formatted = formatPrice(state, state.price), hasChg = state.changePct != null, isUp = (state.changePct ?? 0) >= 0;
       const chgText = hasChg ? `${isUp ? "+" : ""}${state.changePct.toFixed(2)}%` : "-";
       const textTone = !hasChg ? "text-zinc-400" : isUp ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
       const pillTone = !hasChg ? "bg-zinc-100 dark:bg-elevated text-zinc-500" : isUp ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-rose-500/12 text-rose-700 dark:text-rose-300";
 
-      d.price.textContent = formatted;
-      d.chg.textContent = chgText;
-      d.chg.className = `py-2.5 px-3 text-right font-mono num font-semibold text-[12px] ${textTone}`;
-      d.high.textContent = state.high != null ? formatPrice(state, state.high) : "-";
-      d.low.textContent = state.low != null ? formatPrice(state, state.low) : "-";
-
-      d.mprice.textContent = formatted;
-      d.mchg.textContent = chgText;
-      d.mchg.className = `inline-block font-mono num font-semibold text-[10px] px-1.5 py-0.5 rounded ${pillTone}`;
+      d.price.textContent = formatted; d.chg.textContent = chgText; d.chg.className = `py-2.5 px-3 text-right font-mono num font-semibold text-[12px] ${textTone}`;
+      d.high.textContent = state.high != null ? formatPrice(state, state.high) : "-"; d.low.textContent = state.low != null ? formatPrice(state, state.low) : "-";
+      d.mprice.textContent = formatted; d.mchg.textContent = chgText; d.mchg.className = `inline-block font-mono num font-semibold text-[10px] px-1.5 py-0.5 rounded ${pillTone}`;
       d.mhl.textContent = `R: ${state.low != null ? formatPrice(state, state.low) : "-"} · T: ${state.high != null ? formatPrice(state, state.high) : "-"}`;
 
       if (!silent) { triggerFlash(d.row, state.price, oldPrice); triggerFlash(d.mcard, state.price, oldPrice); }
@@ -1247,32 +1164,20 @@
       d.tchgs.forEach((el) => { el.textContent = chgText; el.className = `font-semibold ${textTone}`; });
 
       if (d.cardPrice) {
-        d.cardPrice.textContent = formatted;
-        d.cardChg.textContent = chgText;
-        d.cardChg.className = `font-mono num px-1.5 py-0.5 rounded text-[10px] ${pillTone}`;
+        d.cardPrice.textContent = formatted; d.cardChg.textContent = chgText; d.cardChg.className = `font-mono num px-1.5 py-0.5 rounded text-[10px] ${pillTone}`;
         if (d.cardDelta) d.cardDelta.textContent = state.change != null ? `${formatSignedDelta(state, state.change)} hari ini` : "-";
         if (d.cardRange) d.cardRange.innerHTML = `<span>R: ${state.low != null ? formatPrice(state, state.low) : "-"}</span><span>T: ${state.high != null ? formatPrice(state, state.high) : "-"}</span>`;
         if (d.cardBar && state.high != null && state.low != null && state.high > state.low) {
           const pct = Math.max(4, Math.min(100, ((state.price - state.low) / (state.high - state.low)) * 100));
-          d.cardBar.style.width = `${pct.toFixed(1)}%`;
-          d.cardBar.className = `h-full rounded-full transition-all duration-500 ${isUp ? "bg-emerald-500" : "bg-rose-500"}`;
+          d.cardBar.style.width = `${pct.toFixed(1)}%`; d.cardBar.className = `h-full rounded-full transition-all duration-500 ${isUp ? "bg-emerald-500" : "bg-rose-500"}`;
         }
         if (!silent) triggerFlash(d.cardBox, state.price, oldPrice);
       }
 
-      if (id === "IDR=X") {
-        currentUsdIdr = state.price;
-        document.getElementById("conv-rate-label").textContent = `Rp ${currentUsdIdr.toLocaleString("id-ID")}`;
-        syncConverterFromUsd();
-      }
+      if (id === "IDR=X") { currentUsdIdr = state.price; document.getElementById("conv-rate-label").textContent = `Rp ${currentUsdIdr.toLocaleString("id-ID")}`; syncConverterFromUsd(); }
       if (!silent && state.category === "CRYPTO") {
         const nowMs = Date.now();
-        if (nowMs - lastMoversRefresh > 4000) {
-          lastMoversRefresh = nowMs;
-          renderTopMovers();
-          renderHeatmap();
-          saveSnapshot(false);
-        }
+        if (nowMs - lastMoversRefresh > 4000) { lastMoversRefresh = nowMs; renderTopMovers(); renderHeatmap(); saveSnapshot(false); checkPriceAlerts(); }
       }
     }
 
@@ -1281,16 +1186,13 @@
       isFetchingWorker = true;
       const prioritySet = new Set(PRIORITY_IDS);
       const queue = [...PRIORITY_IDS.map((id) => assetState[id]).filter(Boolean), ...WORKER_ASSETS.filter((a) => !prioritySet.has(a.id))];
-      const chunks = [];
-      for (let i = 0; i < queue.length; i += CHUNK_SIZE) chunks.push(queue.slice(i, i + CHUNK_SIZE));
+      const chunks = []; for (let i = 0; i < queue.length; i += CHUNK_SIZE) chunks.push(queue.slice(i, i + CHUNK_SIZE));
       const syncEl = document.getElementById("last-worker-sync");
-      let loadedCount = 0;
-      let anySuccess = false;
+      let loadedCount = 0, anySuccess = false;
       try {
         for (let idx = 0; idx < chunks.length; idx++) {
-          const symbolsParam = chunks[idx].map((a) => a.id).join(",");
           try {
-            const res = await fetch(`${WORKER_URL}?symbols=${encodeURIComponent(symbolsParam)}&t=${Date.now()}`);
+            const res = await fetch(`${WORKER_URL}?symbols=${encodeURIComponent(chunks[idx].map((a) => a.id).join(","))}&t=${Date.now()}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
             if (json.status === "ok" && Array.isArray(json.data)) {
@@ -1301,26 +1203,18 @@
               });
               anySuccess = true;
             }
-          } catch (err) {
-            console.error(`Gagal batch ${idx + 1}:`, err);
-          }
+          } catch (err) { console.error(`Gagal batch ${idx + 1}:`, err); }
           if (idx < chunks.length - 1) {
             if (syncEl && anySuccess) syncEl.textContent = `Memuat batch ${idx + 2}/${chunks.length} (${loadedCount}/${queue.length} aset aktif)...`;
             await new Promise((r) => setTimeout(r, 320));
           }
         }
         if (anySuccess) {
-          workerConnected = true;
-          updateStatusBadge();
-          applyFiltersAndSort(true);
-          renderHeatmap();
-          saveSnapshot(true);
+          workerConnected = true; updateStatusBadge(); applyFiltersAndSort(true); renderHeatmap(); renderPortfolio(); checkPriceAlerts(); saveSnapshot(true);
           const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
           if (syncEl) syncEl.textContent = `Sinkronisasi terakhir: ${nowStr} · ${loadedCount}/${queue.length} aset Worker aktif`;
         }
-      } finally {
-        isFetchingWorker = false;
-      }
+      } finally { isFetchingWorker = false; }
     }
 
     let binanceWs = null;
@@ -1329,11 +1223,7 @@
       binanceWs = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
       binanceWs.onopen = () => { wsConnected = true; updateStatusBadge(); };
       binanceWs.onmessage = (event) => {
-        try {
-          const d = JSON.parse(event.data)?.data;
-          if (!d || !d.s) return;
-          updateAssetDOM(d.s, parseFloat(d.c), parseFloat(d.P), parseFloat(d.h), parseFloat(d.l), parseFloat(d.p));
-        } catch (_) {}
+        try { const d = JSON.parse(event.data)?.data; if (d && d.s) updateAssetDOM(d.s, parseFloat(d.c), parseFloat(d.P), parseFloat(d.h), parseFloat(d.l), parseFloat(d.p)); } catch (_) {}
       };
       binanceWs.onclose = () => { wsConnected = false; updateStatusBadge(); setTimeout(connectBinanceWS, 5000); };
       binanceWs.onerror = () => { if (binanceWs) binanceWs.close(); };
@@ -1345,13 +1235,8 @@
       const select = document.getElementById("chart-symbol-select");
       select.innerHTML = ALL_ASSETS.map((a) => `<option value="${a.id}">${a.name} (${CATEGORY_LABELS[a.category]})</option>`).join("");
       select.addEventListener("change", () => openChartForAsset(select.value));
-      const quickWrap = document.getElementById("chart-quick-picks");
-      quickWrap.innerHTML = QUICK_CHART_IDS.map((id) => {
-        const a = assetState[id];
-        if (!a) return "";
-        return `<button type="button" data-qchart="${id}" class="qchart-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50 transition">${a.name.replace("/USDT","").replace(".JK","")}</button>`;
-      }).join("");
-      quickWrap.querySelectorAll(".qchart-btn").forEach((b) => b.addEventListener("click", () => openChartForAsset(b.dataset.qchart)));
+      document.getElementById("chart-quick-picks").innerHTML = QUICK_CHART_IDS.map((id) => assetState[id] ? `<button type="button" data-qchart="${id}" class="qchart-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50 transition">${assetState[id].name.replace("/USDT","").replace(".JK","")}</button>` : "").join("");
+      document.querySelectorAll(".qchart-btn").forEach((b) => b.addEventListener("click", () => openChartForAsset(b.dataset.qchart)));
       document.querySelectorAll(".int-btn").forEach((btn) => btn.addEventListener("click", () => {
         activeInterval = btn.dataset.interval;
         document.querySelectorAll(".int-btn").forEach((b) => { b.className = "int-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-elevated"; });
@@ -1364,45 +1249,29 @@
       document.querySelectorAll(".tab-btn, .mnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${tabName}`));
       if (tabName === "grafik") renderActiveChart();
+      if (tabName === "portofolio") { renderPortfolio(); renderAlerts(); }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function openChartForAsset(assetId) {
       if (!assetState[assetId]) return;
-      activeChartAsset = assetId;
-      document.getElementById("chart-symbol-select").value = assetId;
+      activeChartAsset = assetId; document.getElementById("chart-symbol-select").value = assetId;
       document.querySelectorAll(".qchart-btn").forEach((b) => {
         const active = b.dataset.qchart === assetId;
-        b.className = active
-          ? "qchart-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition"
-          : "qchart-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50 transition";
+        b.className = active ? "qchart-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 transition" : "qchart-btn px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-elevated text-zinc-600 dark:text-zinc-300 hover:border-emerald-500/50 transition";
       });
       openTab("grafik");
     }
     function renderActiveChart() {
-      const asset = assetState[activeChartAsset];
-      if (!asset) return;
+      const asset = assetState[activeChartAsset]; if (!asset) return;
       document.getElementById("chart-title").textContent = `Grafik Live - ${asset.name}`;
-      const lwC = document.getElementById("lw-chart-container");
-      const tvC = document.getElementById("tv-chart-container");
-      const intB = document.getElementById("crypto-intervals");
-      if (asset.category === "CRYPTO") {
-        lwC.classList.remove("hidden"); intB.classList.remove("hidden"); tvC.classList.add("hidden"); tvC.innerHTML = "";
-        loadCryptoChart(asset.id, activeInterval);
-      } else {
-        lwC.classList.add("hidden"); intB.classList.add("hidden"); tvC.classList.remove("hidden");
-        tvC.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(asset.tvSymbol || "IDX:COMPOSITE")}&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=0b0e14&theme=${isDark() ? "dark" : "light"}&style=1&timezone=Asia%2FJakarta&locale=id" class="w-full h-full border-0"></iframe>`;
-      }
+      const lwC = document.getElementById("lw-chart-container"), tvC = document.getElementById("tv-chart-container"), intB = document.getElementById("crypto-intervals");
+      if (asset.category === "CRYPTO") { lwC.classList.remove("hidden"); intB.classList.remove("hidden"); tvC.classList.add("hidden"); tvC.innerHTML = ""; loadCryptoChart(asset.id, activeInterval); }
+      else { lwC.classList.add("hidden"); intB.classList.add("hidden"); tvC.classList.remove("hidden"); tvC.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(asset.tvSymbol || "IDX:COMPOSITE")}&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=0b0e14&theme=${isDark() ? "dark" : "light"}&style=1&timezone=Asia%2FJakarta&locale=id" class="w-full h-full border-0"></iframe>`; }
     }
     async function loadCryptoChart(symbol, interval) {
-      const c = document.getElementById("lw-chart-container");
-      const dark = isDark();
+      const c = document.getElementById("lw-chart-container"), dark = isDark();
       if (lwChart) { lwChart.remove(); lwChart = null; }
-      lwChart = LightweightCharts.createChart(c, {
-        width: c.clientWidth || 360, height: window.innerWidth < 640 ? 360 : 440,
-        layout: { background: { color: dark ? "#0E1219" : "#ffffff" }, textColor: dark ? "#a1a1aa" : "#3f3f46" },
-        grid: { vertLines: { color: dark ? "rgba(255,255,255,0.05)" : "#eef0f4" }, horzLines: { color: dark ? "rgba(255,255,255,0.05)" : "#eef0f4" } },
-        timeScale: { timeVisible: true, secondsVisible: false }
-      });
+      lwChart = LightweightCharts.createChart(c, { width: c.clientWidth || 360, height: window.innerWidth < 640 ? 360 : 440, layout: { background: { color: dark ? "#0E1219" : "#ffffff" }, textColor: dark ? "#a1a1aa" : "#3f3f46" }, grid: { vertLines: { color: dark ? "rgba(255,255,255,0.05)" : "#eef0f4" }, horzLines: { color: dark ? "rgba(255,255,255,0.05)" : "#eef0f4" } }, timeScale: { timeVisible: true, secondsVisible: false } });
       candleSeries = lwChart.addCandlestickSeries({ upColor: "#10b981", downColor: "#f43f5e", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#f43f5e" });
       try {
         const data = await (await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=120`)).json();
@@ -1410,204 +1279,111 @@
         lwChart.timeScale().fitContent();
       } catch (err) { console.error("Gagal memuat candlestick:", err); }
     }
-    window.addEventListener("resize", () => {
-      const c = document.getElementById("lw-chart-container");
-      if (lwChart && c && !c.classList.contains("hidden")) lwChart.applyOptions({ width: c.clientWidth, height: window.innerWidth < 640 ? 360 : 440 });
-    });
+    window.addEventListener("resize", () => { const c = document.getElementById("lw-chart-container"); if (lwChart && c && !c.classList.contains("hidden")) lwChart.applyOptions({ width: c.clientWidth, height: window.innerWidth < 640 ? 360 : 440 }); });
 
-    // Berita + Lencana Emiten Otomatis
+    // Berita + Lencana Emiten
     const FALLBACK_NEWS = [
       { title: "Pergerakan IHSG dan Saham Perbankan (BBCA, BMRI, BBRI) Jadi Fokus Pasar", source: "NadiPasar Desk", category: "saham", body: "Saham big caps perbankan menjadi penggerak utama indeks di tengah dinamika aliran dana asing.", url: "#", ts: Date.now() - 3600000 },
-      { title: "Volatilitas USD/IDR Mengikuti Ekspektasi Suku Bunga Bank Indonesia", source: "NadiPasar Macro", category: "makro", body: "Nilai tukar rupiah tetap sensitif terhadap inflasi AS serta kebijakan moneter domestik.", url: "#", ts: Date.now() - 7200000 },
-      { title: "Harga Emas Dunia Bertahan Kuat sebagai Aset Lindung Nilai", source: "NadiPasar Komoditas", category: "komoditas", body: "Ketidakpastian geopolitik global terus mendorong permintaan logam mulia.", url: "#", ts: Date.now() - 10800000 }
+      { title: "Volatilitas USD/IDR Mengikuti Ekspektasi Suku Bunga Bank Indonesia", source: "NadiPasar Macro", category: "makro", body: "Nilai tukar rupiah tetap sensitif terhadap inflasi AS serta kebijakan moneter domestik.", url: "#", ts: Date.now() - 7200000 }
     ];
-
     function detectNewsTickers(title, body) {
-      const text = `${title || ""} ${body || ""}`;
-      const found = [];
-      const pushUnique = (id, label) => {
-        if (!id || !assetState[id] || found.some((f) => f.id === id)) return;
-        found.push({ id, label });
-      };
+      const text = `${title || ""} ${body || ""}`, found = [];
+      const pushUnique = (id, label) => { if (id && assetState[id] && !found.some((f) => f.id === id)) found.push({ id, label }); };
       if (/\bIHSG\b/i.test(text)) pushUnique("^JKSE", "IHSG");
       if (/\b(BTC|Bitcoin)\b/i.test(text)) pushUnique("BTCUSDT", "BTC");
       if (/\b(ETH|Ethereum)\b/i.test(text)) pushUnique("ETHUSDT", "ETH");
       if (/\bUSD\/?IDR\b/i.test(text)) pushUnique("IDR=X", "USD/IDR");
-
-      const explicitRe = /\(([A-Z]{4})\)|([A-Z]{4})\.JK|IDX:([A-Z]{4})/g;
-      let m;
-      while ((m = explicitRe.exec(text)) !== null) {
-        const code = m[1] || m[2] || m[3];
-        if (STOCK_TICKER_MAP[code]) pushUnique(STOCK_TICKER_MAP[code], code);
-      }
-      const upperRe = /\b([A-Z]{4})\b/g;
-      while ((m = upperRe.exec(text)) !== null) {
-        const code = m[1];
-        if (!AMBIGUOUS_TICKERS.has(code) && STOCK_TICKER_MAP[code]) pushUnique(STOCK_TICKER_MAP[code], code);
-      }
+      let m; const expRe = /\(([A-Z]{4})\)|([A-Z]{4})\.JK|IDX:([A-Z]{4})/g;
+      while ((m = expRe.exec(text)) !== null) { const code = m[1] || m[2] || m[3]; if (STOCK_TICKER_MAP[code]) pushUnique(STOCK_TICKER_MAP[code], code); }
+      const upRe = /\b([A-Z]{4})\b/g;
+      while ((m = upRe.exec(text)) !== null) { const code = m[1]; if (!AMBIGUOUS_TICKERS.has(code) && STOCK_TICKER_MAP[code]) pushUnique(STOCK_TICKER_MAP[code], code); }
       return found.slice(0, 4);
     }
-
     function formatRelativeTime(ts) {
-      if (!ts) return "";
-      const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (s < 60) return "Baru saja";
-      if (s < 3600) return `${Math.floor(s / 60)} mnt lalu`;
-      if (s < 86400) return `${Math.floor(s / 3600)} jam lalu`;
+      if (!ts) return ""; const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (s < 60) return "Baru saja"; if (s < 3600) return `${Math.floor(s / 60)} mnt lalu`; if (s < 86400) return `${Math.floor(s / 3600)} jam lalu`;
       return `${Math.floor(s / 86400)} hari lalu`;
     }
-
     function getFilteredNews() {
       const q = newsSearchQuery.trim().toLowerCase();
-      return allNewsItems.filter((n) => {
-        const matchCat = activeNewsCategory === "ALL" || n.category === activeNewsCategory;
-        const matchQ = !q || `${n.title} ${n.body} ${n.source}`.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      return allNewsItems.filter((n) => (activeNewsCategory === "ALL" || n.category === activeNewsCategory) && (!q || `${n.title} ${n.body} ${n.source}`.toLowerCase().includes(q)));
     }
-
     function renderNewsList() {
-      const grid = document.getElementById("news-grid");
-      const meta = document.getElementById("news-meta");
-      const moreBtn = document.getElementById("load-more-news-btn");
-      const filtered = getFilteredNews();
-      const slice = filtered.slice(0, newsVisibleLimit);
-      meta.textContent = `Menampilkan ${slice.length} dari ${filtered.length} artikel finansial terfilter`;
-      grid.innerHTML = "";
-
-      if (slice.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "col-span-full py-10 text-center text-xs text-zinc-500";
-        empty.textContent = "Tidak ada berita yang sesuai filter atau kata kunci.";
-        grid.appendChild(empty);
-        moreBtn.classList.add("hidden");
-        return;
-      }
-
+      const grid = document.getElementById("news-grid"), meta = document.getElementById("news-meta"), moreBtn = document.getElementById("load-more-news-btn");
+      const filtered = getFilteredNews(), slice = filtered.slice(0, newsVisibleLimit);
+      meta.textContent = `Menampilkan ${slice.length} dari ${filtered.length} artikel finansial terfilter`; grid.innerHTML = "";
+      if (!slice.length) { grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-zinc-500">Tidak ada berita yang sesuai filter atau kata kunci.</div>`; moreBtn.classList.add("hidden"); return; }
       slice.forEach((n, idx) => {
-        const safeUrl = /^https?:\/\//i.test(n.url || "") ? n.url : "#";
-        const isHero = idx === 0 && activeNewsCategory === "ALL" && !newsSearchQuery;
+        const safeUrl = /^https?:\/\//i.test(n.url || "") ? n.url : "#", isHero = idx === 0 && activeNewsCategory === "ALL" && !newsSearchQuery;
         const card = document.createElement("article");
         card.className = `group flex flex-col rounded-xl overflow-hidden border border-zinc-200 dark:border-white/[0.07] bg-zinc-50/70 dark:bg-[#0B0E14] hover:border-emerald-500/50 transition ${isHero ? "md:col-span-2" : ""}`;
-
         if (n.image && /^https?:\/\//i.test(n.image)) {
-          const imgLink = document.createElement("a");
-          imgLink.href = safeUrl; imgLink.target = safeUrl !== "#" ? "_blank" : "_self"; imgLink.rel = "noopener noreferrer";
+          const imgLink = document.createElement("a"); imgLink.href = safeUrl; imgLink.target = safeUrl !== "#" ? "_blank" : "_self"; imgLink.rel = "noopener noreferrer";
           imgLink.className = "block w-full aspect-video bg-zinc-200 dark:bg-elevated overflow-hidden";
-          const img = document.createElement("img");
-          img.src = n.image; img.alt = n.title || ""; img.loading = "lazy";
+          const img = document.createElement("img"); img.src = n.image; img.alt = n.title || ""; img.loading = "lazy";
           img.className = "w-full h-full object-cover object-center group-hover:scale-105 transition duration-500";
-          img.onerror = () => imgLink.remove();
-          imgLink.appendChild(img);
-          card.appendChild(imgLink);
+          img.onerror = () => imgLink.remove(); imgLink.appendChild(img); card.appendChild(imgLink);
         }
-
-        const content = document.createElement("div");
-        content.className = "p-3.5 flex flex-col flex-1 gap-2";
-
-        const top = document.createElement("div");
-        top.className = "flex items-center justify-between gap-2 text-[10px]";
-        const srcWrap = document.createElement("div");
-        srcWrap.className = "flex items-center gap-1.5 min-w-0";
-        const src = document.createElement("span");
-        src.className = "font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 truncate";
-        src.textContent = n.source || "Berita";
-        const cat = document.createElement("span");
-        cat.className = "px-1.5 py-0.5 rounded bg-zinc-200/80 dark:bg-elevated text-zinc-600 dark:text-zinc-300 font-semibold shrink-0";
-        cat.textContent = NEWS_CAT_LABELS[n.category] || n.category || "Ekonomi";
+        const content = document.createElement("div"); content.className = "p-3.5 flex flex-col flex-1 gap-2";
+        const top = document.createElement("div"); top.className = "flex items-center justify-between gap-2 text-[10px]";
+        const srcWrap = document.createElement("div"); srcWrap.className = "flex items-center gap-1.5 min-w-0";
+        const src = document.createElement("span"); src.className = "font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 truncate"; src.textContent = n.source || "Berita";
+        const cat = document.createElement("span"); cat.className = "px-1.5 py-0.5 rounded bg-zinc-200/80 dark:bg-elevated text-zinc-600 dark:text-zinc-300 font-semibold shrink-0"; cat.textContent = NEWS_CAT_LABELS[n.category] || n.category || "Ekonomi";
         srcWrap.append(src, cat);
-        const time = document.createElement("span");
-        time.className = "font-mono text-zinc-400 shrink-0";
-        time.textContent = formatRelativeTime(n.ts);
+        const time = document.createElement("span"); time.className = "font-mono text-zinc-400 shrink-0"; time.textContent = formatRelativeTime(n.ts);
         top.append(srcWrap, time);
-
-        const titleLink = document.createElement("a");
-        titleLink.href = safeUrl; titleLink.target = safeUrl !== "#" ? "_blank" : "_self"; titleLink.rel = "noopener noreferrer";
+        const titleLink = document.createElement("a"); titleLink.href = safeUrl; titleLink.target = safeUrl !== "#" ? "_blank" : "_self"; titleLink.rel = "noopener noreferrer";
         titleLink.className = `font-bold leading-snug text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition ${isHero ? "text-base sm:text-lg" : "text-sm"}`;
         titleLink.textContent = n.title || "";
-
-        const body = document.createElement("p");
-        body.className = "text-xs text-zinc-600 dark:text-zinc-400 line-clamp-3";
-        body.textContent = n.body || "";
-
+        const body = document.createElement("p"); body.className = "text-xs text-zinc-600 dark:text-zinc-400 line-clamp-3"; body.textContent = n.body || "";
         content.append(top, titleLink, body);
-
         const badges = detectNewsTickers(n.title, n.body);
-        if (badges.length > 0) {
-          const bRow = document.createElement("div");
-          bRow.className = "flex flex-wrap items-center gap-1.5 mt-auto pt-1";
+        if (badges.length) {
+          const bRow = document.createElement("div"); bRow.className = "flex flex-wrap items-center gap-1.5 mt-auto pt-1";
           badges.forEach((b) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
+            const btn = document.createElement("button"); btn.type = "button";
             btn.className = "px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500 hover:text-[#03120c] transition";
-            btn.textContent = `${b.label} ↗`;
-            btn.addEventListener("click", () => openChartForAsset(b.id));
-            bRow.appendChild(btn);
+            btn.textContent = `${b.label} ↗`; btn.addEventListener("click", () => openChartForAsset(b.id)); bRow.appendChild(btn);
           });
           content.appendChild(bRow);
         }
-
-        card.appendChild(content);
-        grid.appendChild(card);
+        card.appendChild(content); grid.appendChild(card);
       });
       moreBtn.classList.toggle("hidden", filtered.length <= newsVisibleLimit);
     }
-
     async function fetchMarketNews() {
-      const meta = document.getElementById("news-meta");
-      const hint = document.getElementById("news-worker-hint");
+      const meta = document.getElementById("news-meta"), hint = document.getElementById("news-worker-hint");
       meta.textContent = "Memperbarui berita...";
       const results = await Promise.allSettled([
         fetch(`${WORKER_URL}/news?t=${Date.now()}`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }),
         fetch("https://min-api.cryptocompare.com/data/v2/news/?lang=EN").then((r) => r.json())
       ]);
-      const collected = [];
-      let indoOk = false;
-      if (results[0].status === "fulfilled" && results[0].value?.type === "news" && Array.isArray(results[0].value.data) && results[0].value.data.length > 0) {
-        indoOk = true;
-        results[0].value.data.forEach((item) => collected.push({ title: item.title, source: item.source, category: item.category || "ekonomi", body: item.body, url: item.url, image: item.image || "", ts: item.ts || Date.parse(item.pubDate) || Date.now() }));
+      const collected = []; let indoOk = false;
+      if (results[0].status === "fulfilled" && results[0].value?.type === "news" && Array.isArray(results[0].value.data) && results[0].value.data.length) {
+        indoOk = true; results[0].value.data.forEach((item) => collected.push({ title: item.title, source: item.source, category: item.category || "ekonomi", body: item.body, url: item.url, image: item.image || "", ts: item.ts || Date.parse(item.pubDate) || Date.now() }));
       }
       if (results[1].status === "fulfilled" && Array.isArray(results[1].value?.Data)) {
         results[1].value.Data.slice(0, 14).forEach((item) => collected.push({ title: item.title, source: item.source_info?.name || item.source || "Crypto News", category: "kripto", body: (item.body || "").slice(0, 220), url: item.url, image: item.imageurl || "", ts: item.published_on ? item.published_on * 1000 : Date.now() }));
       }
-      hint.classList.toggle("hidden", indoOk);
-      if (!indoOk) collected.unshift(...FALLBACK_NEWS);
+      hint.classList.toggle("hidden", indoOk); if (!indoOk) collected.unshift(...FALLBACK_NEWS);
       const seen = new Set();
-      allNewsItems = collected.filter((i) => {
-        if (!i.title) return false;
-        const k = i.title.toLowerCase().slice(0, 50);
-        if (seen.has(k)) return false;
-        seen.add(k); return true;
-      }).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      newsVisibleLimit = NEWS_PAGE_SIZE;
-      renderNewsList();
+      allNewsItems = collected.filter((i) => { if (!i.title) return false; const k = i.title.toLowerCase().slice(0, 50); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      newsVisibleLimit = NEWS_PAGE_SIZE; renderNewsList();
     }
 
-    // Kalender Ekonomi Dinamis + Hitung Mundur
-    function nthWeekdayOfMonth(year, month, targetDow, n) {
-      const first = new Date(Date.UTC(year, month, 1));
-      const offset = (targetDow - first.getUTCDay() + 7) % 7;
-      return 1 + offset + (n - 1) * 7;
-    }
+    // Kalender
+    function nthWeekdayOfMonth(y, m, dow, n) { const first = new Date(Date.UTC(y, m, 1)); return 1 + ((dow - first.getUTCDay() + 7) % 7) + (n - 1) * 7; }
     function nextMonthlyEvent(calcFn) {
-      const now = new Date();
-      const nowWib = new Date(now.getTime() + 7 * 3600000);
+      const now = new Date(), nowWib = new Date(now.getTime() + 7 * 3600000);
       let y = nowWib.getUTCFullYear(), m = nowWib.getUTCMonth();
-      for (let i = 0; i < 3; i++) {
-        const dt = calcFn(y, m);
-        if (dt.getTime() > now.getTime() - 3600000) return dt;
-        m++; if (m > 11) { m = 0; y++; }
-      }
+      for (let i = 0; i < 3; i++) { const dt = calcFn(y, m); if (dt.getTime() > now.getTime() - 3600000) return dt; m++; if (m > 11) { m = 0; y++; } }
       return calcFn(y, m);
     }
     function formatCountdown(targetDate) {
       const diff = targetDate.getTime() - Date.now();
       if (diff <= 0) return "Berlangsung / Hari ini";
-      const days = Math.floor(diff / 86400000);
-      const hrs = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      if (days > 0) return `${days} hari ${hrs} jam lagi`;
-      return `${hrs} jam ${mins} mnt lagi`;
+      const days = Math.floor(diff / 86400000), hrs = Math.floor((diff % 86400000) / 3600000), mins = Math.floor((diff % 3600000) / 60000);
+      return days > 0 ? `${days} hari ${hrs} jam lagi` : `${hrs} jam ${mins} mnt lagi`;
     }
     function renderCalendar() {
       const events = [
@@ -1616,30 +1392,18 @@
         { region: "AS", title: "US CPI Inflasi", impact: "Tinggi", assets: ["USD/IDR", "Emas", "BTC", "IHSG"], getDate: () => nextMonthlyEvent((y, m) => { let d = 13; const w = new Date(Date.UTC(y, m, d)).getUTCDay(); if (w === 6) d = 15; else if (w === 0) d = 14; return new Date(Date.UTC(y, m, d, 13, 30)); }) },
         { region: "Indonesia", title: "BI-Rate Keputusan Suku Bunga", impact: "Tinggi", assets: ["IHSG", "BBCA", "BMRI", "USD/IDR"], getDate: () => nextMonthlyEvent((y, m) => new Date(Date.UTC(y, m, nthWeekdayOfMonth(y, m, 3, 3), 7, 20))) },
         { region: "AS", title: "FOMC Federal Funds Rate", impact: "Tinggi", assets: ["USD/IDR", "Emas", "BTC", "IHSG"], getDate: () => {
-            const fomcCycle = [0, 2, 4, 5, 6, 8, 10, 11];
-            const now = new Date();
-            const nowY = now.getUTCFullYear();
-            for (const y of [nowY, nowY + 1]) {
-              for (const m of fomcCycle) {
-                const dt = new Date(Date.UTC(y, m, nthWeekdayOfMonth(y, m, 3, 3), 19, 0));
-                if (dt.getTime() > now.getTime()) return dt;
-              }
-            }
-            return new Date(Date.UTC(nowY + 1, 0, 27, 19, 0));
-          }
-        }
+          const fomc = [0, 2, 4, 5, 6, 8, 10, 11], now = new Date(), nowY = now.getUTCFullYear();
+          for (const y of [nowY, nowY + 1]) for (const m of fomc) { const dt = new Date(Date.UTC(y, m, nthWeekdayOfMonth(y, m, 3, 3), 19, 0)); if (dt.getTime() > now.getTime()) return dt; }
+          return new Date(Date.UTC(nowY + 1, 0, 27, 19, 0));
+        }}
       ].map((e) => ({ ...e, dt: e.getDate() })).sort((a, b) => a.dt - b.dt);
 
-      const container = document.getElementById("calendar-cards");
-      container.innerHTML = events.map((e) => {
+      document.getElementById("calendar-cards").innerHTML = events.map((e) => {
         const dateStr = e.dt.toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "short", day: "numeric", month: "short", year: "numeric" });
         const timeStr = e.dt.toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
         const impClass = e.impact === "Tinggi" ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" : "bg-amber-500/15 text-amber-600 dark:text-amber-400";
         return `<div class="rounded-xl p-3.5 border border-zinc-200 dark:border-white/[0.07] bg-zinc-50/70 dark:bg-[#0B0E14] flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-2 text-[10px]">
-            <span class="font-bold uppercase tracking-wider text-zinc-500">${e.region}</span>
-            <span class="px-2 py-0.5 rounded font-bold ${impClass}">${e.impact}</span>
-          </div>
+          <div class="flex items-center justify-between gap-2 text-[10px]"><span class="font-bold uppercase tracking-wider text-zinc-500">${e.region}</span><span class="px-2 py-0.5 rounded font-bold ${impClass}">${e.impact}</span></div>
           <div class="font-bold text-sm text-zinc-900 dark:text-zinc-100 leading-snug">${e.title}</div>
           <div class="text-xs font-mono num text-zinc-500 dark:text-zinc-400">${dateStr} · ${timeStr} WIB</div>
           <div class="text-xs font-mono font-bold num text-emerald-600 dark:text-emerald-400">${formatCountdown(e.dt)}</div>
@@ -1648,222 +1412,182 @@
       }).join("");
     }
 
-    // Kalkulator BEI + Dividend + Kurs + RR
-    function getBeiTick(p) {
-      if (p < 200) return 1;
-      if (p < 500) return 2;
-      if (p < 2000) return 5;
-      if (p < 5000) return 10;
-      return 25;
-    }
+    // Kalkulator
+    function getBeiTick(p) { return p < 200 ? 1 : p < 500 ? 2 : p < 2000 ? 5 : p < 5000 ? 10 : 25; }
     function updateAverageCalc() {
-      const p1 = parseFloat(document.getElementById("avg-p1").value) || 0;
-      const l1 = Math.max(0, parseInt(document.getElementById("avg-l1").value, 10) || 0);
-      const p2 = parseFloat(document.getElementById("avg-p2").value) || 0;
-      const l2 = Math.max(0, parseInt(document.getElementById("avg-l2").value, 10) || 0);
-      const fBuy = (parseFloat(document.getElementById("avg-fbuy").value) || 0) / 100;
-      const fSell = (parseFloat(document.getElementById("avg-fsell").value) || 0) / 100;
-      const out = document.getElementById("avg-output");
-      const totalShares = (l1 + l2) * 100;
+      const p1 = parseFloat(document.getElementById("avg-p1").value) || 0, l1 = Math.max(0, parseInt(document.getElementById("avg-l1").value, 10) || 0);
+      const p2 = parseFloat(document.getElementById("avg-p2").value) || 0, l2 = Math.max(0, parseInt(document.getElementById("avg-l2").value, 10) || 0);
+      const fBuy = (parseFloat(document.getElementById("avg-fbuy").value) || 0) / 100, fSell = (parseFloat(document.getElementById("avg-fsell").value) || 0) / 100;
+      const out = document.getElementById("avg-output"), totalShares = (l1 + l2) * 100;
       if (totalShares <= 0) { out.textContent = "Masukkan jumlah lot lebih dari 0."; return; }
-      const gross1 = p1 * l1 * 100, gross2 = p2 * l2 * 100;
-      const grossTotal = gross1 + gross2;
-      const netCost = grossTotal * (1 + fBuy);
-      const avgGross = grossTotal / totalShares;
-      const avgNet = netCost / totalShares;
-      const bep = fSell < 1 ? avgNet / (1 - fSell) : avgNet;
-      out.innerHTML = `
-        <div class="flex justify-between"><span>Total Posisi</span><strong>${(l1 + l2).toLocaleString("id-ID")} lot (${totalShares.toLocaleString("id-ID")} lbr)</strong></div>
-        <div class="flex justify-between"><span>Total Modal + Fee Beli</span><strong>Rp ${Math.round(netCost).toLocaleString("id-ID")}</strong></div>
-        <div class="flex justify-between"><span>Average Kotor</span><strong>Rp ${avgGross.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</strong></div>
-        <div class="flex justify-between text-emerald-600 dark:text-emerald-400"><span>Average Bersih (+fee)</span><strong>Rp ${avgNet.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</strong></div>
-        <div class="flex justify-between text-amber-600 dark:text-amber-400"><span>Harga Impas (BEP jual)</span><strong>Rp ${bep.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</strong></div>`;
+      const grossTotal = p1 * l1 * 100 + p2 * l2 * 100, netCost = grossTotal * (1 + fBuy);
+      const avgGross = grossTotal / totalShares, avgNet = netCost / totalShares, bep = fSell < 1 ? avgNet / (1 - fSell) : avgNet;
+      out.innerHTML = `<div class="flex justify-between"><span>Total Posisi</span><strong>${(l1 + l2).toLocaleString("id-ID")} lot (${totalShares.toLocaleString("id-ID")} lbr)</strong></div><div class="flex justify-between"><span>Total Modal + Fee Beli</span><strong>Rp ${Math.round(netCost).toLocaleString("id-ID")}</strong></div><div class="flex justify-between"><span>Average Kotor</span><strong>Rp ${avgGross.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</strong></div><div class="flex justify-between text-emerald-600 dark:text-emerald-400"><span>Average Bersih (+fee)</span><strong>Rp ${avgNet.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</strong></div><div class="flex justify-between text-amber-600 dark:text-amber-400"><span>Harga Impas (BEP jual)</span><strong>Rp ${bep.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</strong></div>`;
     }
     function updateAraArbCalc() {
-      const base = Math.floor(parseFloat(document.getElementById("ara-base").value) || 0);
-      const board = document.getElementById("ara-board").value;
-      const arbMode = document.getElementById("ara-arb-mode").value;
+      const base = Math.floor(parseFloat(document.getElementById("ara-base").value) || 0), board = document.getElementById("ara-board").value, arbMode = document.getElementById("ara-arb-mode").value;
       const out = document.getElementById("ara-output");
       if (base < 1) { out.textContent = "Masukkan harga valid."; return; }
-
       let araPct = 0.1, arbPct = 0.1, tick = 1, minP = 1;
-      if (board === "reguler") {
-        minP = 50;
-        tick = getBeiTick(base);
-        araPct = base <= 200 ? 0.35 : (base <= 5000 ? 0.25 : 0.20);
-        arbPct = arbMode === "sym" ? araPct : 0.15;
-      }
-      const rawAra = base * (1 + araPct);
-      const araTick = board === "reguler" ? getBeiTick(Math.floor(rawAra)) : 1;
-      const araPrice = Math.floor(Math.floor(rawAra) / araTick) * araTick;
-
-      const rawArb = Math.max(minP, base * (1 - arbPct));
-      const arbTick = board === "reguler" ? getBeiTick(Math.ceil(rawArb)) : 1;
-      const arbPrice = Math.max(minP, Math.ceil(Math.ceil(rawArb) / arbTick) * arbTick);
-
-      const araEff = ((araPrice - base) / base) * 100;
-      const arbEff = ((arbPrice - base) / base) * 100;
-
-      out.innerHTML = `
-        <div class="flex justify-between text-zinc-500"><span>Fraksi Harga Acuan</span><strong>Rp ${tick.toLocaleString("id-ID")}</strong></div>
-        <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between">
-          <div><div class="text-[10px] text-emerald-700 dark:text-emerald-300 font-semibold">Auto Rejection Atas (ARA)</div><div class="text-base font-bold text-emerald-600 dark:text-emerald-400">Rp ${araPrice.toLocaleString("id-ID")}</div></div>
-          <div class="text-right font-bold text-emerald-600 dark:text-emerald-400">+${araEff.toFixed(2)}%<div class="text-[9px] font-normal opacity-75">Batas +${Math.round(araPct * 100)}%</div></div>
-        </div>
-        <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 flex items-center justify-between">
-          <div><div class="text-[10px] text-rose-700 dark:text-rose-300 font-semibold">Auto Rejection Bawah (ARB)</div><div class="text-base font-bold text-rose-600 dark:text-rose-400">Rp ${arbPrice.toLocaleString("id-ID")}</div></div>
-          <div class="text-right font-bold text-rose-600 dark:text-rose-400">${arbEff.toFixed(2)}%<div class="text-[9px] font-normal opacity-75">Batas -${Math.round(arbPct * 100)}%</div></div>
-        </div>`;
+      if (board === "reguler") { minP = 50; tick = getBeiTick(base); araPct = base <= 200 ? 0.35 : (base <= 5000 ? 0.25 : 0.20); arbPct = arbMode === "sym" ? araPct : 0.15; }
+      const rawAra = base * (1 + araPct), araTick = board === "reguler" ? getBeiTick(Math.floor(rawAra)) : 1, araPrice = Math.floor(Math.floor(rawAra) / araTick) * araTick;
+      const rawArb = Math.max(minP, base * (1 - arbPct)), arbTick = board === "reguler" ? getBeiTick(Math.ceil(rawArb)) : 1, arbPrice = Math.max(minP, Math.ceil(Math.ceil(rawArb) / arbTick) * arbTick);
+      out.innerHTML = `<div class="flex justify-between text-zinc-500"><span>Fraksi Harga Acuan</span><strong>Rp ${tick.toLocaleString("id-ID")}</strong></div>
+        <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between"><div><div class="text-[10px] text-emerald-700 dark:text-emerald-300 font-semibold">Auto Rejection Atas (ARA)</div><div class="text-base font-bold text-emerald-600 dark:text-emerald-400">Rp ${araPrice.toLocaleString("id-ID")}</div></div><div class="text-right font-bold text-emerald-600 dark:text-emerald-400">+${(((araPrice - base) / base) * 100).toFixed(2)}%<div class="text-[9px] font-normal opacity-75">Batas +${Math.round(araPct * 100)}%</div></div></div>
+        <div class="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 flex items-center justify-between"><div><div class="text-[10px] text-rose-700 dark:text-rose-300 font-semibold">Auto Rejection Bawah (ARB)</div><div class="text-base font-bold text-rose-600 dark:text-rose-400">Rp ${arbPrice.toLocaleString("id-ID")}</div></div><div class="text-right font-bold text-rose-600 dark:text-rose-400">${(((arbPrice - base) / base) * 100).toFixed(2)}%<div class="text-[9px] font-normal opacity-75">Batas -${Math.round(arbPct * 100)}%</div></div></div>`;
     }
     function updateDivCalc() {
-      const price = parseFloat(document.getElementById("div-price").value) || 0;
-      const dps = parseFloat(document.getElementById("div-dps").value) || 0;
-      const lots = Math.max(0, parseInt(document.getElementById("div-lots").value, 10) || 0);
-      const taxPct = parseFloat(document.getElementById("div-tax").value) || 0;
+      const price = parseFloat(document.getElementById("div-price").value) || 0, dps = parseFloat(document.getElementById("div-dps").value) || 0;
+      const lots = Math.max(0, parseInt(document.getElementById("div-lots").value, 10) || 0), taxPct = parseFloat(document.getElementById("div-tax").value) || 0;
       const out = document.getElementById("div-output");
       if (price <= 0) { out.textContent = "Harga saham harus lebih dari 0."; return; }
-      const grossYield = (dps / price) * 100;
-      const netYield = grossYield * (1 - taxPct / 100);
-      const grossDiv = dps * lots * 100;
-      const taxAmt = grossDiv * (taxPct / 100);
-      const netDiv = grossDiv - taxAmt;
-      out.innerHTML = `
-        <div class="flex justify-between"><span>Modal Saham</span><strong>Rp ${Math.round(price * lots * 100).toLocaleString("id-ID")}</strong></div>
-        <div class="flex justify-between"><span>Dividend Yield Kotor</span><strong>${grossYield.toFixed(2)}%</strong></div>
-        <div class="flex justify-between text-emerald-600 dark:text-emerald-400"><span>Dividend Yield Bersih</span><strong>${netYield.toFixed(2)}%</strong></div>
-        <div class="flex justify-between"><span>Dividen Kotor</span><strong>Rp ${Math.round(grossDiv).toLocaleString("id-ID")}</strong></div>
-        <div class="flex justify-between text-rose-500"><span>Pajak (${taxPct}%)</span><strong>-Rp ${Math.round(taxAmt).toLocaleString("id-ID")}</strong></div>
-        <div class="flex justify-between text-emerald-600 dark:text-emerald-400"><span>Dividen Diterima Bersih</span><strong>Rp ${Math.round(netDiv).toLocaleString("id-ID")}</strong></div>`;
+      const grossYield = (dps / price) * 100, netYield = grossYield * (1 - taxPct / 100), grossDiv = dps * lots * 100, taxAmt = grossDiv * (taxPct / 100);
+      out.innerHTML = `<div class="flex justify-between"><span>Modal Saham</span><strong>Rp ${Math.round(price * lots * 100).toLocaleString("id-ID")}</strong></div><div class="flex justify-between"><span>Dividend Yield Kotor</span><strong>${grossYield.toFixed(2)}%</strong></div><div class="flex justify-between text-emerald-600 dark:text-emerald-400"><span>Dividend Yield Bersih</span><strong>${netYield.toFixed(2)}%</strong></div><div class="flex justify-between"><span>Dividen Kotor</span><strong>Rp ${Math.round(grossDiv).toLocaleString("id-ID")}</strong></div><div class="flex justify-between text-rose-500"><span>Pajak (${taxPct}%)</span><strong>-Rp ${Math.round(taxAmt).toLocaleString("id-ID")}</strong></div><div class="flex justify-between text-emerald-600 dark:text-emerald-400"><span>Dividen Diterima Bersih</span><strong>Rp ${Math.round(grossDiv - taxAmt).toLocaleString("id-ID")}</strong></div>`;
     }
-    function syncConverterFromUsd() {
-      const usd = parseFloat(document.getElementById("conv-usd").value) || 0;
-      document.getElementById("conv-idr").value = Math.round(usd * currentUsdIdr);
-    }
-    function syncConverterFromIdr() {
-      const idr = parseFloat(document.getElementById("conv-idr").value) || 0;
-      document.getElementById("conv-usd").value = (idr / currentUsdIdr).toFixed(2);
-    }
+    function syncConverterFromUsd() { document.getElementById("conv-idr").value = Math.round((parseFloat(document.getElementById("conv-usd").value) || 0) * currentUsdIdr); }
+    function syncConverterFromIdr() { document.getElementById("conv-usd").value = ((parseFloat(document.getElementById("conv-idr").value) || 0) / currentUsdIdr).toFixed(2); }
     function updateRR() {
-      const entry = parseFloat(document.getElementById("rr-entry").value) || 0;
-      const sl = parseFloat(document.getElementById("rr-sl").value) || 0;
-      const tp = parseFloat(document.getElementById("rr-tp").value) || 0;
-      const riskAmt = parseFloat(document.getElementById("rr-risk-amt").value) || 0;
-      const out = document.getElementById("rr-output");
-      const riskPerUnit = Math.abs(entry - sl), rewardPerUnit = Math.abs(tp - entry);
+      const entry = parseFloat(document.getElementById("rr-entry").value) || 0, sl = parseFloat(document.getElementById("rr-sl").value) || 0, tp = parseFloat(document.getElementById("rr-tp").value) || 0, riskAmt = parseFloat(document.getElementById("rr-risk-amt").value) || 0;
+      const out = document.getElementById("rr-output"), riskPerUnit = Math.abs(entry - sl), rewardPerUnit = Math.abs(tp - entry);
       if (riskPerUnit === 0) { out.textContent = "Entry dan Stop Loss tidak boleh sama."; return; }
       const units = Math.floor(riskAmt / riskPerUnit);
-      out.innerHTML = `
-        <div class="flex justify-between"><span>Rasio Risk / Reward</span><strong class="text-emerald-600 dark:text-emerald-400">1 : ${(rewardPerUnit / riskPerUnit).toFixed(2)}</strong></div>
-        <div class="flex justify-between"><span>Risiko per lembar</span><strong>Rp ${riskPerUnit.toLocaleString("id-ID")}</strong></div>
-        <div class="flex justify-between"><span>Maks. Ukuran Posisi</span><strong>${units.toLocaleString("id-ID")} unit (${Math.floor(units / 100)} lot)</strong></div>
-        <div class="flex justify-between"><span>Potensi Profit di TP</span><strong class="text-emerald-600 dark:text-emerald-400">Rp ${Math.round(units * rewardPerUnit).toLocaleString("id-ID")}</strong></div>`;
+      out.innerHTML = `<div class="flex justify-between"><span>Rasio Risk / Reward</span><strong class="text-emerald-600 dark:text-emerald-400">1 : ${(rewardPerUnit / riskPerUnit).toFixed(2)}</strong></div><div class="flex justify-between"><span>Risiko per lembar</span><strong>Rp ${riskPerUnit.toLocaleString("id-ID")}</strong></div><div class="flex justify-between"><span>Maks. Ukuran Posisi</span><strong>${units.toLocaleString("id-ID")} unit (${Math.floor(units / 100)} lot)</strong></div><div class="flex justify-between"><span>Potensi Profit di TP</span><strong class="text-emerald-600 dark:text-emerald-400">Rp ${Math.round(units * rewardPerUnit).toLocaleString("id-ID")}</strong></div>`;
+    }
+
+    // Portofolio, Drawer & Alert
+    function initPortfolioSelect() { document.getElementById("pf-symbol").innerHTML = ALL_ASSETS.map((a) => `<option value="${a.id}">${a.name}</option>`).join(""); }
+    function renderPortfolio() {
+      const list = document.getElementById("pf-list"), sum = document.getElementById("pf-summary");
+      if (!portfolio.length) { sum.innerHTML = `<span class="text-zinc-500">Belum ada posisi tercatat.</span>`; list.innerHTML = ""; return; }
+      let totalCost = 0, totalVal = 0;
+      list.innerHTML = portfolio.map((p, i) => {
+        const a = assetState[p.id], mult = a?.category === "STOCK" ? 100 : 1, live = a?.price ?? p.avg, rate = a?.prefix === "$" ? currentUsdIdr : 1;
+        const cost = p.qty * mult * p.avg * rate, val = p.qty * mult * live * rate, pnl = val - cost, pct = cost > 0 ? (pnl / cost) * 100 : 0;
+        totalCost += cost; totalVal += val;
+        return `<div class="py-2.5 flex items-center justify-between gap-2"><div><strong>${a?.name || p.id}</strong> · ${p.qty} ${a?.category === "STOCK" ? "lot" : "unit"} @ ${p.avg.toLocaleString("id-ID")}</div><div class="flex items-center gap-3 font-mono num"><span class="${pnl >= 0 ? "text-emerald-500" : "text-rose-500"} font-bold">${pnl >= 0 ? "+" : ""}Rp ${Math.round(pnl).toLocaleString("id-ID")} (${pct.toFixed(2)}%)</span><button type="button" data-pf-del="${i}" class="text-zinc-400 hover:text-rose-500">Hapus</button></div></div>`;
+      }).join("");
+      list.querySelectorAll("[data-pf-del]").forEach((b) => b.addEventListener("click", () => { portfolio.splice(Number(b.dataset.pfDel), 1); savePortfolio(); renderPortfolio(); }));
+      const tPnl = totalVal - totalCost, tPct = totalCost > 0 ? (tPnl / totalCost) * 100 : 0;
+      sum.innerHTML = `<span>Modal: <strong>Rp ${Math.round(totalCost).toLocaleString("id-ID")}</strong></span><span>Nilai: <strong>Rp ${Math.round(totalVal).toLocaleString("id-ID")}</strong></span><span class="${tPnl >= 0 ? "text-emerald-500" : "text-rose-500"}">PnL: <strong>${tPnl >= 0 ? "+" : ""}Rp ${Math.round(tPnl).toLocaleString("id-ID")} (${tPct.toFixed(2)}%)</strong></span>`;
+    }
+
+    function openAssetDrawer(id) {
+      const a = assetState[id]; if (!a) return;
+      document.getElementById("drw-symbol").textContent = a.name; document.getElementById("drw-desc").textContent = a.desc;
+      document.getElementById("drw-price").textContent = formatPrice(a, a.price);
+      const up = (a.changePct ?? 0) >= 0, chgEl = document.getElementById("drw-chg");
+      chgEl.textContent = a.changePct != null ? `${up ? "+" : ""}${a.changePct.toFixed(2)}% hari ini` : "-";
+      chgEl.className = `text-xs font-semibold ${up ? "text-emerald-500" : "text-rose-500"}`;
+      document.getElementById("drw-hl").textContent = `R: ${formatPrice(a, a.low)} · T: ${formatPrice(a, a.high)}`;
+      document.getElementById("drw-btn-chart").onclick = () => { closeAssetDrawer(); openChartForAsset(id); };
+      document.getElementById("drw-btn-calc").onclick = () => {
+        closeAssetDrawer();
+        if (a.price != null) { document.getElementById("avg-p1").value = Math.round(a.price); document.getElementById("ara-base").value = Math.round(a.price); updateAverageCalc(); updateAraArbCalc(); }
+        openTab("kalkulator");
+      };
+      document.getElementById("drw-alert-target").value = a.price != null ? a.price : "";
+      document.getElementById("drw-alert-save").onclick = () => {
+        const target = parseFloat(document.getElementById("drw-alert-target").value), cond = document.getElementById("drw-alert-cond").value;
+        if (!Number.isFinite(target)) return;
+        priceAlerts.push({ id, cond, target, triggered: false }); saveAlerts(); renderAlerts();
+        if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+        closeAssetDrawer(); openTab("portofolio");
+      };
+      const code = (a.ticker || a.name).replace(".JK","").replace("/USDT","");
+      const rel = allNewsItems.filter((n) => `${n.title} ${n.body}`.toUpperCase().includes(code.toUpperCase())).slice(0, 3);
+      document.getElementById("drw-news").innerHTML = rel.length ? rel.map((n) => `<a href="${n.url}" target="_blank" rel="noopener" class="block p-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E14] border border-zinc-200/70 dark:border-white/[0.06] hover:border-emerald-500/40 font-semibold text-zinc-800 dark:text-zinc-200">${n.title}</a>`).join("") : `<div>Belum ada berita terbaru yang menyebut ${code}.</div>`;
+      document.getElementById("asset-drawer-backdrop").classList.remove("hidden");
+      document.getElementById("asset-drawer").classList.remove("translate-x-full");
+    }
+    function closeAssetDrawer() {
+      document.getElementById("asset-drawer-backdrop").classList.add("hidden");
+      document.getElementById("asset-drawer").classList.add("translate-x-full");
+    }
+
+    function renderAlerts() {
+      const el = document.getElementById("alerts-list");
+      if (!priceAlerts.length) { el.innerHTML = `<div class="text-zinc-500 text-[11px]">Belum ada pengingat harga aktif.</div>`; return; }
+      el.innerHTML = priceAlerts.map((al, i) => `<div class="flex items-center justify-between gap-2 text-[11px] font-mono py-1.5 border-b border-zinc-200/60 dark:border-white/[0.05]"><span class="${al.triggered ? "text-amber-400 font-bold" : "text-zinc-400"}">${al.triggered ? "● TERCAPAI " : "○ "}${assetState[al.id]?.name || al.id} ${al.cond === "gte" ? "≥" : "≤"} ${al.target.toLocaleString("id-ID")}</span><button type="button" data-al-del="${i}" class="text-zinc-500 hover:text-rose-500">Hapus</button></div>`).join("");
+      el.querySelectorAll("[data-al-del]").forEach((b) => b.addEventListener("click", () => { priceAlerts.splice(Number(b.dataset.alDel), 1); saveAlerts(); renderAlerts(); }));
+    }
+
+    function checkPriceAlerts() {
+      let changed = false;
+      priceAlerts.forEach((al) => {
+        if (al.triggered) return;
+        const a = assetState[al.id]; if (!a || a.price == null) return;
+        if ((al.cond === "gte" && a.price >= al.target) || (al.cond === "lte" && a.price <= al.target)) {
+          al.triggered = true; changed = true;
+          const msg = `${a.name} menyentuh ${formatPrice(a, a.price)}`;
+          const t = document.createElement("div"); t.className = "pointer-events-auto p-3 rounded-xl bg-amber-500 text-black text-xs font-bold shadow-xl"; t.textContent = `Pengingat Harga: ${msg}`;
+          document.getElementById("alert-toast-wrap").appendChild(t); setTimeout(() => t.remove(), 6000);
+          if ("Notification" in window && Notification.permission === "granted") new Notification("NadiPasar", { body: msg });
+        }
+      });
+      if (changed) { saveAlerts(); renderAlerts(); }
     }
 
     // Event Listeners
     document.querySelectorAll(".tab-btn, .mnav-btn").forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab)));
     document.querySelectorAll(".summary-card").forEach((c) => c.addEventListener("click", () => openChartForAsset(c.dataset.cardId)));
+    document.querySelectorAll(".div-sym-btn").forEach((b) => b.addEventListener("click", () => openChartForAsset(b.dataset.openSym)));
     document.querySelectorAll(".cat-btn").forEach((b) => b.addEventListener("click", () => { activeCategory = b.dataset.cat; syncCategoryButtons(); applyFiltersAndSort(); }));
-
-    document.getElementById("toggle-heatmap-btn").addEventListener("click", (e) => {
-      const grid = document.getElementById("group-heatmap-grid");
-      const hidden = grid.classList.toggle("hidden");
-      e.target.textContent = hidden ? "Tampilkan" : "Sembunyikan";
-      if (!hidden) renderHeatmap();
-    });
-
-    document.querySelectorAll(".sort-th").forEach((th) => th.addEventListener("click", () => {
-      const key = th.dataset.sort;
-      const firstDir = (key === "name" || key === "category" || key === "low") ? "asc" : "desc";
-      if (sortKey !== key) { sortKey = key; sortDir = firstDir; }
-      else if (sortDir === firstDir) sortDir = firstDir === "desc" ? "asc" : "desc";
-      else { sortKey = "default"; sortDir = "asc"; }
-      syncSortUI(); applyFiltersAndSort();
-    }));
-    document.getElementById("sort-select").addEventListener("change", (e) => {
-      const [key, dir] = e.target.value.split(":");
-      sortKey = key; sortDir = dir || "asc";
-      syncSortUI(); applyFiltersAndSort();
-    });
-
-    document.getElementById("search-input").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      document.getElementById("clear-search-btn").classList.toggle("hidden", !searchQuery);
-      syncGroupChips(); applyFiltersAndSort();
-    });
-    document.getElementById("clear-search-btn").addEventListener("click", () => {
-      searchQuery = "";
-      document.getElementById("search-input").value = "";
-      document.getElementById("clear-search-btn").classList.add("hidden");
-      syncGroupChips(); applyFiltersAndSort();
-    });
-
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-      try { localStorage.setItem(THEME_KEY, isDark() ? "dark" : "light"); } catch (_) {}
-      syncThemeUI();
-      if (!document.getElementById("tab-grafik").classList.contains("hidden")) renderActiveChart();
-    });
-
-    document.querySelectorAll(".ncat-btn").forEach((btn) => btn.addEventListener("click", () => {
-      activeNewsCategory = btn.dataset.ncat;
-      newsVisibleLimit = NEWS_PAGE_SIZE;
-      document.querySelectorAll(".ncat-btn").forEach((b) => {
-        b.className = b.dataset.ncat === activeNewsCategory
-          ? "ncat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-emerald-500 text-[#03120c]"
-          : "ncat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300";
-      });
-      renderNewsList();
-    }));
+    document.getElementById("toggle-heatmap-btn").addEventListener("click", (e) => { const grid = document.getElementById("group-heatmap-grid"); const hidden = grid.classList.toggle("hidden"); e.target.textContent = hidden ? "Tampilkan" : "Sembunyikan"; if (!hidden) renderHeatmap(); });
+    document.querySelectorAll(".sort-th").forEach((th) => th.addEventListener("click", () => { const key = th.dataset.sort, firstDir = (key === "name" || key === "category" || key === "low") ? "asc" : "desc"; if (sortKey !== key) { sortKey = key; sortDir = firstDir; } else if (sortDir === firstDir) sortDir = firstDir === "desc" ? "asc" : "desc"; else { sortKey = "default"; sortDir = "asc"; } syncSortUI(); applyFiltersAndSort(); }));
+    document.getElementById("sort-select").addEventListener("change", (e) => { const [key, dir] = e.target.value.split(":"); sortKey = key; sortDir = dir || "asc"; syncSortUI(); applyFiltersAndSort(); });
+    document.getElementById("search-input").addEventListener("input", (e) => { searchQuery = e.target.value; document.getElementById("clear-search-btn").classList.toggle("hidden", !searchQuery); syncGroupChips(); applyFiltersAndSort(); });
+    document.getElementById("clear-search-btn").addEventListener("click", () => { searchQuery = ""; document.getElementById("search-input").value = ""; document.getElementById("clear-search-btn").classList.add("hidden"); syncGroupChips(); applyFiltersAndSort(); });
+    document.getElementById("theme-toggle").addEventListener("click", () => { document.documentElement.classList.toggle("dark"); try { localStorage.setItem(THEME_KEY, isDark() ? "dark" : "light"); } catch (_) {} syncThemeUI(); if (!document.getElementById("tab-grafik").classList.contains("hidden")) renderActiveChart(); });
+    document.querySelectorAll(".ncat-btn").forEach((btn) => btn.addEventListener("click", () => { activeNewsCategory = btn.dataset.ncat; newsVisibleLimit = NEWS_PAGE_SIZE; document.querySelectorAll(".ncat-btn").forEach((b) => { b.className = b.dataset.ncat === activeNewsCategory ? "ncat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-emerald-500 text-[#03120c]" : "ncat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-zinc-100 dark:bg-elevated text-zinc-600 dark:text-zinc-300"; }); renderNewsList(); }));
     document.getElementById("news-search-input").addEventListener("input", (e) => { newsSearchQuery = e.target.value; newsVisibleLimit = NEWS_PAGE_SIZE; renderNewsList(); });
     document.getElementById("load-more-news-btn").addEventListener("click", () => { newsVisibleLimit += NEWS_PAGE_SIZE; renderNewsList(); });
     document.getElementById("refresh-news-btn").addEventListener("click", fetchMarketNews);
-
-    document.querySelectorAll(".ksub-btn").forEach((btn) => btn.addEventListener("click", () => {
-      const target = btn.dataset.ksub;
-      document.querySelectorAll(".ksub-btn").forEach((b) => b.classList.toggle("active", b.dataset.ksub === target));
-      document.getElementById("kal-makro").classList.toggle("hidden", target !== "makro");
-      document.getElementById("kal-dividen").classList.toggle("hidden", target !== "dividen");
-    }));
-    document.querySelectorAll(".csub-btn").forEach((btn) => btn.addEventListener("click", () => {
-      const target = btn.dataset.csub;
-      document.querySelectorAll(".csub-btn").forEach((b) => b.classList.toggle("active", b.dataset.csub === target));
-      document.getElementById("calc-bei").classList.toggle("hidden", target !== "bei");
-      document.getElementById("calc-yield").classList.toggle("hidden", target !== "yield");
-      document.getElementById("calc-trading").classList.toggle("hidden", target !== "trading");
-    }));
-
+    document.querySelectorAll(".ksub-btn").forEach((btn) => btn.addEventListener("click", () => { const target = btn.dataset.ksub; document.querySelectorAll(".ksub-btn").forEach((b) => b.classList.toggle("active", b.dataset.ksub === target)); document.getElementById("kal-makro").classList.toggle("hidden", target !== "makro"); document.getElementById("kal-dividen").classList.toggle("hidden", target !== "dividen"); }));
+    document.querySelectorAll(".csub-btn").forEach((btn) => btn.addEventListener("click", () => { const target = btn.dataset.csub; document.querySelectorAll(".csub-btn").forEach((b) => b.classList.toggle("active", b.dataset.csub === target)); document.getElementById("calc-bei").classList.toggle("hidden", target !== "bei"); document.getElementById("calc-yield").classList.toggle("hidden", target !== "yield"); document.getElementById("calc-trading").classList.toggle("hidden", target !== "trading"); }));
     ["avg-p1","avg-l1","avg-p2","avg-l2","avg-fbuy","avg-fsell"].forEach((id) => document.getElementById(id).addEventListener("input", updateAverageCalc));
-    ["ara-base","ara-board","ara-arb-mode"].forEach((id) => document.getElementById(id).addEventListener("input", updateAraArbCalc));
-    ["ara-board","ara-arb-mode"].forEach((id) => document.getElementById(id).addEventListener("change", updateAraArbCalc));
-    ["div-price","div-dps","div-lots","div-tax"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateDivCalc);
-      document.getElementById(id).addEventListener("change", updateDivCalc);
-    });
-    document.getElementById("conv-usd").addEventListener("input", syncConverterFromUsd);
-    document.getElementById("conv-idr").addEventListener("input", syncConverterFromIdr);
+    ["ara-base","ara-board","ara-arb-mode"].forEach((id) => { document.getElementById(id).addEventListener("input", updateAraArbCalc); document.getElementById(id).addEventListener("change", updateAraArbCalc); });
+    ["div-price","div-dps","div-lots","div-tax"].forEach((id) => { document.getElementById(id).addEventListener("input", updateDivCalc); document.getElementById(id).addEventListener("change", updateDivCalc); });
+    document.getElementById("conv-usd").addEventListener("input", syncConverterFromUsd); document.getElementById("conv-idr").addEventListener("input", syncConverterFromIdr);
     ["rr-entry","rr-sl","rr-tp","rr-risk-amt"].forEach((id) => document.getElementById(id).addEventListener("input", updateRR));
 
+    document.getElementById("pf-add-btn").addEventListener("click", () => {
+      const id = document.getElementById("pf-symbol").value, qty = parseFloat(document.getElementById("pf-qty").value) || 0, avg = parseFloat(document.getElementById("pf-avg").value) || 0;
+      if (!id || qty <= 0 || avg <= 0) return;
+      portfolio.push({ id, qty, avg, ts: Date.now() }); savePortfolio();
+      document.getElementById("pf-qty").value = ""; document.getElementById("pf-avg").value = ""; renderPortfolio();
+    });
+    document.getElementById("export-json-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ watchlist: [...watchlist], portfolio, priceAlerts }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nadipasar-backup.json"; a.click();
+    });
+    document.getElementById("import-json-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (Array.isArray(d.watchlist)) { watchlist.clear(); d.watchlist.forEach((id) => { if (assetState[id]) watchlist.add(id); }); saveWatchlist(); }
+          if (Array.isArray(d.portfolio)) { portfolio = d.portfolio.filter((p) => p && assetState[p.id]); savePortfolio(); }
+          if (Array.isArray(d.priceAlerts)) { priceAlerts = d.priceAlerts.filter((a) => a && assetState[a.id]); saveAlerts(); }
+          renderPortfolio(); renderAlerts(); updateCategoryCounts(); applyFiltersAndSort();
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById("asset-drawer-backdrop").addEventListener("click", closeAssetDrawer);
+    document.getElementById("drw-close-btn").addEventListener("click", closeAssetDrawer);
+
     // Inisialisasi
-    loadTheme();
-    updateBeiStatus();
-    setInterval(updateBeiStatus, 1000);
-    initGroupChips();
-    initTickerTape();
-    initMarketLists();
-    initChartSelector();
-    loadSnapshot();
-    renderHeatmap();
-    renderCalendar();
-    setInterval(renderCalendar, 60000);
-    updateAverageCalc();
-    updateAraArbCalc();
-    updateDivCalc();
-    syncConverterFromUsd();
-    updateRR();
-    fetchMarketNews();
-    connectBinanceWS();
-    fetchWorkerMarketData();
-    setInterval(fetchWorkerMarketData, WORKER_REFRESH_MS);
+    loadTheme(); updateBeiStatus(); setInterval(updateBeiStatus, 1000);
+    initGroupChips(); initTickerTape(); initMarketLists(); initChartSelector(); initPortfolioSelect();
+    loadSnapshot(); renderHeatmap(); renderCalendar(); setInterval(renderCalendar, 60000);
+    updateAverageCalc(); updateAraArbCalc(); updateDivCalc(); syncConverterFromUsd(); updateRR();
+    renderPortfolio(); renderAlerts();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    const params = new URLSearchParams(window.location.search);
+    const qSym = params.get("sym"), qTab = params.get("tab");
+    if (qSym && assetState[qSym]) openChartForAsset(qSym); else if (qTab && document.getElementById(`tab-${qTab}`)) openTab(qTab);
+    fetchMarketNews(); connectBinanceWS(); fetchWorkerMarketData(); setInterval(fetchWorkerMarketData, WORKER_REFRESH_MS);
   </script>
 </body>
 </html>
