@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NadiPasar - Semua Pasar, Satu Nadi</title>
-  <meta name="description" content="NadiPasar - Semua Pasar, Satu Nadi. Portal finansial real-time untuk LQ45, saham konglomerasi IDX, top 20 kripto, forex, dan komoditas." />
+  <meta name="description" content="NadiPasar - Semua Pasar, Satu Nadi. Portal finansial real-time untuk saham IDX, top 20 kripto, forex, dan komoditas." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -21,36 +21,14 @@
   </script>
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <style>
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 65s linear infinite;
-    }
-    .ticker-track:hover {
-      animation-play-state: paused;
-    }
-    @keyframes flashGreen {
-      0% { background-color: rgba(16, 185, 129, 0.32); }
-      100% { background-color: transparent; }
-    }
-    @keyframes flashRed {
-      0% { background-color: rgba(244, 63, 94, 0.32); }
-      100% { background-color: transparent; }
-    }
-    .flash-up {
-      animation: flashGreen 1s ease-out;
-    }
-    .flash-down {
-      animation: flashRed 1s ease-out;
-    }
-    .tab-btn.active {
-      background-color: #2563eb;
-      color: #ffffff;
-    }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .ticker-track { display: flex; width: max-content; animation: marquee 65s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes flashGreen { 0% { background-color: rgba(16, 185, 129, 0.32); } 100% { background-color: transparent; } }
+    @keyframes flashRed { 0% { background-color: rgba(244, 63, 94, 0.32); } 100% { background-color: transparent; } }
+    .flash-up { animation: flashGreen 1s ease-out; }
+    .flash-down { animation: flashRed 1s ease-out; }
+    .tab-btn.active { background-color: #2563eb; color: #ffffff; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
@@ -64,86 +42,49 @@
   <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow">
-          NP
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow">NP</div>
         <div>
-          <div class="font-extrabold text-lg leading-tight tracking-tight">
-            Nadi<span class="text-blue-600 dark:text-blue-400">Pasar</span>
-          </div>
-          <div class="text-[10px] tracking-widest uppercase text-slate-500 dark:text-slate-400 font-semibold">
-            Semua Pasar, Satu Nadi
-          </div>
+          <div class="font-extrabold text-lg leading-tight tracking-tight">Nadi<span class="text-blue-600 dark:text-blue-400">Pasar</span></div>
+          <div class="text-[10px] tracking-widest uppercase text-slate-500 dark:text-slate-400 font-semibold">Semua Pasar, Satu Nadi</div>
         </div>
       </div>
-
       <div class="flex items-center gap-2.5">
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900">
           <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
           <span id="status-text">Menghubungkan...</span>
         </div>
-        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-          Mode Terang
-        </button>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Mode Terang</button>
       </div>
     </div>
-
-    <!-- Navigation Tabs -->
     <div class="max-w-7xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto">
-      <button data-tab="pasar" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
-        Pasar Utama
-      </button>
-      <button data-tab="grafik" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
-        Grafik Interaktif
-      </button>
-      <button data-tab="berita" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
-        Berita Pasar
-      </button>
-      <button data-tab="kalender" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
-        Kalender Ekonomi
-      </button>
-      <button data-tab="kalkulator" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
-        Kalkulator &amp; Alat
-      </button>
+      <button data-tab="pasar" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Pasar Utama</button>
+      <button data-tab="grafik" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Grafik Interaktif</button>
+      <button data-tab="berita" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Berita Pasar</button>
+      <button data-tab="kalender" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Kalender Ekonomi</button>
+      <button data-tab="kalkulator" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Kalkulator &amp; Alat</button>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-
     <!-- Summary Cards -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div id="card-BTCUSDT" class="rounded-xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          <span>Kripto Utama</span>
-          <span id="card-chg-BTCUSDT" class="font-mono">-</span>
-        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500"><span>Kripto Utama</span><span id="card-chg-BTCUSDT" class="font-mono">-</span></div>
         <div class="text-sm font-bold mt-1">BTC/USDT</div>
         <div id="card-price-BTCUSDT" class="text-2xl font-mono font-bold mt-1">-</div>
       </div>
-
       <div id="card-IDR=X" class="rounded-xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          <span>Kurs Rupiah</span>
-          <span id="card-chg-IDR=X" class="font-mono">-</span>
-        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500"><span>Kurs Rupiah</span><span id="card-chg-IDR=X" class="font-mono">-</span></div>
         <div class="text-sm font-bold mt-1">USD/IDR</div>
         <div id="card-price-IDR=X" class="text-2xl font-mono font-bold mt-1">-</div>
       </div>
-
       <div id="card-^JKSE" class="rounded-xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          <span>Indeks Saham</span>
-          <span id="card-chg-^JKSE" class="font-mono">-</span>
-        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500"><span>Indeks Saham</span><span id="card-chg-^JKSE" class="font-mono">-</span></div>
         <div class="text-sm font-bold mt-1">IHSG</div>
         <div id="card-price-^JKSE" class="text-2xl font-mono font-bold mt-1">-</div>
       </div>
-
       <div id="card-GC=F" class="rounded-xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          <span>Komoditas Emas</span>
-          <span id="card-chg-GC=F" class="font-mono">-</span>
-        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500"><span>Komoditas Emas</span><span id="card-chg-GC=F" class="font-mono">-</span></div>
         <div class="text-sm font-bold mt-1">Emas (GC=F)</div>
         <div id="card-price-GC=F" class="text-2xl font-mono font-bold mt-1">-</div>
       </div>
@@ -156,30 +97,22 @@
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
             <div>
               <h1 class="font-bold text-lg">Harga Pasar Real-Time</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">
-                Top 20 Kripto live dari Binance WebSocket • LQ45, Konglomerasi, Forex, &amp; Komoditas via Cloudflare Worker tiap 45 detik (batch 15 simbol)
-              </p>
-              <p id="last-worker-sync" class="text-[11px] font-mono text-slate-400 mt-0.5">
-                Sinkronisasi terakhir: menunggu...
-              </p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Top 20 Kripto live Binance WS • Saham IDX, Forex &amp; Komoditas via Cloudflare Worker tiap 60 detik</p>
+              <p id="last-worker-sync" class="text-[11px] font-mono text-slate-400 mt-0.5">Sinkronisasi terakhir: menunggu...</p>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center gap-2">
               <span id="visible-count" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap"></span>
-              <input id="search-input" type="text" placeholder="Cari aset atau grup (mis. BTC, Barito, Djarum, LQ45)..." class="px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-72" />
+              <input id="search-input" type="text" placeholder="Cari emiten / tokoh (Prajogo, Haji Isam, Salim, Bakrie, MNC, Danantara)..." class="px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-80" />
             </div>
           </div>
-
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
-            <button data-cat="ALL" class="cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-blue-600 text-white">Semua</button>
-            <button data-cat="CRYPTO" class="cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Kripto (20)</button>
-            <button data-cat="LQ45" class="cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">LQ45 (45)</button>
-            <button data-cat="KONGLO" class="cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Konglomerasi</button>
-            <button data-cat="STOCK" class="cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Semua Saham &amp; Indeks</button>
-            <button data-cat="FOREX" class="cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Forex</button>
-            <button data-cat="COMMODITY" class="cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Komoditas</button>
+            <button data-cat="ALL" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-blue-600 text-white">Semua</button>
+            <button data-cat="CRYPTO" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Kripto</button>
+            <button data-cat="STOCK" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Saham</button>
+            <button data-cat="FOREX" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Forex</button>
+            <button data-cat="COMMODITY" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Komoditas</button>
           </div>
         </div>
-
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 dark:bg-slate-800/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -206,7 +139,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="font-bold text-lg" id="chart-title">Grafik Candlestick Live - BTC/USDT</h2>
-            <p class="text-xs text-slate-500">Pilih instrumen kripto untuk chart Binance atau IDX, Forex, &amp; Komoditas via TradingView</p>
+            <p class="text-xs text-slate-500">Kripto dari chart Binance • Saham IDX, Forex &amp; Komoditas via TradingView</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="chart-symbol-select" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></select>
@@ -218,7 +151,6 @@
             </div>
           </div>
         </div>
-
         <div id="lw-chart-container" class="w-full h-[420px]"></div>
         <div id="tv-chart-container" class="w-full h-[460px] hidden rounded-lg overflow-hidden"></div>
       </div>
@@ -229,9 +161,7 @@
       <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-lg">Berita Pasar Terkini</h2>
-          <button id="refresh-news-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
-            Muat Ulang
-          </button>
+          <button id="refresh-news-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Muat Ulang</button>
         </div>
         <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -242,17 +172,12 @@
       <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
         <div>
           <h2 class="font-bold text-lg">Kalender Indikator Ekonomi</h2>
-          <p class="text-xs text-slate-500">Daftar rilis makroekonomi rutin yang biasanya menggerakkan IHSG, USD/IDR, emas, dan kripto</p>
+          <p class="text-xs text-slate-500">Daftar rilis makroekonomi rutin penggerak IHSG, USD/IDR, emas, dan kripto</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 dark:bg-slate-800 text-[11px] uppercase tracking-wider text-slate-500">
-              <tr>
-                <th class="py-2.5 px-3">Wilayah</th>
-                <th class="py-2.5 px-3">Indikator</th>
-                <th class="py-2.5 px-3">Jadwal Rilis</th>
-                <th class="py-2.5 px-3">Dampak</th>
-              </tr>
+              <tr><th class="py-2.5 px-3">Wilayah</th><th class="py-2.5 px-3">Indikator</th><th class="py-2.5 px-3">Jadwal Rilis</th><th class="py-2.5 px-3">Dampak</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
               <tr><td class="py-2.5 px-3 font-semibold">Indonesia</td><td class="py-2.5 px-3">BI-Rate Keputusan Suku Bunga</td><td class="py-2.5 px-3">Bulanan (Rabu ke-3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400 text-xs font-bold">Tinggi</span></td></tr>
@@ -268,175 +193,206 @@
 
     <!-- TAB: KALKULATOR & ALAT -->
     <section id="tab-kalkulator" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- Konverter Mata Uang -->
       <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-lg">Konverter USD ↔ IDR Live</h2>
-        <p class="text-xs text-slate-500">Kurs mengikuti data terbaru dari Cloudflare Worker (<span id="conv-rate-label" class="font-mono font-semibold">-</span>)</p>
+        <p class="text-xs text-slate-500">Kurs terbaru dari Cloudflare Worker (<span id="conv-rate-label" class="font-mono font-semibold">-</span>)</p>
         <div class="space-y-3">
-          <div>
-            <label class="text-xs font-semibold text-slate-500">Jumlah USD</label>
-            <input id="conv-usd" type="number" value="100" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
-          </div>
-          <div>
-            <label class="text-xs font-semibold text-slate-500">Hasil Rupiah (IDR)</label>
-            <input id="conv-idr" type="number" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
-          </div>
+          <div><label class="text-xs font-semibold text-slate-500">Jumlah USD</label><input id="conv-usd" type="number" value="100" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" /></div>
+          <div><label class="text-xs font-semibold text-slate-500">Hasil Rupiah (IDR)</label><input id="conv-idr" type="number" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" /></div>
         </div>
       </div>
-
-      <!-- Kalkulator Risk/Reward -->
       <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
         <h2 class="font-bold text-lg">Kalkulator Risk / Reward Trading</h2>
         <div class="grid grid-cols-2 gap-3 text-xs">
-          <div>
-            <label class="font-semibold text-slate-500">Harga Entry</label>
-            <input id="rr-entry" type="number" value="6000" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
-          </div>
-          <div>
-            <label class="font-semibold text-slate-500">Modal Risiko (Rp)</label>
-            <input id="rr-risk-amt" type="number" value="500000" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
-          </div>
-          <div>
-            <label class="font-semibold text-slate-500">Stop Loss</label>
-            <input id="rr-sl" type="number" value="5800" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
-          </div>
-          <div>
-            <label class="font-semibold text-slate-500">Take Profit</label>
-            <input id="rr-tp" type="number" value="6500" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
-          </div>
+          <div><label class="font-semibold text-slate-500">Harga Entry</label><input id="rr-entry" type="number" value="6000" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" /></div>
+          <div><label class="font-semibold text-slate-500">Modal Risiko (Rp)</label><input id="rr-risk-amt" type="number" value="500000" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" /></div>
+          <div><label class="font-semibold text-slate-500">Stop Loss</label><input id="rr-sl" type="number" value="5800" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" /></div>
+          <div><label class="font-semibold text-slate-500">Take Profit</label><input id="rr-tp" type="number" value="6500" step="any" class="w-full mt-1 px-3 py-2 rounded-lg font-mono border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" /></div>
         </div>
         <div id="rr-output" class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 font-mono text-xs space-y-1"></div>
       </div>
     </section>
-
   </main>
 
   <footer class="max-w-7xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800 mt-8">
-    © 2027 <strong>NadiPasar</strong> — <em>Semua Pasar, Satu Nadi</em> • Data Kripto dari Binance WebSocket • IDX, Forex, &amp; Komoditas via Cloudflare Worker &amp; Yahoo Finance.<br />
-    Data hanya untuk tujuan informasi dan bukan saran investasi.
+    © 2027 <strong>NadiPasar</strong> — <em>Semua Pasar, Satu Nadi</em> • Kripto: Binance WebSocket • Saham IDX, Forex &amp; Komoditas: Cloudflare Worker &amp; Yahoo Finance.<br />
+    Data hanya untuk informasi dan bukan saran investasi.
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI SUMBER DATA
-    // =========================================================================
     const WORKER_URL = "https://finplus-proxy.satrianarendrawijaya63.workers.dev";
-    const WORKER_REFRESH_MS = 45000;
-    const CHUNK_SIZE = 15; // Aman di bawah batas 50 subrequest Cloudflare Workers gratis
+    const WORKER_REFRESH_MS = 60000;
+    const CHUNK_SIZE = 15;
+    const CATEGORY_LABELS = { CRYPTO: "Kripto", STOCK: "Saham", FOREX: "Forex", COMMODITY: "Komoditas" };
 
-    // Top 20 Crypto non-stablecoin yang aktif listing Spot USDT di Binance
+    // Top 20 Crypto Spot Binance [symbol, label, deskripsi, desimal]
     const CRYPTO_ASSETS = [
-      { id: "BTCUSDT",  name: "BTC/USDT",  desc: "Bitcoin",              category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "ETHUSDT",  name: "ETH/USDT",  desc: "Ethereum",             category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "BNBUSDT",  name: "BNB/USDT",  desc: "BNB",                  category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "XRPUSDT",  name: "XRP/USDT",  desc: "XRP",                  category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 4, prefix: "$" },
-      { id: "SOLUSDT",  name: "SOL/USDT",  desc: "Solana",               category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "TRXUSDT",  name: "TRX/USDT",  desc: "TRON",                 category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 4, prefix: "$" },
-      { id: "HYPEUSDT", name: "HYPE/USDT", desc: "Hyperliquid",          category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "ZECUSDT",  name: "ZEC/USDT",  desc: "Zcash",                category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "DOGEUSDT", name: "DOGE/USDT", desc: "Dogecoin",             category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 5, prefix: "$" },
-      { id: "LINKUSDT", name: "LINK/USDT", desc: "Chainlink",            category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 3, prefix: "$" },
-      { id: "ADAUSDT",  name: "ADA/USDT",  desc: "Cardano",              category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 4, prefix: "$" },
-      { id: "XLMUSDT",  name: "XLM/USDT",  desc: "Stellar",              category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 4, prefix: "$" },
-      { id: "BCHUSDT",  name: "BCH/USDT",  desc: "Bitcoin Cash",         category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "LTCUSDT",  name: "LTC/USDT",  desc: "Litecoin",             category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "NEARUSDT", name: "NEAR/USDT", desc: "NEAR Protocol",        category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 3, prefix: "$" },
-      { id: "UNIUSDT",  name: "UNI/USDT",  desc: "Uniswap",              category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 3, prefix: "$" },
-      { id: "AVAXUSDT", name: "AVAX/USDT", desc: "Avalanche",            category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 3, prefix: "$" },
-      { id: "SUIUSDT",  name: "SUI/USDT",  desc: "Sui",                  category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 4, prefix: "$" },
-      { id: "TAOUSDT",  name: "TAO/USDT",  desc: "Bittensor",            category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 2, prefix: "$" },
-      { id: "GRAMUSDT", name: "GRAM/USDT", desc: "Gram (eks-Toncoin)",   category: "CRYPTO", tags: ["CRYPTO"], source: "Binance WS", decimals: 4, prefix: "$" }
+      ["BTCUSDT","BTC/USDT","Bitcoin",2], ["ETHUSDT","ETH/USDT","Ethereum",2], ["BNBUSDT","BNB/USDT","BNB",2],
+      ["XRPUSDT","XRP/USDT","XRP",4], ["SOLUSDT","SOL/USDT","Solana",2], ["TRXUSDT","TRX/USDT","TRON",4],
+      ["HYPEUSDT","HYPE/USDT","Hyperliquid",2], ["ZECUSDT","ZEC/USDT","Zcash",2], ["DOGEUSDT","DOGE/USDT","Dogecoin",5],
+      ["LINKUSDT","LINK/USDT","Chainlink",3], ["ADAUSDT","ADA/USDT","Cardano",4], ["XLMUSDT","XLM/USDT","Stellar",4],
+      ["BCHUSDT","BCH/USDT","Bitcoin Cash",2], ["LTCUSDT","LTC/USDT","Litecoin",2], ["NEARUSDT","NEAR/USDT","NEAR Protocol",3],
+      ["UNIUSDT","UNI/USDT","Uniswap",3], ["AVAXUSDT","AVAX/USDT","Avalanche",3], ["SUIUSDT","SUI/USDT","Sui",4],
+      ["TAOUSDT","TAO/USDT","Bittensor",2], ["GRAMUSDT","GRAM/USDT","Gram (eks-Toncoin)",4]
+    ].map(([id, name, desc, decimals]) => ({ id, name, desc, category: "CRYPTO", keywords: "kripto crypto", source: "Binance WS", decimals, prefix: "$" }));
+
+    // Forex & Komoditas
+    const MACRO_ASSETS = [
+      { id: "IDR=X", name: "USD/IDR",     desc: "Dolar AS / Rupiah",     category: "FOREX",     keywords: "kurs rupiah dollar forex", source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "FX_IDC:USDIDR" },
+      { id: "GC=F",  name: "Emas", desc: "Gold Futures (XAU)",    category: "COMMODITY", keywords: "gold xau emas komoditas",  source: "Yahoo Finance", decimals: 2, prefix: "$",   tvSymbol: "TVC:GOLD" },
+      { id: "CL=F",  name: "Minyak WTI",  desc: "Crude Oil WTI Futures", category: "COMMODITY", keywords: "oil crude minyak wti",     source: "Yahoo Finance", decimals: 2, prefix: "$",   tvSymbol: "TVC:USOIL" }
     ];
 
-    // Indeks, Forex, Komoditas + 45 Saham LQ45 (Nov 2026–Jan 2027) + 22 Saham Konglomerasi (4 overlap di atas + 18 tambahan)
-    const WORKER_ASSETS = [
-      // --- Batch 1: Indeks, Forex, Komoditas & Big Caps Utama (15 simbol agar muncul duluan) ---
-      { id: "^JKSE",   name: "IHSG",       desc: "Indeks Harga Saham Gabungan",              category: "STOCK",     tags: ["INDEKS"],          source: "Yahoo Finance", decimals: 2, prefix: "",    tvSymbol: "IDX:COMPOSITE" },
-      { id: "IDR=X",   name: "USD/IDR",    desc: "Dolar AS / Rupiah",                        category: "FOREX",     tags: ["FOREX"],           source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "FX_IDC:USDIDR" },
-      { id: "GC=F",    name: "Emas (GC=F)",desc: "Gold Futures (XAU)",                       category: "COMMODITY", tags: ["COMMODITY"],       source: "Yahoo Finance", decimals: 2, prefix: "$",   tvSymbol: "TVC:GOLD" },
-      { id: "CL=F",    name: "Minyak WTI", desc: "Crude Oil WTI Futures",                    category: "COMMODITY", tags: ["COMMODITY"],       source: "Yahoo Finance", decimals: 2, prefix: "$",   tvSymbol: "TVC:USOIL" },
-      { id: "BBCA.JK", name: "BBCA.JK",    desc: "Bank Central Asia Tbk • Grup Djarum",      category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BBCA" },
-      { id: "BMRI.JK", name: "BMRI.JK",    desc: "Bank Mandiri (Persero) Tbk",               category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BMRI" },
-      { id: "BBRI.JK", name: "BBRI.JK",    desc: "Bank Rakyat Indonesia Tbk",                category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BBRI" },
-      { id: "BBNI.JK", name: "BBNI.JK",    desc: "Bank Negara Indonesia Tbk",                category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BBNI" },
-      { id: "TLKM.JK", name: "TLKM.JK",    desc: "Telkom Indonesia Tbk",                     category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:TLKM" },
-      { id: "ASII.JK", name: "ASII.JK",    desc: "Astra International Tbk • Grup Astra",     category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ASII" },
-      { id: "GOTO.JK", name: "GOTO.JK",    desc: "GoTo Gojek Tokopedia Tbk",                 category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:GOTO" },
-      { id: "PTRO.JK", name: "PTRO.JK",    desc: "Petrosea Tbk • Grup Barito",               category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:PTRO" },
-      { id: "BREN.JK", name: "BREN.JK",    desc: "Barito Renewables Energy • Grup Barito",   category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BREN" },
-      { id: "TPIA.JK", name: "TPIA.JK",    desc: "Chandra Asri Pacific • Grup Barito",       category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:TPIA" },
-      { id: "PANI.JK", name: "PANI.JK",    desc: "Pantai Indah Kapuk Dua • Aguan/Salim",     category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:PANI" },
-
-      // --- Anggota LQ45 Lainnya (38 saham) ---
-      { id: "AADI.JK", name: "AADI.JK",    desc: "Adaro Andalan Indonesia • Grup Adaro",     category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:AADI" },
-      { id: "ADMR.JK", name: "ADMR.JK",    desc: "Adaro Minerals Indonesia • Grup Adaro",    category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ADMR" },
-      { id: "ADRO.JK", name: "ADRO.JK",    desc: "Alamtri / Adaro Energy • Grup Adaro",      category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ADRO" },
-      { id: "AKRA.JK", name: "AKRA.JK",    desc: "AKR Corporindo Tbk",                       category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:AKRA" },
-      { id: "AMMN.JK", name: "AMMN.JK",    desc: "Amman Mineral Intl • Grup Salim/Medco",    category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:AMMN" },
-      { id: "AMRT.JK", name: "AMRT.JK",    desc: "Sumber Alfaria Trijaya • Grup Alfamart",   category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:AMRT" },
-      { id: "ANTM.JK", name: "ANTM.JK",    desc: "Aneka Tambang (Persero) Tbk",              category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ANTM" },
-      { id: "BBTN.JK", name: "BBTN.JK",    desc: "Bank Tabungan Negara Tbk",                 category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BBTN" },
-      { id: "BRPT.JK", name: "BRPT.JK",    desc: "Barito Pacific Tbk • Grup Barito",         category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BRPT" },
-      { id: "BUMI.JK", name: "BUMI.JK",    desc: "Bumi Resources Tbk • Grup Bakrie",         category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BUMI" },
-      { id: "CPIN.JK", name: "CPIN.JK",    desc: "Charoen Pokphand Indonesia Tbk",           category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:CPIN" },
-      { id: "DEWA.JK", name: "DEWA.JK",    desc: "Darma Henwa Tbk • Grup Bakrie",            category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:DEWA" },
-      { id: "ELSA.JK", name: "ELSA.JK",    desc: "Elnusa Tbk",                               category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ELSA" },
-      { id: "EMTK.JK", name: "EMTK.JK",    desc: "Elang Mahkota Teknologi • Grup Emtek",     category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:EMTK" },
-      { id: "ERAA.JK", name: "ERAA.JK",    desc: "Erajaya Swasembada Tbk",                   category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ERAA" },
-      { id: "ESSA.JK", name: "ESSA.JK",    desc: "Essa Industries Indonesia Tbk",            category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ESSA" },
-      { id: "EXCL.JK", name: "EXCL.JK",    desc: "XL Axiata Tbk",                            category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:EXCL" },
-      { id: "GGRM.JK", name: "GGRM.JK",    desc: "Gudang Garam Tbk",                         category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:GGRM" },
-      { id: "HRTA.JK", name: "HRTA.JK",    desc: "Hartadinata Abadi Tbk",                    category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:HRTA" },
-      { id: "ICBP.JK", name: "ICBP.JK",    desc: "Indofood CBP • Grup Salim",                category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ICBP" },
-      { id: "INCO.JK", name: "INCO.JK",    desc: "Vale Indonesia Tbk",                       category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:INCO" },
-      { id: "INDF.JK", name: "INDF.JK",    desc: "Indofood Sukses Makmur • Grup Salim",      category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:INDF" },
-      { id: "INDY.JK", name: "INDY.JK",    desc: "Indika Energy Tbk",                        category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:INDY" },
-      { id: "INKP.JK", name: "INKP.JK",    desc: "Indah Kiat Pulp & Paper • Sinar Mas",      category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:INKP" },
-      { id: "ISAT.JK", name: "ISAT.JK",    desc: "Indosat Tbk",                              category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ISAT" },
-      { id: "ITMG.JK", name: "ITMG.JK",    desc: "Indo Tambangraya Megah Tbk",               category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ITMG" },
-      { id: "JPFA.JK", name: "JPFA.JK",    desc: "Japfa Comfeed Indonesia Tbk",              category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:JPFA" },
-      { id: "KLBF.JK", name: "KLBF.JK",    desc: "Kalbe Farma Tbk",                          category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:KLBF" },
-      { id: "MBMA.JK", name: "MBMA.JK",    desc: "Merdeka Battery Materials • Saratoga",     category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:MBMA" },
-      { id: "MDKA.JK", name: "MDKA.JK",    desc: "Merdeka Copper Gold • Saratoga",           category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:MDKA" },
-      { id: "MEDC.JK", name: "MEDC.JK",    desc: "Medco Energi Internasional • Grup Medco",  category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:MEDC" },
-      { id: "PGAS.JK", name: "PGAS.JK",    desc: "Perusahaan Gas Negara Tbk",                category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:PGAS" },
-      { id: "PTBA.JK", name: "PTBA.JK",    desc: "Bukit Asam (Persero) Tbk",                 category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:PTBA" },
-      { id: "PWON.JK", name: "PWON.JK",    desc: "Pakuwon Jati Tbk",                         category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:PWON" },
-      { id: "SMGR.JK", name: "SMGR.JK",    desc: "Semen Indonesia (Persero) Tbk",            category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:SMGR" },
-      { id: "UNTR.JK", name: "UNTR.JK",    desc: "United Tractors Tbk • Grup Astra",         category: "STOCK",     tags: ["LQ45", "KONGLO"],  source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:UNTR" },
-      { id: "UNVR.JK", name: "UNVR.JK",    desc: "Unilever Indonesia Tbk",                   category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:UNVR" },
-      { id: "WIFI.JK", name: "WIFI.JK",    desc: "Solusi Sinergi Digital Tbk",               category: "STOCK",     tags: ["LQ45"],            source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:WIFI" },
-
-      // --- Saham Konglomerasi Populer di Luar LQ45 (18 saham) ---
-      { id: "CUAN.JK", name: "CUAN.JK",    desc: "Petrindo Jaya Kreasi • Grup Barito",       category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:CUAN" },
-      { id: "CDIA.JK", name: "CDIA.JK",    desc: "Chandra Daya Investasi • Grup Barito",     category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:CDIA" },
-      { id: "CBDK.JK", name: "CBDK.JK",    desc: "Bangun Kosambi Sukses • Aguan/Salim",      category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:CBDK" },
-      { id: "DCII.JK", name: "DCII.JK",    desc: "DCI Indonesia • Grup Salim",               category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:DCII" },
-      { id: "DNET.JK", name: "DNET.JK",    desc: "Indoritel Makmur Intl • Grup Salim",       category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:DNET" },
-      { id: "TOWR.JK", name: "TOWR.JK",    desc: "Sarana Menara Nusantara • Grup Djarum",    category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:TOWR" },
-      { id: "BELI.JK", name: "BELI.JK",    desc: "Global Digital Niaga • Grup Djarum",       category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BELI" },
-      { id: "DSSA.JK", name: "DSSA.JK",    desc: "Dian Swastatika Sentosa • Sinar Mas",      category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:DSSA" },
-      { id: "TKIM.JK", name: "TKIM.JK",    desc: "Pabrik Kertas Tjiwi Kimia • Sinar Mas",    category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:TKIM" },
-      { id: "SMAR.JK", name: "SMAR.JK",    desc: "SMART Tbk • Sinar Mas",                    category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:SMAR" },
-      { id: "BRMS.JK", name: "BRMS.JK",    desc: "Bumi Resources Minerals • Grup Bakrie",    category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BRMS" },
-      { id: "ENRG.JK", name: "ENRG.JK",    desc: "Energi Mega Persada • Grup Bakrie",        category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:ENRG" },
-      { id: "VKTR.JK", name: "VKTR.JK",    desc: "VKTR Teknologi Mobilitas • Grup Bakrie",   category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:VKTR" },
-      { id: "RAJA.JK", name: "RAJA.JK",    desc: "Rukun Raharja • Happy Hapsoro",            category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:RAJA" },
-      { id: "RATU.JK", name: "RATU.JK",    desc: "Raharja Energi Cepu • Happy Hapsoro",      category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:RATU" },
-      { id: "BYAN.JK", name: "BYAN.JK",    desc: "Bayan Resources • Low Tuck Kwong",         category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:BYAN" },
-      { id: "NCKL.JK", name: "NCKL.JK",    desc: "Trimegah Bangun Persada • Grup Harita",    category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:NCKL" },
-      { id: "SRTG.JK", name: "SRTG.JK",    desc: "Saratoga Investama Sedaya • Saratoga",     category: "STOCK",     tags: ["KONGLO"],          source: "Yahoo Finance", decimals: 0, prefix: "Rp ", tvSymbol: "IDX:SRTG" }
+    // Seluruh saham (IHSG + 10 konglomerasi/Danantara + LQ45) disatukan di category "STOCK" (Saham)
+    const STOCK_TUPLES = [
+      // Indeks Utama
+      ["^JKSE","Indeks Harga Saham Gabungan","indeks idx composite"],
+      // Prajogo Pangestu (Grup Barito)
+      ["BRPT","Barito Pacific • Prajogo Pangestu (Grup Barito) • LQ45","barito petrokimia lq45"],
+      ["TPIA","Chandra Asri Pacific • Prajogo Pangestu (Grup Barito)","barito petrokimia"],
+      ["BREN","Barito Renewables Energy • Prajogo Pangestu (Grup Barito)","barito panas bumi ebt"],
+      ["CUAN","Petrindo Jaya Kreasi • Prajogo Pangestu (Grup Barito)","barito tambang"],
+      ["PTRO","Petrosea • Prajogo Pangestu (Grup Barito / eks Happy Hapsoro)","barito jasa tambang happy hapsoro"],
+      ["CDIA","Chandra Daya Investasi • Prajogo Pangestu (Grup Barito)","barito infrastruktur tpia"],
+      // Garibaldi "Boy" Thohir & Saratoga (Sandiaga Uno)
+      ["ADRO","Alamtri Resources • Boy Thohir & Saratoga • LQ45","boy thohir adaro sandiaga uno saratoga batubara lq45"],
+      ["AADI","Adaro Andalan Indonesia • Boy Thohir • LQ45","boy thohir adaro batubara lq45"],
+      ["ADMR","Adaro Minerals Indonesia • Boy Thohir • LQ45","boy thohir adaro mineral lq45"],
+      ["ESSA","Essa Industries • Boy Thohir • LQ45","boy thohir gas amonia lq45"],
+      ["MDKA","Merdeka Copper Gold • Boy Thohir & Saratoga • LQ45","boy thohir sandiaga uno saratoga emas tembaga lq45"],
+      ["EMAS","Merdeka Gold Resources • Boy Thohir (anak usaha MDKA)","boy thohir mdka emas"],
+      ["MBMA","Merdeka Battery Materials • Boy Thohir (anak usaha MDKA) • LQ45","boy thohir mdka nikel lq45"],
+      ["BFIN","BFI Finance Indonesia • Boy Thohir","boy thohir pembiayaan"],
+      ["TRIM","Trimegah Sekuritas Indonesia • Boy Thohir","boy thohir sekuritas"],
+      ["PALM","Provident Investasi Bersama • Boy Thohir & Saratoga","boy thohir sandiaga uno saratoga"],
+      ["WOMF","Wahana Ottomitra Multiartha • Afiliasi Boy Thohir","boy thohir pembiayaan"],
+      ["MGLV","Panca Anugrah Wisesa • Afiliasi Boy Thohir","boy thohir"],
+      ["GOTO","GoTo Gojek Tokopedia • Minoritas Boy Thohir • LQ45","boy thohir tech lq45"],
+      ["SRTG","Saratoga Investama Sedaya • Sandiaga Uno (Grup Saratoga)","sandiaga uno saratoga holding"],
+      ["TBIG","Tower Bersama Infrastructure • Grup Saratoga","sandiaga uno saratoga menara"],
+      ["MPMX","Mitra Pinasthika Mustika • Grup Saratoga","sandiaga uno saratoga otomotif"],
+      ["NRCA","Nusa Raya Cipta • Grup Saratoga","sandiaga uno saratoga konstruksi"],
+      ["SILO","Siloam International Hospitals • Grup Saratoga / Lippo","sandiaga uno saratoga lippo kesehatan"],
+      // Haji Isam (Jhonlin Group)
+      ["JARR","Jhonlin Agro Raya • Haji Isam (Jhonlin Group)","haji isam h isam jhonlin sawit biodiesel"],
+      ["PGUN","Pradiksi Gunatama • Haji Isam (Jhonlin Group)","haji isam h isam jhonlin sawit"],
+      ["TEBE","Dana Brata Luhur • Haji Isam (Jhonlin Group)","haji isam h isam jhonlin infrastruktur tambang"],
+      ["FAST","Fast Food Indonesia • Grup Salim & Haji Isam","haji isam jhonlin anthoni salim kfc konsumer"],
+      // Aguan (Sugianto Kusuma / Agung Sedayu)
+      ["PANI","Pantai Indah Kapuk Dua • Aguan & Anthoni Salim","aguan sugianto kusuma agung sedayu pik anthoni salim properti"],
+      ["CBDK","Bangun Kosambi Sukses • Aguan (Agung Sedayu)","aguan sugianto kusuma agung sedayu pik properti"],
+      ["JIHD","Jakarta International Hotels • Aguan (Agung Sedayu)","aguan sugianto kusuma hotel scbd"],
+      ["INPC","Bank Artha Graha Intl • Aguan (Agung Sedayu)","aguan sugianto kusuma bank"],
+      ["PDPP","Primadaya Plastisindo • Aguan (Agung Sedayu)","aguan sugianto kusuma manufaktur"],
+      // Anthoni Salim (Grup Salim)
+      ["INDF","Indofood Sukses Makmur • Anthoni Salim • LQ45","anthoni salim indofood konsumer lq45"],
+      ["ICBP","Indofood CBP • Anthoni Salim • LQ45","anthoni salim indofood konsumer lq45"],
+      ["DNET","Indoritel Makmur Intl • Anthoni Salim","anthoni salim ritel indomaret"],
+      ["IMAS","Indomobil Sukses Intl • Anthoni Salim","anthoni salim otomotif"],
+      ["IMJS","Indomobil Multi Jasa • Anthoni Salim","anthoni salim otomotif"],
+      ["BINA","Bank Ina Perdana • Anthoni Salim","anthoni salim bank"],
+      ["LSIP","PP London Sumatra • Anthoni Salim","anthoni salim agribisnis sawit"],
+      ["SIMP","Salim Ivomas Pratama • Anthoni Salim","anthoni salim agribisnis sawit"],
+      ["DCII","DCI Indonesia • Anthoni Salim","anthoni salim data center"],
+      ["AMMN","Amman Mineral Intl • Anthoni Salim & Medco • LQ45","anthoni salim medco tambang tembaga emas lq45"],
+      ["EMTK","Elang Mahkota Teknologi • Afiliasi Anthoni Salim • LQ45","anthoni salim emtek media tech lq45"],
+      ["MEDC","Medco Energi Intl • Afiliasi Anthoni Salim • LQ45","anthoni salim medco migas lq45"],
+      // Grup Bakrie
+      ["BNBR","Bakrie & Brothers • Grup Bakrie","bakrie holding ev"],
+      ["BUMI","Bumi Resources • Grup Bakrie & Anthoni Salim • LQ45","bakrie anthoni salim batubara lq45"],
+      ["BRMS","Bumi Resources Minerals • Grup Bakrie & Anthoni Salim","bakrie anthoni salim emas mineral"],
+      ["ENRG","Energi Mega Persada • Grup Bakrie","bakrie migas"],
+      ["VIVA","Visi Media Asia • Grup Bakrie","bakrie media"],
+      ["DEWA","Darma Henwa • Grup Bakrie • LQ45","bakrie tambang lq45"],
+      ["VKTR","VKTR Teknologi Mobilitas • Grup Bakrie","bakrie ev kendaraan listrik"],
+      ["ELTY","Bakrieland Development • Grup Bakrie","bakrie properti"],
+      ["JGLE","Graha Andrasentra Propertindo • Grup Bakrie","bakrie properti pariwisata"],
+      ["UNSP","Bakrie Sumatera Plantations • Grup Bakrie","bakrie sawit"],
+      ["MDIA","Intermedia Capital • Grup Bakrie","bakrie media"],
+      ["ALII","Ancara Logistics Indonesia • Grup Bakrie","bakrie logistik"],
+      // Happy Hapsoro (Hapsoro Sukmonohadi)
+      ["RAJA","Rukun Raharja • Happy Hapsoro","happy hapsoro sukmonohadi migas pipa"],
+      ["RATU","Raharja Energi Cepu • Happy Hapsoro","happy hapsoro sukmonohadi energi hulu"],
+      ["MINA","Sanurhasta Mitra • Happy Hapsoro","happy hapsoro sukmonohadi pariwisata"],
+      ["SINI","Singaraja Putra • Happy Hapsoro","happy hapsoro sukmonohadi"],
+      ["BUVA","Bukit Uluwatu Villa • Happy Hapsoro","happy hapsoro sukmonohadi hotel bali"],
+      // MNC Group (Hary Tanoesoedibjo)
+      ["BHIT","MNC Asia Holding • MNC Group","mnc hary tanoe hary tanoesoedibjo holding"],
+      ["MNCN","Media Nusantara Citra • MNC Group","mnc hary tanoe media"],
+      ["BMTR","Global Mediacom • MNC Group","mnc hary tanoe media"],
+      ["MSIN","MNC Digital Entertainment • MNC Group","mnc hary tanoe digital ott"],
+      ["KPIG","MNC Tourism Indonesia • MNC Group","mnc hary tanoe properti pariwisata"],
+      ["BCAP","MNC Kapital Indonesia • MNC Group","mnc hary tanoe keuangan"],
+      ["BABP","Bank MNC Internasional • MNC Group","mnc hary tanoe bank"],
+      ["IPTV","MNC Vision Networks • MNC Group","mnc hary tanoe media"],
+      ["IATA","MNC Energy Investments • MNC Group","mnc hary tanoe energi"],
+      // Danantara (BPI Danantara / Induk BUMN)
+      ["BMRI","Bank Mandiri • BPI Danantara (BUMN) • LQ45","danantara bumn himbara bank lq45"],
+      ["BBRI","Bank Rakyat Indonesia • BPI Danantara (BUMN) • LQ45","danantara bumn himbara bank lq45"],
+      ["BBNI","Bank Negara Indonesia • BPI Danantara (BUMN) • LQ45","danantara bumn himbara bank lq45"],
+      ["BBTN","Bank Tabungan Negara • BPI Danantara (BUMN) • LQ45","danantara bumn himbara bank lq45"],
+      ["TLKM","Telkom Indonesia • BPI Danantara (BUMN) • LQ45","danantara bumn telko lq45"],
+      ["PTBA","Bukit Asam • BPI Danantara (BUMN / MIND ID) • LQ45","danantara bumn mind id batubara lq45"],
+      ["ANTM","Aneka Tambang • BPI Danantara (BUMN / MIND ID) • LQ45","danantara bumn mind id emas nikel lq45"],
+      ["TINS","Timah • BPI Danantara (BUMN / MIND ID)","danantara bumn mind id timah"],
+      ["INCO","Vale Indonesia • BPI Danantara (MIND ID) • LQ45","danantara bumn mind id nikel lq45"],
+      ["PGAS","Perusahaan Gas Negara • BPI Danantara (BUMN) • LQ45","danantara bumn gas lq45"],
+      ["SMGR","Semen Indonesia • BPI Danantara (BUMN) • LQ45","danantara bumn semen lq45"],
+      ["JSMR","Jasa Marga • BPI Danantara (BUMN)","danantara bumn tol infrastruktur"],
+      ["WIKA","Wijaya Karya • BPI Danantara (BUMN)","danantara bumn konstruksi"],
+      ["PTPP","PP (Persero) • BPI Danantara (BUMN)","danantara bumn konstruksi"],
+      ["KAEF","Kimia Farma • BPI Danantara (BUMN)","danantara bumn farmasi"],
+      // LQ45 Lainnya
+      ["BBCA","Bank Central Asia • Grup Djarum • LQ45","djarum hartono bank bca lq45"],
+      ["ASII","Astra International • Grup Astra • LQ45","astra otomotif lq45"],
+      ["UNTR","United Tractors • Grup Astra • LQ45","astra alat berat batubara lq45"],
+      ["AKRA","AKR Corporindo • LQ45","energi logistik lq45"],
+      ["AMRT","Sumber Alfaria Trijaya • Alfamart • LQ45","djoko susanto alfamart ritel lq45"],
+      ["CPIN","Charoen Pokphand Indonesia • LQ45","poultry konsumer lq45"],
+      ["ELSA","Elnusa • BPI Danantara (Pertamina) • LQ45","danantara bumn migas lq45"],
+      ["ERAA","Erajaya Swasembada • LQ45","ritel gadget lq45"],
+      ["EXCL","XL Axiata • LQ45","telko lq45"],
+      ["GGRM","Gudang Garam • Wonowidjojo • LQ45","gudang garam wonowidjojo konsumer lq45"],
+      ["HRTA","Hartadinata Abadi • LQ45","emas perhiasan lq45"],
+      ["INDY","Indika Energy • LQ45","energi batubara lq45"],
+      ["INKP","Indah Kiat Pulp & Paper • Sinar Mas • LQ45","sinar mas widjaja lq45"],
+      ["ISAT","Indosat Ooredoo Hutchison • LQ45","telko lq45"],
+      ["ITMG","Indo Tambangraya Megah • LQ45","batubara dividen lq45"],
+      ["JPFA","Japfa Comfeed Indonesia • LQ45","poultry lq45"],
+      ["KLBF","Kalbe Farma • LQ45","farmasi kesehatan lq45"],
+      ["PWON","Pakuwon Jati • LQ45","properti lq45"],
+      ["UNVR","Unilever Indonesia • LQ45","konsumer lq45"],
+      ["WIFI","Solusi Sinergi Digital • LQ45","tech surge lq45"]
     ];
 
-    // Ticker tape menampilkan aset unggulan supaya animasi tetap halus dan mudah dibaca
+    const STOCK_ASSETS = STOCK_TUPLES.map(([ticker, desc, keywords]) => {
+      const isIndex = ticker === "^JKSE";
+      return {
+        id: isIndex ? ticker : `${ticker}.JK`,
+        name: isIndex ? "IHSG" : `${ticker}.JK`,
+        desc,
+        category: "STOCK",
+        keywords,
+        source: "Yahoo Finance",
+        decimals: isIndex ? 2 : 0,
+        prefix: isIndex ? "" : "Rp ",
+        tvSymbol: isIndex ? "IDX:COMPOSITE" : `IDX:${ticker}`
+      };
+    });
+
+    const WORKER_ASSETS = [...STOCK_ASSETS, ...MACRO_ASSETS];
+    const PRIORITY_IDS = [
+      "^JKSE", "IDR=X", "GC=F", "CL=F", "BBCA.JK", "BMRI.JK", "BBRI.JK", "BBNI.JK",
+      "TLKM.JK", "BRPT.JK", "TPIA.JK", "BREN.JK", "CUAN.JK", "ADRO.JK", "PANI.JK"
+    ];
     const TICKER_IDS = [
       "BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "HYPEUSDT", "ZECUSDT", "DOGEUSDT",
-      "^JKSE", "BBCA.JK", "BMRI.JK", "BBRI.JK", "TLKM.JK", "ASII.JK", "BRPT.JK",
-      "BREN.JK", "TPIA.JK", "PTRO.JK", "PANI.JK", "DSSA.JK", "BYAN.JK", "RAJA.JK",
+      "^JKSE", "BBCA.JK", "BMRI.JK", "BBRI.JK", "TLKM.JK", "ASII.JK", "BREN.JK", "TPIA.JK",
+      "PTRO.JK", "ADRO.JK", "JARR.JK", "PANI.JK", "BUMI.JK", "RAJA.JK", "BHIT.JK", "SRTG.JK",
       "IDR=X", "GC=F", "CL=F"
     ];
 
-    const ALL_ASSETS = [...CRYPTO_ASSETS, ...WORKER_ASSETS];
+    const ALL_ASSETS = [...CRYPTO_ASSETS, ...MACRO_ASSETS, ...STOCK_ASSETS];
     const assetState = {};
     ALL_ASSETS.forEach((a) => {
       assetState[a.id] = { ...a, price: null, prevPrice: null, changePct: null, high: null, low: null };
@@ -449,11 +405,12 @@
     let isFetchingWorker = false;
     let currentUsdIdr = 16250;
 
-    // =========================================================================
-    // 2. UTILITAS FORMAT & FLASH
-    // =========================================================================
-    function safeId(id) {
-      return id.replace(/[^a-zA-Z0-9]/g, "_");
+    function safeId(id) { return id.replace(/[^a-zA-Z0-9]/g, "_"); }
+    function normText(s) {
+      return (s || "").toLowerCase()
+        .replace(/thohir/g, "tohir")
+        .replace(/anthony/g, "anthoni")
+        .replace(/sinarmas/g, "sinar mas");
     }
 
     function formatPrice(asset, value) {
@@ -487,105 +444,64 @@
       }
     }
 
-    // =========================================================================
-    // 3. RENDER TICKER TAPE, KARTU RINGKASAN & TABEL
-    // =========================================================================
+    function updateCategoryCounts() {
+      const counts = { ALL: ALL_ASSETS.length, CRYPTO: 0, STOCK: 0, FOREX: 0, COMMODITY: 0 };
+      ALL_ASSETS.forEach((a) => { if (counts[a.category] !== undefined) counts[a.category]++; });
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        const cat = btn.dataset.cat;
+        btn.textContent = cat === "ALL" ? `Semua (${counts.ALL})` : `${CATEGORY_LABELS[cat]} (${counts[cat]})`;
+      });
+    }
+
     function initTickerTape() {
       const track = document.getElementById("ticker-track");
       const featured = TICKER_IDS.map((id) => assetState[id]).filter(Boolean);
       const list = [...featured, ...featured];
       track.innerHTML = list.map((a, idx) => {
         const key = `${safeId(a.id)}-${idx}`;
-        return `
-          <span class="inline-flex items-center gap-1.5 px-4 border-r border-slate-200 dark:border-slate-800 whitespace-nowrap">
-            <strong class="text-slate-900 dark:text-white">${a.name}</strong>
-            <span data-tprice="${safeId(a.id)}" id="tp-${key}">-</span>
-            <span data-tchg="${safeId(a.id)}" id="tc-${key}" class="font-semibold">-</span>
-          </span>
-        `;
+        return `<span class="inline-flex items-center gap-1.5 px-4 border-r border-slate-200 dark:border-slate-800 whitespace-nowrap"><strong class="text-slate-900 dark:text-white">${a.name}</strong><span data-tprice="${safeId(a.id)}" id="tp-${key}">-</span><span data-tchg="${safeId(a.id)}" id="tc-${key}" class="font-semibold">-</span></span>`;
       }).join("");
-    }
-
-    function renderTagBadges(tags) {
-      if (!Array.isArray(tags)) return "";
-      return tags.map((tag) => {
-        if (tag === "LQ45") {
-          return `<span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300">LQ45</span>`;
-        }
-        if (tag === "KONGLO") {
-          return `<span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300">KONGLO</span>`;
-        }
-        return "";
-      }).join(" ");
     }
 
     function initTableRows() {
       const tbody = document.getElementById("market-table-body");
       tbody.innerHTML = ALL_ASSETS.map((a) => {
         const sid = safeId(a.id);
-        const badges = renderTagBadges(a.tags);
+        const catLabel = CATEGORY_LABELS[a.category] || a.category;
         return `
           <tr id="row-${sid}" class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <td class="py-3 px-4">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="font-bold text-slate-900 dark:text-white">${a.name}</span>
-                ${badges}
-              </div>
-              <div class="text-[11px] text-slate-500">${a.desc}</div>
+              <div class="font-bold text-slate-900 dark:text-white">${a.name}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${a.desc}</div>
             </td>
-            <td class="py-3 px-4">
-              <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${a.category}</span>
-            </td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${catLabel}</span></td>
             <td id="price-${sid}" class="py-3 px-4 text-right font-mono font-semibold">-</td>
             <td id="chg-${sid}" class="py-3 px-4 text-right font-mono font-semibold">-</td>
             <td id="high-${sid}" class="py-3 px-4 text-right hidden sm:table-cell font-mono text-slate-500">-</td>
             <td id="low-${sid}" class="py-3 px-4 text-right hidden sm:table-cell font-mono text-slate-500">-</td>
             <td class="py-3 px-4 text-right hidden md:table-cell text-xs text-slate-500">${a.source}</td>
-            <td class="py-3 px-4 text-center">
-              <button data-chart-id="${a.id}" class="open-chart-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900 transition">
-                Grafik
-              </button>
-            </td>
-          </tr>
-        `;
+            <td class="py-3 px-4 text-center"><button data-chart-id="${a.id}" class="open-chart-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900 transition">Grafik</button></td>
+          </tr>`;
       }).join("");
-
       document.querySelectorAll(".open-chart-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openChartForAsset(btn.dataset.chartId);
-        });
+        btn.addEventListener("click", () => openChartForAsset(btn.dataset.chartId));
       });
+      updateCategoryCounts();
       applyFilters();
     }
 
     function applyFilters() {
-      const q = searchQuery.trim().toLowerCase();
+      const q = normText(searchQuery.trim());
       let visible = 0;
       ALL_ASSETS.forEach((a) => {
         const row = document.getElementById(`row-${safeId(a.id)}`);
         if (!row) return;
-
-        let matchCat = false;
-        if (activeCategory === "ALL") {
-          matchCat = true;
-        } else if (activeCategory === "LQ45" || activeCategory === "KONGLO") {
-          matchCat = Array.isArray(a.tags) && a.tags.includes(activeCategory);
-        } else {
-          matchCat = a.category === activeCategory;
-        }
-
-        const tagText = Array.isArray(a.tags) ? a.tags.join(" ").toLowerCase() : "";
-        const matchSearch = !q ||
-          a.name.toLowerCase().includes(q) ||
-          a.desc.toLowerCase().includes(q) ||
-          a.id.toLowerCase().includes(q) ||
-          tagText.includes(q);
-
-        const show = matchCat && matchSearch;
+        const matchCat = activeCategory === "ALL" || a.category === activeCategory;
+        const haystack = normText(`${a.name} ${a.desc} ${a.id} ${a.keywords || ""}`);
+        const show = matchCat && (!q || haystack.includes(q));
         row.classList.toggle("hidden", !show);
         if (show) visible++;
       });
-
       const counter = document.getElementById("visible-count");
       if (counter) counter.textContent = `Menampilkan ${visible} / ${ALL_ASSETS.length}`;
     }
@@ -593,7 +509,6 @@
     function updateAssetDOM(id, newPrice, changePct, high, low) {
       const state = assetState[id];
       if (!state || newPrice == null || isNaN(newPrice)) return;
-
       const oldPrice = state.price;
       state.prevPrice = oldPrice;
       state.price = Number(newPrice);
@@ -607,41 +522,27 @@
       const chgText = state.changePct != null ? `${isUp ? "+" : ""}${state.changePct.toFixed(2)}%` : "-";
       const chgClass = isUp ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
 
-      // Update Table Row
       const priceEl = document.getElementById(`price-${sid}`);
       const chgEl = document.getElementById(`chg-${sid}`);
       const highEl = document.getElementById(`high-${sid}`);
       const lowEl = document.getElementById(`low-${sid}`);
       const rowEl = document.getElementById(`row-${sid}`);
-
       if (priceEl) priceEl.textContent = formatted;
-      if (chgEl) {
-        chgEl.textContent = chgText;
-        chgEl.className = `py-3 px-4 text-right font-mono font-semibold ${chgClass}`;
-      }
+      if (chgEl) { chgEl.textContent = chgText; chgEl.className = `py-3 px-4 text-right font-mono font-semibold ${chgClass}`; }
       if (highEl && state.high != null) highEl.textContent = formatPrice(state, state.high);
       if (lowEl && state.low != null) lowEl.textContent = formatPrice(state, state.low);
       triggerFlash(rowEl, state.price, oldPrice);
 
-      // Update Ticker Tape in-place
       document.querySelectorAll(`[data-tprice="${sid}"]`).forEach((el) => { el.textContent = formatted; });
-      document.querySelectorAll(`[data-tchg="${sid}"]`).forEach((el) => {
-        el.textContent = chgText;
-        el.className = `font-semibold ${chgClass}`;
-      });
+      document.querySelectorAll(`[data-tchg="${sid}"]`).forEach((el) => { el.textContent = chgText; el.className = `font-semibold ${chgClass}`; });
 
-      // Update Summary Cards
       const cardPrice = document.getElementById(`card-price-${id}`);
       const cardChg = document.getElementById(`card-chg-${id}`);
       const cardBox = document.getElementById(`card-${id}`);
       if (cardPrice) cardPrice.textContent = formatted;
-      if (cardChg) {
-        cardChg.textContent = chgText;
-        cardChg.className = `font-mono ${chgClass}`;
-      }
+      if (cardChg) { cardChg.textContent = chgText; cardChg.className = `font-mono ${chgClass}`; }
       if (cardBox) triggerFlash(cardBox, state.price, oldPrice);
 
-      // Update USD/IDR Converter
       if (id === "IDR=X") {
         currentUsdIdr = state.price;
         document.getElementById("conv-rate-label").textContent = `Rp ${currentUsdIdr.toLocaleString("id-ID")}`;
@@ -649,22 +550,20 @@
       }
     }
 
-    // =========================================================================
-    // 4. CLOUDFLARE WORKER (BATCHING PER 15 SIMBOL)
-    // =========================================================================
     async function fetchWorkerMarketData() {
       if (isFetchingWorker) return;
       isFetchingWorker = true;
-
+      const prioritySet = new Set(PRIORITY_IDS);
+      const queue = [
+        ...PRIORITY_IDS.map((id) => assetState[id]).filter(Boolean),
+        ...WORKER_ASSETS.filter((a) => !prioritySet.has(a.id))
+      ];
       const chunks = [];
-      for (let i = 0; i < WORKER_ASSETS.length; i += CHUNK_SIZE) {
-        chunks.push(WORKER_ASSETS.slice(i, i + CHUNK_SIZE));
-      }
+      for (let i = 0; i < queue.length; i += CHUNK_SIZE) chunks.push(queue.slice(i, i + CHUNK_SIZE));
 
       const syncEl = document.getElementById("last-worker-sync");
       let loadedCount = 0;
       let anySuccess = false;
-
       try {
         for (let idx = 0; idx < chunks.length; idx++) {
           const symbolsParam = chunks[idx].map((a) => a.id).join(",");
@@ -672,97 +571,58 @@
             const res = await fetch(`${WORKER_URL}?symbols=${encodeURIComponent(symbolsParam)}&t=${Date.now()}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const json = await res.json();
-
             if (json.status === "ok" && Array.isArray(json.data)) {
               json.data.forEach((item) => {
-                if (!item || item.error || item.price == null) return;
-                if (!assetState[item.symbol]) return;
+                if (!item || item.error || item.price == null || !assetState[item.symbol]) return;
                 updateAssetDOM(item.symbol, item.price, item.changePercent, null, null);
                 loadedCount++;
               });
               anySuccess = true;
             }
-          } catch (chunkErr) {
-            console.error(`Gagal muat batch ${idx + 1}:`, chunkErr);
+          } catch (err) {
+            console.error(`Gagal batch ${idx + 1}:`, err);
           }
-
           if (idx < chunks.length - 1) {
-            if (syncEl && anySuccess) {
-              syncEl.textContent = `Memuat batch ${idx + 2}/${chunks.length} (${loadedCount}/${WORKER_ASSETS.length} aset terhubung)...`;
-            }
-            await new Promise((resolve) => setTimeout(resolve, 250));
+            if (syncEl && anySuccess) syncEl.textContent = `Memuat batch ${idx + 2}/${chunks.length} (${loadedCount}/${queue.length} aset aktif)...`;
+            await new Promise((r) => setTimeout(r, 350));
           }
         }
-
         if (anySuccess) {
           workerConnected = true;
           updateStatusBadge();
           const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          if (syncEl) syncEl.textContent = `Sinkronisasi terakhir: ${nowStr} (${loadedCount}/${WORKER_ASSETS.length} aset Worker aktif)`;
+          if (syncEl) syncEl.textContent = `Sinkronisasi terakhir: ${nowStr} (${loadedCount}/${queue.length} aset Worker aktif)`;
         }
       } finally {
         isFetchingWorker = false;
       }
     }
 
-    // =========================================================================
-    // 5. BINANCE WEBSOCKET (TOP 20 KRIPTO REAL-TIME)
-    // =========================================================================
     let binanceWs = null;
     function connectBinanceWS() {
       const streams = CRYPTO_ASSETS.map((c) => `${c.id.toLowerCase()}@ticker`).join("/");
       binanceWs = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
-
-      binanceWs.onopen = () => {
-        wsConnected = true;
-        updateStatusBadge();
-      };
-
+      binanceWs.onopen = () => { wsConnected = true; updateStatusBadge(); };
       binanceWs.onmessage = (event) => {
         try {
-          const msg = JSON.parse(event.data);
-          const d = msg?.data;
+          const d = JSON.parse(event.data)?.data;
           if (!d || !d.s) return;
-          updateAssetDOM(
-            d.s,
-            parseFloat(d.c),
-            parseFloat(d.P),
-            parseFloat(d.h),
-            parseFloat(d.l)
-          );
+          updateAssetDOM(d.s, parseFloat(d.c), parseFloat(d.P), parseFloat(d.h), parseFloat(d.l));
         } catch (_) {}
       };
-
-      binanceWs.onclose = () => {
-        wsConnected = false;
-        updateStatusBadge();
-        setTimeout(connectBinanceWS, 5000);
-      };
-
-      binanceWs.onerror = () => {
-        if (binanceWs) binanceWs.close();
-      };
+      binanceWs.onclose = () => { wsConnected = false; updateStatusBadge(); setTimeout(connectBinanceWS, 5000); };
+      binanceWs.onerror = () => { if (binanceWs) binanceWs.close(); };
     }
 
-    // =========================================================================
-    // 6. GRAFIK INTERAKTIF (LIGHTWEIGHT CHARTS BINANCE + TRADINGVIEW EMBED)
-    // =========================================================================
-    let lwChart = null;
-    let candleSeries = null;
-    let activeChartAsset = "BTCUSDT";
-    let activeInterval = "1h";
-
+    let lwChart = null, candleSeries = null, activeChartAsset = "BTCUSDT", activeInterval = "1h";
     function initChartSelector() {
       const select = document.getElementById("chart-symbol-select");
-      select.innerHTML = ALL_ASSETS.map((a) => `<option value="${a.id}">${a.name} (${a.category})</option>`).join("");
+      select.innerHTML = ALL_ASSETS.map((a) => `<option value="${a.id}">${a.name} (${CATEGORY_LABELS[a.category]})</option>`).join("");
       select.addEventListener("change", () => openChartForAsset(select.value));
-
       document.querySelectorAll(".int-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeInterval = btn.dataset.interval;
-          document.querySelectorAll(".int-btn").forEach((b) => {
-            b.className = "int-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800";
-          });
+          document.querySelectorAll(".int-btn").forEach((b) => { b.className = "int-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800"; });
           btn.className = "int-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white";
           loadCryptoChart(activeChartAsset, activeInterval);
         });
@@ -770,112 +630,57 @@
     }
 
     function openTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".tab-panel").forEach((p) => {
-        p.classList.toggle("hidden", p.id !== `tab-${tabName}`);
-      });
-      if (tabName === "grafik") {
-        renderActiveChart();
-      }
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${tabName}`));
+      if (tabName === "grafik") renderActiveChart();
     }
-
     function openChartForAsset(assetId) {
       activeChartAsset = assetId;
       document.getElementById("chart-symbol-select").value = assetId;
       openTab("grafik");
     }
-
-    function isDark() {
-      return document.documentElement.classList.contains("dark");
-    }
+    function isDark() { return document.documentElement.classList.contains("dark"); }
 
     function renderActiveChart() {
       const asset = assetState[activeChartAsset];
       if (!asset) return;
       document.getElementById("chart-title").textContent = `Grafik Live - ${asset.name}`;
-
-      const lwContainer = document.getElementById("lw-chart-container");
-      const tvContainer = document.getElementById("tv-chart-container");
-      const intBar = document.getElementById("crypto-intervals");
-
+      const lwC = document.getElementById("lw-chart-container");
+      const tvC = document.getElementById("tv-chart-container");
+      const intB = document.getElementById("crypto-intervals");
       if (asset.category === "CRYPTO") {
-        lwContainer.classList.remove("hidden");
-        intBar.classList.remove("hidden");
-        tvContainer.classList.add("hidden");
-        tvContainer.innerHTML = "";
+        lwC.classList.remove("hidden"); intB.classList.remove("hidden"); tvC.classList.add("hidden"); tvC.innerHTML = "";
         loadCryptoChart(asset.id, activeInterval);
       } else {
-        lwContainer.classList.add("hidden");
-        intBar.classList.add("hidden");
-        tvContainer.classList.remove("hidden");
-        const theme = isDark() ? "dark" : "light";
+        lwC.classList.add("hidden"); intB.classList.add("hidden"); tvC.classList.remove("hidden");
         const tvSym = encodeURIComponent(asset.tvSymbol || "IDX:COMPOSITE");
-        tvContainer.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?symbol=${tvSym}&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=f1f3f6&theme=${theme}&style=1&timezone=Asia%2FJakarta&locale=id" class="w-full h-full border-0"></iframe>`;
+        tvC.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?symbol=${tvSym}&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&toolbarbg=f1f3f6&theme=${isDark() ? "dark" : "light"}&style=1&timezone=Asia%2FJakarta&locale=id" class="w-full h-full border-0"></iframe>`;
       }
     }
 
     async function loadCryptoChart(symbol, interval) {
-      const container = document.getElementById("lw-chart-container");
+      const c = document.getElementById("lw-chart-container");
       const dark = isDark();
-
-      if (lwChart) {
-        lwChart.remove();
-        lwChart = null;
-      }
-
-      lwChart = LightweightCharts.createChart(container, {
-        width: container.clientWidth || 600,
-        height: 420,
-        layout: {
-          background: { color: dark ? "#0f172a" : "#ffffff" },
-          textColor: dark ? "#cbd5e1" : "#334155"
-        },
-        grid: {
-          vertLines: { color: dark ? "#1e293b" : "#e2e8f0" },
-          horzLines: { color: dark ? "#1e293b" : "#e2e8f0" }
-        },
+      if (lwChart) { lwChart.remove(); lwChart = null; }
+      lwChart = LightweightCharts.createChart(c, {
+        width: c.clientWidth || 600, height: 420,
+        layout: { background: { color: dark ? "#0f172a" : "#ffffff" }, textColor: dark ? "#cbd5e1" : "#334155" },
+        grid: { vertLines: { color: dark ? "#1e293b" : "#e2e8f0" }, horzLines: { color: dark ? "#1e293b" : "#e2e8f0" } },
         timeScale: { timeVisible: true, secondsVisible: false }
       });
-
-      candleSeries = lwChart.addCandlestickSeries({
-        upColor: "#10b981",
-        downColor: "#f43f5e",
-        borderVisible: false,
-        wickUpColor: "#10b981",
-        wickDownColor: "#f43f5e"
-      });
-
+      candleSeries = lwChart.addCandlestickSeries({ upColor: "#10b981", downColor: "#f43f5e", borderVisible: false, wickUpColor: "#10b981", wickDownColor: "#f43f5e" });
       try {
-        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=100`);
-        const data = await res.json();
-        const candles = data.map((k) => ({
-          time: Math.floor(k[0] / 1000),
-          open: parseFloat(k[1]),
-          high: parseFloat(k[2]),
-          low: parseFloat(k[3]),
-          close: parseFloat(k[4])
-        }));
-        candleSeries.setData(candles);
+        const data = await (await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=100`)).json();
+        candleSeries.setData(data.map((k) => ({ time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4] })));
         lwChart.timeScale().fitContent();
-      } catch (err) {
-        console.error("Gagal memuat candlestick:", err);
-      }
+      } catch (err) { console.error("Gagal memuat candlestick:", err); }
     }
 
     window.addEventListener("resize", () => {
-      if (lwChart) {
-        const c = document.getElementById("lw-chart-container");
-        if (c && !c.classList.contains("hidden")) {
-          lwChart.applyOptions({ width: c.clientWidth });
-        }
-      }
+      const c = document.getElementById("lw-chart-container");
+      if (lwChart && c && !c.classList.contains("hidden")) lwChart.applyOptions({ width: c.clientWidth });
     });
 
-    // =========================================================================
-    // 7. BERITA PASAR
-    // =========================================================================
     const FALLBACK_NEWS = [
       { title: "Pergerakan IHSG dan Saham Perbankan Besar Jadi Fokus Pelaku Pasar", source: "NadiPasar Desk", body: "Saham big caps perbankan seperti BBCA, BMRI, BBRI, dan BBNI menjadi penggerak utama indeks di tengah dinamika aliran dana asing.", url: "#" },
       { title: "Volatilitas USD/IDR Mengikuti Ekspektasi Kebijakan Suku Bunga", source: "NadiPasar Macro", body: "Nilai tukar rupiah tetap sensitif terhadap rilis data inflasi AS serta arah kebijakan suku bunga Bank Indonesia.", url: "#" },
@@ -887,133 +692,66 @@
       grid.innerHTML = "";
       items.forEach((n) => {
         const card = document.createElement("a");
-        card.href = n.url || "#";
-        card.target = n.url && n.url !== "#" ? "_blank" : "_self";
-        card.rel = "noopener noreferrer";
+        card.href = n.url || "#"; card.target = n.url && n.url !== "#" ? "_blank" : "_self"; card.rel = "noopener noreferrer";
         card.className = "block rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 hover:border-blue-500 transition";
-
-        const src = document.createElement("div");
-        src.className = "text-[11px] font-bold uppercase text-blue-600 dark:text-blue-400 mb-1";
-        src.textContent = n.source || "Market News";
-
-        const title = document.createElement("h3");
-        title.className = "font-bold text-sm leading-snug mb-2";
-        title.textContent = n.title || "";
-
-        const body = document.createElement("p");
-        body.className = "text-xs text-slate-600 dark:text-slate-400 line-clamp-3";
-        body.textContent = n.body || "";
-
-        card.append(src, title, body);
-        grid.appendChild(card);
+        const src = document.createElement("div"); src.className = "text-[11px] font-bold uppercase text-blue-600 dark:text-blue-400 mb-1"; src.textContent = n.source || "Market News";
+        const title = document.createElement("h3"); title.className = "font-bold text-sm leading-snug mb-2"; title.textContent = n.title || "";
+        const body = document.createElement("p"); body.className = "text-xs text-slate-600 dark:text-slate-400 line-clamp-3"; body.textContent = n.body || "";
+        card.append(src, title, body); grid.appendChild(card);
       });
     }
 
     async function fetchMarketNews() {
       try {
-        const res = await fetch("https://min-api.cryptocompare.com/data/v2/news/?lang=EN");
-        const json = await res.json();
+        const json = await (await fetch("https://min-api.cryptocompare.com/data/v2/news/?lang=EN")).json();
         if (Array.isArray(json.Data) && json.Data.length > 0) {
-          renderNews(json.Data.slice(0, 6).map((item) => ({
-            title: item.title,
-            source: item.source_info?.name || item.source,
-            body: item.body,
-            url: item.url
-          })));
+          renderNews(json.Data.slice(0, 6).map((i) => ({ title: i.title, source: i.source_info?.name || i.source, body: i.body, url: i.url })));
           return;
         }
       } catch (_) {}
       renderNews(FALLBACK_NEWS);
     }
 
-    // =========================================================================
-    // 8. KALKULATOR
-    // =========================================================================
     function syncConverterFromUsd() {
       const usd = parseFloat(document.getElementById("conv-usd").value) || 0;
       document.getElementById("conv-idr").value = Math.round(usd * currentUsdIdr);
     }
-
     function syncConverterFromIdr() {
       const idr = parseFloat(document.getElementById("conv-idr").value) || 0;
       document.getElementById("conv-usd").value = (idr / currentUsdIdr).toFixed(2);
     }
-
     function updateRR() {
       const entry = parseFloat(document.getElementById("rr-entry").value) || 0;
       const sl = parseFloat(document.getElementById("rr-sl").value) || 0;
       const tp = parseFloat(document.getElementById("rr-tp").value) || 0;
       const riskAmt = parseFloat(document.getElementById("rr-risk-amt").value) || 0;
       const out = document.getElementById("rr-output");
-
-      const riskPerUnit = Math.abs(entry - sl);
-      const rewardPerUnit = Math.abs(tp - entry);
-      if (riskPerUnit === 0) {
-        out.textContent = "Entry dan Stop Loss tidak boleh sama.";
-        return;
-      }
-
-      const ratio = rewardPerUnit / riskPerUnit;
+      const riskPerUnit = Math.abs(entry - sl), rewardPerUnit = Math.abs(tp - entry);
+      if (riskPerUnit === 0) { out.textContent = "Entry dan Stop Loss tidak boleh sama."; return; }
       const units = Math.floor(riskAmt / riskPerUnit);
-      const estProfit = Math.round(units * rewardPerUnit);
-
-      out.innerHTML = `
-        <div>Rasio Risk / Reward: <strong class="text-emerald-600 dark:text-emerald-400">1 : ${ratio.toFixed(2)}</strong></div>
-        <div>Risiko per lembar: <strong>Rp ${riskPerUnit.toLocaleString("id-ID")}</strong></div>
-        <div>Maks. ukuran posisi: <strong>${units.toLocaleString("id-ID")} unit</strong> (${Math.floor(units / 100)} lot IDX)</div>
-        <div>Potensi profit di TP: <strong class="text-emerald-600 dark:text-emerald-400">Rp ${estProfit.toLocaleString("id-ID")}</strong></div>
-      `;
+      out.innerHTML = `<div>Rasio Risk / Reward: <strong class="text-emerald-600 dark:text-emerald-400">1 : ${(rewardPerUnit / riskPerUnit).toFixed(2)}</strong></div><div>Risiko per lembar: <strong>Rp ${riskPerUnit.toLocaleString("id-ID")}</strong></div><div>Maks. ukuran posisi: <strong>${units.toLocaleString("id-ID")} unit</strong> (${Math.floor(units / 100)} lot IDX)</div><div>Potensi profit di TP: <strong class="text-emerald-600 dark:text-emerald-400">Rp ${Math.round(units * rewardPerUnit).toLocaleString("id-ID")}</strong></div>`;
     }
 
-    // =========================================================================
-    // 9. EVENT LISTENER & INISIALISASI
-    // =========================================================================
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openTab(btn.dataset.tab));
-    });
-
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.cat;
-        document.querySelectorAll(".cat-btn").forEach((b) => {
-          b.className = "cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
-        });
-        btn.className = "cat-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-blue-600 text-white";
-        applyFilters();
-      });
-    });
-
-    document.getElementById("search-input").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
+    document.querySelectorAll(".cat-btn").forEach((btn) => btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.cat;
+      document.querySelectorAll(".cat-btn").forEach((b) => { b.className = "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"; });
+      btn.className = "cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap bg-blue-600 text-white";
       applyFilters();
-    });
-
+    }));
+    document.getElementById("search-input").addEventListener("input", (e) => { searchQuery = e.target.value; applyFilters(); });
     document.getElementById("theme-toggle").addEventListener("click", () => {
       document.documentElement.classList.toggle("dark");
       document.getElementById("theme-toggle").textContent = isDark() ? "Mode Terang" : "Mode Gelap";
-      if (!document.getElementById("tab-grafik").classList.contains("hidden")) {
-        renderActiveChart();
-      }
+      if (!document.getElementById("tab-grafik").classList.contains("hidden")) renderActiveChart();
     });
-
     document.getElementById("refresh-news-btn").addEventListener("click", fetchMarketNews);
     document.getElementById("conv-usd").addEventListener("input", syncConverterFromUsd);
     document.getElementById("conv-idr").addEventListener("input", syncConverterFromIdr);
-    ["rr-entry", "rr-sl", "rr-tp", "rr-risk-amt"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateRR);
-    });
+    ["rr-entry","rr-sl","rr-tp","rr-risk-amt"].forEach((id) => document.getElementById(id).addEventListener("input", updateRR));
 
-    // Jalankan semuanya
-    initTickerTape();
-    initTableRows();
-    initChartSelector();
-    syncConverterFromUsd();
-    updateRR();
-    fetchMarketNews();
-
-    connectBinanceWS();
-    fetchWorkerMarketData();
-    setInterval(fetchWorkerMarketData, WORKER_REFRESH_MS);
+    initTickerTape(); initTableRows(); initChartSelector(); syncConverterFromUsd(); updateRR(); fetchMarketNews();
+    connectBinanceWS(); fetchWorkerMarketData(); setInterval(fetchWorkerMarketData, WORKER_REFRESH_MS);
   </script>
 </body>
 </html>
