@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SW Terminal — Multi-Asset Market Terminal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230B0F17' stroke='%23262D38' stroke-width='2'/%3E%3Cpolyline points='12 26 21 46 31 29 40 46 50 23' stroke='%2310B981' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='46' y='15' width='8' height='8' rx='2' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./sw-terminal.css" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
+</head>
+<body>
+  <!-- Bilah Atas Terminal -->
+  <header class="sw-topbar">
+    <div class="sw-brand">
+      <svg class="sw-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B0F17" stroke="#262D38" stroke-width="2" />
+        <polyline points="12 26 21 46 31 29 40 46 50 23" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="46" y="15" width="8" height="8" rx="2" fill="#F59E0B" />
+      </svg>
+      <div>
+        <div class="sw-brand-title">SW <span>TERMINAL</span></div>
+        <div class="sw-brand-sub">MULTI-ASSET MARKET TERMINAL</div>
+      </div>
+    </div>
+
+    <div class="sw-cmd-wrap">
+      <span class="sw-cmd-prompt">SW&gt;</span>
+      <input id="sw-cmd-input" type="text" autocomplete="off" spellcheck="false"
+        placeholder="Ketik ticker atau perintah · mis. BBCA, AAPL, BTC, EURUSD, GC=F, EQT, CRY..." />
+      <span class="sw-cmd-kbd">/ · Ctrl+K</span>
+    </div>
+
+    <div class="sw-status-area">
+      <span id="sw-conn-badge" class="sw-badge">● LIVE · WORKER+WS</span>
+      <button id="sw-dense-btn" class="sw-fn-mini" title="Mode Rapat (Alt+D)">DENSE</button>
+    </div>
+  </header>
+
+  <!-- Bar Tombol Fungsi 4 Ruang Kerja -->
+  <nav class="sw-fnbar" aria-label="Ruang Kerja Aset">
+    <button class="sw-fn is-active" data-tab="equities"><kbd>F1</kbd> EQUITIES · IDX &amp; S&amp;P 500</button>
+    <button class="sw-fn" data-tab="crypto"><kbd>F2</kbd> CRYPTO · TOP 500</button>
+    <button class="sw-fn" data-tab="forex"><kbd>F3</kbd> FOREX · 48 PAIR</button>
+    <button class="sw-fn" data-tab="commodities"><kbd>F4</kbd> COMMODITIES · 22</button>
+    <div id="sw-cmd-status" class="sw-cmd-status">Siap · Klik baris aset untuk memperbarui seluruh panel</div>
+  </nav>
+
+  <!-- Pita Ticker Ringkas -->
+  <div class="sw-marquee-bar" id="sw-ticker-strip">Memuat pita pasar...</div>
+
+  <!-- Grid Utama Bergaya Bloomberg -->
+  <main class="sw-grid">
+    <!-- PANEL KIRI: PEMINDAI 4 ASET -->
+    <section class="sw-panel sw-panel-left">
+      <div class="sw-panel-head">
+        <span id="sw-left-title" class="sw-panel-title">EQT · SCANNER</span>
+        <span id="sw-left-count" class="sw-panel-meta">0 aset</span>
+      </div>
+      <div class="sw-subbar" id="sw-left-controls"></div>
+      <div class="sw-table-wrap">
+        <table class="sw-table" id="sw-asset-table">
+          <thead id="sw-table-head"></thead>
+          <tbody id="sw-table-body"></tbody>
+        </table>
+      </div>
+      <div class="sw-pager" id="sw-pager"></div>
+    </section>
+
+    <!-- PANEL TENGAH ATAS: GRAFIK -->
+    <section class="sw-panel sw-panel-chart">
+      <div class="sw-panel-head">
+        <div class="sw-active-quote">
+          <span id="sw-active-sym" class="sw-amber-sym">BBCA.JK</span>
+          <span id="sw-active-name" class="sw-active-name">Bank Central Asia</span>
+          <span id="sw-active-price" class="sw-active-price">-</span>
+          <span id="sw-active-chg" class="sw-active-chg">-</span>
+          <span id="sw-active-range" class="sw-panel-meta">R: - · T: -</span>
+        </div>
+        <div class="sw-tf-group" id="sw-tf-group">
+          <button data-range="1d">1D</button>
+          <button data-range="5d">5D</button>
+          <button data-range="1mo">1M</button>
+          <button data-range="6mo" class="is-active">6M</button>
+          <button data-range="ytd">YTD</button>
+          <button data-range="1y">1Y</button>
+          <button data-range="5y">5Y</button>
+        </div>
+      </div>
+      <div id="sw-chart-container" class="sw-chart-box"></div>
+    </section>
+
+    <!-- PANEL TENGAH BAWAH: DES / FA / OB -->
+    <section class="sw-panel sw-panel-detail">
+      <div class="sw-panel-head">
+        <div class="sw-mini-tabs" id="sw-detail-tabs">
+          <button data-detail="des" class="is-active">DES · PROFIL</button>
+          <button data-detail="fa">FA · KEUANGAN</button>
+          <button data-detail="ob">OB · ORDER BOOK</button>
+        </div>
+        <span id="sw-detail-source" class="sw-panel-meta">Sumber: -</span>
+      </div>
+      <div id="sw-detail-body" class="sw-detail-body">Pilih aset di panel kiri untuk melihat profil dan laporan.</div>
+    </section>
+
+    <!-- PANEL KANAN ATAS: BERITA TERFILTER -->
+    <section class="sw-panel sw-panel-news">
+      <div class="sw-panel-head">
+        <span id="sw-news-title" class="sw-panel-title">NEWS · TERFILTER</span>
+        <button id="sw-news-refresh" class="sw-fn-mini">REFRESH</button>
+      </div>
+      <div id="sw-news-body" class="sw-news-body">Memuat berita...</div>
+    </section>
+
+    <!-- PANEL KANAN BAWAH: AI ANALYST CHATBOT -->
+    <section class="sw-panel sw-panel-ai" id="sw-ai-mount"></section>
+  </main>
+
+  <script src="./sw-terminal.js" defer></script>
+  <script src="./ai-analyst.js" defer></script>
+</body>
+</html>
