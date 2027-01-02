@@ -185,6 +185,7 @@ html, body {
 .sw-cmd-status.is-err { color: var(--red); }
 .sw-cmd-status.is-ok { color: var(--green); }
 
+/* Pita Ticker Berjalan */
 .sw-marquee-bar {
   position: relative;
   overflow: hidden;
@@ -547,7 +548,7 @@ html, body {
   margin-top: 2px;
 }
 
-/* AI Analyst Panel (digunakan Bagian 3) */
+/* AI Analyst Panel */
 .sw-ai-wrap {
   display: flex;
   flex-direction: column;
