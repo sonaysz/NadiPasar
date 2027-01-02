@@ -186,24 +186,58 @@ html, body {
 .sw-cmd-status.is-ok { color: var(--green); }
 
 .sw-marquee-bar {
-  display: flex;
-  gap: 14px;
-  padding: 3px 10px;
+  position: relative;
+  overflow: hidden;
+  padding: 3px 0;
   background: #070a0e;
   border-bottom: 1px solid var(--border);
-  overflow-x: auto;
   white-space: nowrap;
   font-size: 10.5px;
   font-variant-numeric: tabular-nums;
 }
 
+.sw-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: sw-marquee 42s linear infinite;
+}
+
+.sw-marquee-bar:hover .sw-marquee-track {
+  animation-play-state: paused;
+}
+
+.sw-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+
 .sw-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   cursor: pointer;
 }
 
 .sw-tick b {
   color: var(--amber);
-  margin-right: 4px;
+}
+
+.sw-tick:hover b {
+  text-decoration: underline;
+}
+
+@keyframes sw-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-marquee-track { animation: none; }
+  .sw-marquee-bar { overflow-x: auto; }
 }
 
 /* Grid Utama Desktop */
