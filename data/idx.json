@@ -1,0 +1,5672 @@
+[
+  {
+    "symbol": "AADI.JK",
+    "code": "AADI",
+    "name": "Adaro Andalan Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AALI.JK",
+    "code": "AALI",
+    "name": "Astra Agro Lestari Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ABBA.JK",
+    "code": "ABBA",
+    "name": "Mahaka Media Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ABDA.JK",
+    "code": "ABDA",
+    "name": "Asuransi Bina Dana Arta Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ABMM.JK",
+    "code": "ABMM",
+    "name": "ABM Investama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ACES.JK",
+    "code": "ACES",
+    "name": "Aspirasi Hidup Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ACRO.JK",
+    "code": "ACRO",
+    "name": "Samcro Hyosung Adilestari Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ACST.JK",
+    "code": "ACST",
+    "name": "Acset Indonusa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ADCP.JK",
+    "code": "ADCP",
+    "name": "Adhi Commuter Properti Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ADES.JK",
+    "code": "ADES",
+    "name": "Akasha Wira International Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ADHI.JK",
+    "code": "ADHI",
+    "name": "Adhi Karya (Persero) Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ADMF.JK",
+    "code": "ADMF",
+    "name": "Adira Dinamika Multi Finance T",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ADMG.JK",
+    "code": "ADMG",
+    "name": "Polychem Indonesia Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ADMR.JK",
+    "code": "ADMR",
+    "name": "Alamtri Minerals Indonesia Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ADRO.JK",
+    "code": "ADRO",
+    "name": "Alamtri Resources Indonesia Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AEGS.JK",
+    "code": "AEGS",
+    "name": "Anugerah Spareparts Sejahtera",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "AGAR.JK",
+    "code": "AGAR",
+    "name": "Asia Sejahtera Mina Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AGII.JK",
+    "code": "AGII",
+    "name": "Samator Indo Gas Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AGRO.JK",
+    "code": "AGRO",
+    "name": "Bank Raya Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AGRS.JK",
+    "code": "AGRS",
+    "name": "Bank IBK Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AHAP.JK",
+    "code": "AHAP",
+    "name": "Asuransi Harta Aman Pratama Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AIMS.JK",
+    "code": "AIMS",
+    "name": "Artha Mahiya Investama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AISA.JK",
+    "code": "AISA",
+    "name": "FKS Food Sejahtera Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AKKU.JK",
+    "code": "AKKU",
+    "name": "Anugerah Kagum Karya Utama Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AKPI.JK",
+    "code": "AKPI",
+    "name": "Argha Karya Prima Industry Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AKRA.JK",
+    "code": "AKRA",
+    "name": "AKR Corporindo Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AKSI.JK",
+    "code": "AKSI",
+    "name": "Mineral Sumberdaya Mandiri Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ALDO.JK",
+    "code": "ALDO",
+    "name": "Alkindo Naratama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ALII.JK",
+    "code": "ALII",
+    "name": "Ancara Logistics Indonesia Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ALKA.JK",
+    "code": "ALKA",
+    "name": "Alakasa Industrindo Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ALMI.JK",
+    "code": "ALMI",
+    "name": "Alumindo Light Metal Industry",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ALTO.JK",
+    "code": "ALTO",
+    "name": "Tri Banyan Tirta Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AMAG.JK",
+    "code": "AMAG",
+    "name": "Asuransi Multi Artha Guna Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AMAN.JK",
+    "code": "AMAN",
+    "name": "Makmur Berkah Amanda Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AMAR.JK",
+    "code": "AMAR",
+    "name": "Bank Amar Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AMFG.JK",
+    "code": "AMFG",
+    "name": "Asahimas Flat Glass Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AMIN.JK",
+    "code": "AMIN",
+    "name": "Ateliers Mecaniques D Indonesi",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AMMN.JK",
+    "code": "AMMN",
+    "name": "Amman Mineral Internasional Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AMMS.JK",
+    "code": "AMMS",
+    "name": "Agung Menjangan Mas Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "AMOR.JK",
+    "code": "AMOR",
+    "name": "Ashmore Asset Management Indon",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AMRT.JK",
+    "code": "AMRT",
+    "name": "Sumber Alfaria Trijaya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ANDA.JK",
+    "code": "ANDA",
+    "name": "Andalan Artha Primanusa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ANDI.JK",
+    "code": "ANDI",
+    "name": "Andira Agro Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ANJT.JK",
+    "code": "ANJT",
+    "name": "Austindo Nusantara Jaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ANTM.JK",
+    "code": "ANTM",
+    "name": "ANTAM (Persero) Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "APEX.JK",
+    "code": "APEX",
+    "name": "Apexindo Pratama Duta Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "APIC.JK",
+    "code": "APIC",
+    "name": "Pacific Strategic Financial Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "APII.JK",
+    "code": "APII",
+    "name": "Arita Prima Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "APLI.JK",
+    "code": "APLI",
+    "name": "Asiaplast Industries Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "APLN.JK",
+    "code": "APLN",
+    "name": "Agung Podomoro Land Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ARCI.JK",
+    "code": "ARCI",
+    "name": "Archi Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AREA.JK",
+    "code": "AREA",
+    "name": "Dunia Virtual Online Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARGO.JK",
+    "code": "ARGO",
+    "name": "Argo Pantes Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARII.JK",
+    "code": "ARII",
+    "name": "Atlas Resources Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARKA.JK",
+    "code": "ARKA",
+    "name": "Arkha Jayanti Persada Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARKO.JK",
+    "code": "ARKO",
+    "name": "Arkora Hydro Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARMY.JK",
+    "code": "ARMY",
+    "name": "Armidian Karyatama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARNA.JK",
+    "code": "ARNA",
+    "name": "Arwana Citramulia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ARTA.JK",
+    "code": "ARTA",
+    "name": "Arthavest Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARTI.JK",
+    "code": "ARTI",
+    "name": "Ratu Prabu Energi Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ARTO.JK",
+    "code": "ARTO",
+    "name": "Bank Jago Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ASBI.JK",
+    "code": "ASBI",
+    "name": "Asuransi Bintang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASDM.JK",
+    "code": "ASDM",
+    "name": "Asuransi Dayin Mitra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASGR.JK",
+    "code": "ASGR",
+    "name": "Astra Graphia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ASHA.JK",
+    "code": "ASHA",
+    "name": "Cilacap Samudera Fishing Indus",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASII.JK",
+    "code": "ASII",
+    "name": "Astra International Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ASJT.JK",
+    "code": "ASJT",
+    "name": "Asuransi Jasa Tania Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASLC.JK",
+    "code": "ASLC",
+    "name": "Autopedia Sukses Lestari Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASLI.JK",
+    "code": "ASLI",
+    "name": "Asri Karya Lestari Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASMI.JK",
+    "code": "ASMI",
+    "name": "Asuransi Maximus Graha Persada",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASPI.JK",
+    "code": "ASPI",
+    "name": "Andalan Sakti Primaindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASPR.JK",
+    "code": "ASPR",
+    "name": "Asia Pramulia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASRI.JK",
+    "code": "ASRI",
+    "name": "Alam Sutera Realty Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ASRM.JK",
+    "code": "ASRM",
+    "name": "Asuransi Ramayana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ASSA.JK",
+    "code": "ASSA",
+    "name": "Adi Sarana Armada Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ATAP.JK",
+    "code": "ATAP",
+    "name": "Trimitra Prawara Goldland Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ATIC.JK",
+    "code": "ATIC",
+    "name": "Anabatic Technologies Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ATLA.JK",
+    "code": "ATLA",
+    "name": "Atlantis Subsea Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AUTO.JK",
+    "code": "AUTO",
+    "name": "Astra Otoparts Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AVIA.JK",
+    "code": "AVIA",
+    "name": "Avia Avian Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "AWAN.JK",
+    "code": "AWAN",
+    "name": "Era Digital Media Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AXIO.JK",
+    "code": "AXIO",
+    "name": "Tera Data Indonusa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AYAM.JK",
+    "code": "AYAM",
+    "name": "Janu Putra Sejahtera Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "AYLS.JK",
+    "code": "AYLS",
+    "name": "Arkayana Lestari Grup Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BABP.JK",
+    "code": "BABP",
+    "name": "Bank MNC Internasional Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BABY.JK",
+    "code": "BABY",
+    "name": "Multitrend Indo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BACA.JK",
+    "code": "BACA",
+    "name": "Bank Capital Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BACH.JK",
+    "code": "BACH",
+    "name": "Bach Multi Global Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BAIK.JK",
+    "code": "BAIK",
+    "name": "Bersama Mencapai Puncak Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BAJA.JK",
+    "code": "BAJA",
+    "name": "Saranacentral Bajatama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BALI.JK",
+    "code": "BALI",
+    "name": "Bali Towerindo Sentra Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BANK.JK",
+    "code": "BANK",
+    "name": "Bank Aladin Syariah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BAPA.JK",
+    "code": "BAPA",
+    "name": "Bekasi Asri Pemula Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BAPI.JK",
+    "code": "BAPI",
+    "name": "Bhakti Agung Propertindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BATA.JK",
+    "code": "BATA",
+    "name": "Sepatu Bata Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "BATR.JK",
+    "code": "BATR",
+    "name": "Benteng Api Technic Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BAUT.JK",
+    "code": "BAUT",
+    "name": "Mitra Angkasa Sejahtera Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BAYU.JK",
+    "code": "BAYU",
+    "name": "Bayu Buana Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BBCA.JK",
+    "code": "BBCA",
+    "name": "Bank Central Asia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BBHI.JK",
+    "code": "BBHI",
+    "name": "Allo Bank Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BBKP.JK",
+    "code": "BBKP",
+    "name": "Bank KB Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BBLD.JK",
+    "code": "BBLD",
+    "name": "Buana Finance Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BBMD.JK",
+    "code": "BBMD",
+    "name": "Bank Mestika Dharma Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BBNI.JK",
+    "code": "BBNI",
+    "name": "Bank Negara Indonesia (Persero",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BBRI.JK",
+    "code": "BBRI",
+    "name": "Bank Rakyat Indonesia (Persero",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BBRM.JK",
+    "code": "BBRM",
+    "name": "Pelayaran Nasional Bina Buana",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BBSI.JK",
+    "code": "BBSI",
+    "name": "Krom Bank Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BBSS.JK",
+    "code": "BBSS",
+    "name": "Bumi Benowo Sukses Sejahtera T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BBTN.JK",
+    "code": "BBTN",
+    "name": "Bank Tabungan Negara (Persero)",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BBYB.JK",
+    "code": "BBYB",
+    "name": "Bank Neo Commerce Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BCAP.JK",
+    "code": "BCAP",
+    "name": "MNC Kapital Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BCIC.JK",
+    "code": "BCIC",
+    "name": "Bank JTrust Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BCIP.JK",
+    "code": "BCIP",
+    "name": "Bumi Citra Permai Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BDKR.JK",
+    "code": "BDKR",
+    "name": "Berdikari Pondasi Perkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BDMN.JK",
+    "code": "BDMN",
+    "name": "Bank Danamon Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BEBS.JK",
+    "code": "BEBS",
+    "name": "Berkah Beton Sadaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BEEF.JK",
+    "code": "BEEF",
+    "name": "Estika Tata Tiara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BEER.JK",
+    "code": "BEER",
+    "name": "Jobubu Jarum Minahasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BEKS.JK",
+    "code": "BEKS",
+    "name": "Bank Pembangunan Daerah Banten",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BELI.JK",
+    "code": "BELI",
+    "name": "Global Digital Niaga Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BELL.JK",
+    "code": "BELL",
+    "name": "Trisula Textile Industries Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BESS.JK",
+    "code": "BESS",
+    "name": "Batulicin Nusantara Maritim Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BEST.JK",
+    "code": "BEST",
+    "name": "Bekasi Fajar Industrial Estate",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BFIN.JK",
+    "code": "BFIN",
+    "name": "BFI Finance  Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BGTG.JK",
+    "code": "BGTG",
+    "name": "Bank Ganesha Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BHAT.JK",
+    "code": "BHAT",
+    "name": "Bhakti Multi Artha Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BHIT.JK",
+    "code": "BHIT",
+    "name": "MNC Asia Holding Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BIKA.JK",
+    "code": "BIKA",
+    "name": "Binakarya Jaya Abadi Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "BIKE.JK",
+    "code": "BIKE",
+    "name": "Bhineka Inovasi Ketahanan Ener",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BIMA.JK",
+    "code": "BIMA",
+    "name": "Primarindo Asia Infrastructure",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BINA.JK",
+    "code": "BINA",
+    "name": "Bank Ina Perdana Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BINO.JK",
+    "code": "BINO",
+    "name": "Perma Plasindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BIPI.JK",
+    "code": "BIPI",
+    "name": "Astrindo Nusantara Infrastrukt",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BIPP.JK",
+    "code": "BIPP",
+    "name": "Bhuwanatala Indah Permai Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BIRD.JK",
+    "code": "BIRD",
+    "name": "Blue Bird Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BISI.JK",
+    "code": "BISI",
+    "name": "BISI International Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BJBR.JK",
+    "code": "BJBR",
+    "name": "Bank Pembangunan Daerah Jawa B",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BJTM.JK",
+    "code": "BJTM",
+    "name": "Bank Pembangunan Daerah Jawa T",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BKDP.JK",
+    "code": "BKDP",
+    "name": "Bukit Darmo Property Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BKSL.JK",
+    "code": "BKSL",
+    "name": "Sentul City Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BKSW.JK",
+    "code": "BKSW",
+    "name": "Bank QNB Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BLES.JK",
+    "code": "BLES",
+    "name": "Superior Prima Sukses Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BLOG.JK",
+    "code": "BLOG",
+    "name": "Trimitra Trans Persada Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BLTA.JK",
+    "code": "BLTA",
+    "name": "Berlian Laju Tanker Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BLTZ.JK",
+    "code": "BLTZ",
+    "name": "Graha Layar Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BLUE.JK",
+    "code": "BLUE",
+    "name": "Berkah Prima Perkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BMAS.JK",
+    "code": "BMAS",
+    "name": "Bank Kasikorn Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BMBL.JK",
+    "code": "BMBL",
+    "name": "Lavender Bina Cendikia Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "BMHS.JK",
+    "code": "BMHS",
+    "name": "Bundamedik Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BMRI.JK",
+    "code": "BMRI",
+    "name": "Bank Mandiri (Persero) Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BMSR.JK",
+    "code": "BMSR",
+    "name": "Bintang Mitra Semestaraya Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BMTR.JK",
+    "code": "BMTR",
+    "name": "Global Mediacom Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BNBA.JK",
+    "code": "BNBA",
+    "name": "Bank Bumi Arta Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BNBR.JK",
+    "code": "BNBR",
+    "name": "Bakrie & Brothers Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BNGA.JK",
+    "code": "BNGA",
+    "name": "Bank CIMB Niaga Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BNII.JK",
+    "code": "BNII",
+    "name": "Bank Maybank Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BNLI.JK",
+    "code": "BNLI",
+    "name": "Bank Permata Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BOAT.JK",
+    "code": "BOAT",
+    "name": "Newport Marine Services Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BOBA.JK",
+    "code": "BOBA",
+    "name": "Formosa Ingredient Factory Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BOGA.JK",
+    "code": "BOGA",
+    "name": "Apollo Global Interactive Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BOLA.JK",
+    "code": "BOLA",
+    "name": "Bali Bintang Sejahtera Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BOLT.JK",
+    "code": "BOLT",
+    "name": "Garuda Metalindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BOSS.JK",
+    "code": "BOSS",
+    "name": "Borneo Olah Sarana Sukses Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BPFI.JK",
+    "code": "BPFI",
+    "name": "Woori Finance Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BPII.JK",
+    "code": "BPII",
+    "name": "Batavia Prosperindo Internasio",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BPTR.JK",
+    "code": "BPTR",
+    "name": "Batavia Prosperindo Trans Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BRAM.JK",
+    "code": "BRAM",
+    "name": "Indo Kordsa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BREN.JK",
+    "code": "BREN",
+    "name": "Barito Renewables Energy Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BRIS.JK",
+    "code": "BRIS",
+    "name": "Bank Syariah Indonesia (Perser",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BRMS.JK",
+    "code": "BRMS",
+    "name": "Bumi Resources Minerals Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BRNA.JK",
+    "code": "BRNA",
+    "name": "Berlina Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BRPT.JK",
+    "code": "BRPT",
+    "name": "Barito Pacific Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BRRC.JK",
+    "code": "BRRC",
+    "name": "Raja Roti Cemerlang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BSBK.JK",
+    "code": "BSBK",
+    "name": "Wulandari Bangun Laksana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BSDE.JK",
+    "code": "BSDE",
+    "name": "Bumi Serpong Damai Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BSIM.JK",
+    "code": "BSIM",
+    "name": "Bank Sinarmas Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BSML.JK",
+    "code": "BSML",
+    "name": "Bintang Samudera Mandiri Lines",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BSSR.JK",
+    "code": "BSSR",
+    "name": "Baramulti Suksessarana Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BSWD.JK",
+    "code": "BSWD",
+    "name": "Bank Of India Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BTEK.JK",
+    "code": "BTEK",
+    "name": "Bumi Teknokultura Unggul Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BTEL.JK",
+    "code": "BTEL",
+    "name": "Bakrie Telecom Tbk.",
+    "sector": "Development"
+  },
+  {
+    "symbol": "BTON.JK",
+    "code": "BTON",
+    "name": "Betonjaya Manunggal Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BTPN.JK",
+    "code": "BTPN",
+    "name": "Bank SMBC Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BTPS.JK",
+    "code": "BTPS",
+    "name": "Bank BTPN Syariah Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BUAH.JK",
+    "code": "BUAH",
+    "name": "Segar Kumala Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BUAT.JK",
+    "code": "BUAT",
+    "name": "Bumi Atsiri Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BUDI.JK",
+    "code": "BUDI",
+    "name": "Budi Starch & Sweetener Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BUKA.JK",
+    "code": "BUKA",
+    "name": "Bukalapak.com Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BUKK.JK",
+    "code": "BUKK",
+    "name": "Bukaka Teknik Utama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BULL.JK",
+    "code": "BULL",
+    "name": "Buana Lintas Lautan Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BUMI.JK",
+    "code": "BUMI",
+    "name": "Bumi Resources Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BUVA.JK",
+    "code": "BUVA",
+    "name": "Bukit Uluwatu Villa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "BVIC.JK",
+    "code": "BVIC",
+    "name": "Bank Victoria International Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "BWPT.JK",
+    "code": "BWPT",
+    "name": "Eagle High Plantations Tbk.",
+    "sector": "BEI"
+  },
+  {
+    "symbol": "BYAN.JK",
+    "code": "BYAN",
+    "name": "Bayan Resources Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CAKK.JK",
+    "code": "CAKK",
+    "name": "Cahayaputra Asa Keramik Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CAMP.JK",
+    "code": "CAMP",
+    "name": "Campina Ice Cream Industry Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CANI.JK",
+    "code": "CANI",
+    "name": "Capitol Nusantara Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CARE.JK",
+    "code": "CARE",
+    "name": "Metro Healthcare Indonesia Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CARS.JK",
+    "code": "CARS",
+    "name": "Industri dan Perdagangan Bintr",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CASA.JK",
+    "code": "CASA",
+    "name": "Capital Financial Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CASH.JK",
+    "code": "CASH",
+    "name": "Cashlez Worldwide Indonesia Tb",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "CASS.JK",
+    "code": "CASS",
+    "name": "Cahaya Aero Services Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CBDK.JK",
+    "code": "CBDK",
+    "name": "Bangun Kosambi Sukses Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CBMF.JK",
+    "code": "CBMF",
+    "name": "Cahaya Bintang Medan Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CBPE.JK",
+    "code": "CBPE",
+    "name": "Citra Buana Prasida Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CBRE.JK",
+    "code": "CBRE",
+    "name": "Cakra Buana Resources Energi T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CBUT.JK",
+    "code": "CBUT",
+    "name": "Citra Borneo Utama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CCSI.JK",
+    "code": "CCSI",
+    "name": "Communication Cable Systems In",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CDIA.JK",
+    "code": "CDIA",
+    "name": "Chandra Daya Investasi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CEKA.JK",
+    "code": "CEKA",
+    "name": "Wilmar Cahaya Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CENT.JK",
+    "code": "CENT",
+    "name": "Centratama Telekomunikasi Indo",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CFIN.JK",
+    "code": "CFIN",
+    "name": "Clipan Finance Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CGAS.JK",
+    "code": "CGAS",
+    "name": "Citra Nusantara Gemilang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CHEK.JK",
+    "code": "CHEK",
+    "name": "Diastika Biotekindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CHEM.JK",
+    "code": "CHEM",
+    "name": "Chemstar Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CHIP.JK",
+    "code": "CHIP",
+    "name": "Pelita Teknologi Global Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "CINT.JK",
+    "code": "CINT",
+    "name": "Chitose Internasional Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CITA.JK",
+    "code": "CITA",
+    "name": "Cita Mineral Investindo Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CITY.JK",
+    "code": "CITY",
+    "name": "Natura City Developments Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CLAY.JK",
+    "code": "CLAY",
+    "name": "Citra Putra Realty Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CLEO.JK",
+    "code": "CLEO",
+    "name": "Sariguna Primatirta Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CLPI.JK",
+    "code": "CLPI",
+    "name": "Colorpak Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CMNP.JK",
+    "code": "CMNP",
+    "name": "Citra Marga Nusaphala Persada",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CMNT.JK",
+    "code": "CMNT",
+    "name": "Cemindo Gemilang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CMPP.JK",
+    "code": "CMPP",
+    "name": "AirAsia Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CMRY.JK",
+    "code": "CMRY",
+    "name": "Cisarua Mountain Dairy Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CNKO.JK",
+    "code": "CNKO",
+    "name": "Exploitasi Energi Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CNMA.JK",
+    "code": "CNMA",
+    "name": "Nusantara Sejahtera Raya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "COAL.JK",
+    "code": "COAL",
+    "name": "Black Diamond Resources Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "COCO.JK",
+    "code": "COCO",
+    "name": "Wahana Interfood Nusantara Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "COIN.JK",
+    "code": "COIN",
+    "name": "Indokripto Koin Semesta Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CPIN.JK",
+    "code": "CPIN",
+    "name": "Charoen Pokphand Indonesia Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CPRI.JK",
+    "code": "CPRI",
+    "name": "Capri Nusa Satu Properti Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CPRO.JK",
+    "code": "CPRO",
+    "name": "Central Proteina Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CRAB.JK",
+    "code": "CRAB",
+    "name": "Toba Surimi Industries Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CRSN.JK",
+    "code": "CRSN",
+    "name": "Carsurin Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CSAP.JK",
+    "code": "CSAP",
+    "name": "Catur Sentosa Adiprana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CSIS.JK",
+    "code": "CSIS",
+    "name": "Cahayasakti Investindo Sukses",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CSMI.JK",
+    "code": "CSMI",
+    "name": "Cipta Selera Murni Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CSRA.JK",
+    "code": "CSRA",
+    "name": "Cisadane Sawit Raya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CTBN.JK",
+    "code": "CTBN",
+    "name": "Citra Tubindo Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CTRA.JK",
+    "code": "CTRA",
+    "name": "Ciputra Development Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CTTH.JK",
+    "code": "CTTH",
+    "name": "Citatah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "CUAN.JK",
+    "code": "CUAN",
+    "name": "Petrindo Jaya Kreasi Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "CYBR.JK",
+    "code": "CYBR",
+    "name": "ITSEC Asia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DAAZ.JK",
+    "code": "DAAZ",
+    "name": "Daaz Bara Lestari Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DADA.JK",
+    "code": "DADA",
+    "name": "Diamond Citra Propertindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DART.JK",
+    "code": "DART",
+    "name": "Duta Anggada Realty Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DATA.JK",
+    "code": "DATA",
+    "name": "Remala Abadi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DAYA.JK",
+    "code": "DAYA",
+    "name": "Duta Intidaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DCII.JK",
+    "code": "DCII",
+    "name": "DCI Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DEAL.JK",
+    "code": "DEAL",
+    "name": "Dewata Freightinternational Tb",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "DEFI.JK",
+    "code": "DEFI",
+    "name": "Danasupra Erapacific Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DEPO.JK",
+    "code": "DEPO",
+    "name": "Caturkarda Depo Bangunan Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DEWA.JK",
+    "code": "DEWA",
+    "name": "Darma Henwa Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DEWI.JK",
+    "code": "DEWI",
+    "name": "Dewi Shri Farmindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DFAM.JK",
+    "code": "DFAM",
+    "name": "Dafam Property Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DGIK.JK",
+    "code": "DGIK",
+    "name": "Nusa Konstruksi Enjiniring Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DGNS.JK",
+    "code": "DGNS",
+    "name": "Diagnos Laboratorium Utama Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DGWG.JK",
+    "code": "DGWG",
+    "name": "Delta Giri Wacana Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DIGI.JK",
+    "code": "DIGI",
+    "name": "Arkadia Digital Media Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DILD.JK",
+    "code": "DILD",
+    "name": "Intiland Development Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DIVA.JK",
+    "code": "DIVA",
+    "name": "Distribusi Voucher Nusantara T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DKFT.JK",
+    "code": "DKFT",
+    "name": "Central Omega Resources Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DKHH.JK",
+    "code": "DKHH",
+    "name": "Cipta Sarana Medika Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DLTA.JK",
+    "code": "DLTA",
+    "name": "Delta Djakarta Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DMAS.JK",
+    "code": "DMAS",
+    "name": "Puradelta Lestari Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DMMX.JK",
+    "code": "DMMX",
+    "name": "Digital Mediatama Maxima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DMND.JK",
+    "code": "DMND",
+    "name": "Diamond Food Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DNAR.JK",
+    "code": "DNAR",
+    "name": "Bank Oke Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DNET.JK",
+    "code": "DNET",
+    "name": "Indoritel Makmur Internasional",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DOID.JK",
+    "code": "DOID",
+    "name": "BUMA Internasional Grup Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DOOH.JK",
+    "code": "DOOH",
+    "name": "Nexora Energy Infrastructure T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DOSS.JK",
+    "code": "DOSS",
+    "name": "Global Sukses Digital Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DPNS.JK",
+    "code": "DPNS",
+    "name": "Duta Pertiwi Nusantara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DPUM.JK",
+    "code": "DPUM",
+    "name": "Dua Putra Utama Makmur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DRMA.JK",
+    "code": "DRMA",
+    "name": "Dharma Polimetal Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DSFI.JK",
+    "code": "DSFI",
+    "name": "Dharma Samudera Fishing Indust",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DSNG.JK",
+    "code": "DSNG",
+    "name": "Dharma Satya Nusantara Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DSSA.JK",
+    "code": "DSSA",
+    "name": "Dian Swastatika Sentosa Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "DUTI.JK",
+    "code": "DUTI",
+    "name": "Duta Pertiwi Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DVLA.JK",
+    "code": "DVLA",
+    "name": "Darya-Varia Laboratoria Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DWGL.JK",
+    "code": "DWGL",
+    "name": "Dwi Guna Laksana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "DYAN.JK",
+    "code": "DYAN",
+    "name": "Dyandra Media International Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EAST.JK",
+    "code": "EAST",
+    "name": "Eastparc Hotel Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ECII.JK",
+    "code": "ECII",
+    "name": "Electronic City Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EKAD.JK",
+    "code": "EKAD",
+    "name": "Ekadharma International Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ELIT.JK",
+    "code": "ELIT",
+    "name": "Data Sinergitama Jaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ELPI.JK",
+    "code": "ELPI",
+    "name": "Pelayaran Nasional Ekalya Purn",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ELSA.JK",
+    "code": "ELSA",
+    "name": "Elnusa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ELTY.JK",
+    "code": "ELTY",
+    "name": "Bakrieland Development Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EMAS.JK",
+    "code": "EMAS",
+    "name": "Merdeka Gold Resources Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EMDE.JK",
+    "code": "EMDE",
+    "name": "Megapolitan Developments Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EMMI.JK",
+    "code": "EMMI",
+    "name": "Esa Medika Mandiri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EMTK.JK",
+    "code": "EMTK",
+    "name": "Elang Mahkota Teknologi Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ENAK.JK",
+    "code": "ENAK",
+    "name": "Champ Resto Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ENRG.JK",
+    "code": "ENRG",
+    "name": "Energi Mega Persada Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ENZO.JK",
+    "code": "ENZO",
+    "name": "Morenzo Abadi Perkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EPAC.JK",
+    "code": "EPAC",
+    "name": "Megalestari Epack Sentosaraya",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "EPMT.JK",
+    "code": "EPMT",
+    "name": "Enseval Putera Megatrading Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ERAA.JK",
+    "code": "ERAA",
+    "name": "Erajaya Swasembada Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ERAL.JK",
+    "code": "ERAL",
+    "name": "Sinar Eka Selaras Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ERTX.JK",
+    "code": "ERTX",
+    "name": "Eratex Djaja Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ESIP.JK",
+    "code": "ESIP",
+    "name": "Sinergi Inti Plastindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ESSA.JK",
+    "code": "ESSA",
+    "name": "ESSA Industries Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ESTA.JK",
+    "code": "ESTA",
+    "name": "Esta Multi Usaha Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ESTI.JK",
+    "code": "ESTI",
+    "name": "Ever Shine Tex Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ETWA.JK",
+    "code": "ETWA",
+    "name": "Eterindo Wahanatama Tbk",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "EURO.JK",
+    "code": "EURO",
+    "name": "Estee Gold Feet Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "EXCL.JK",
+    "code": "EXCL",
+    "name": "XLSMART Telecom Sejahtera Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "FAPA.JK",
+    "code": "FAPA",
+    "name": "FAP Agri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FAST.JK",
+    "code": "FAST",
+    "name": "Fast Food Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FASW.JK",
+    "code": "FASW",
+    "name": "Fajar Surya Wisesa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FILM.JK",
+    "code": "FILM",
+    "name": "MD Entertainment Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FIMP.JK",
+    "code": "FIMP",
+    "name": "Fimperkasa Utama Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "FIRE.JK",
+    "code": "FIRE",
+    "name": "Alfa Energi Investama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FISH.JK",
+    "code": "FISH",
+    "name": "FKS Multi Agro Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FITT.JK",
+    "code": "FITT",
+    "name": "Fortune Resources Investment T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FLMC.JK",
+    "code": "FLMC",
+    "name": "Falmaco Nonwoven Industri Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "FMII.JK",
+    "code": "FMII",
+    "name": "Fortune Mate Indonesia Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FOLK.JK",
+    "code": "FOLK",
+    "name": "Multi Garam Utama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FOOD.JK",
+    "code": "FOOD",
+    "name": "Sentra Food Indonesia Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "FORE.JK",
+    "code": "FORE",
+    "name": "Fore Kopi Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FORU.JK",
+    "code": "FORU",
+    "name": "Fortune Indonesia Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FPNI.JK",
+    "code": "FPNI",
+    "name": "Lotte Chemical Titan Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FUJI.JK",
+    "code": "FUJI",
+    "name": "Fuji Finance Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FUTR.JK",
+    "code": "FUTR",
+    "name": "Futura Energi Global Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "FWCT.JK",
+    "code": "FWCT",
+    "name": "Wijaya Cahaya Timber Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GAMA.JK",
+    "code": "GAMA",
+    "name": "Aksara Global Development Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GDST.JK",
+    "code": "GDST",
+    "name": "Gunawan Dianjaya Steel Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GDYR.JK",
+    "code": "GDYR",
+    "name": "Goodyear Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GEMA.JK",
+    "code": "GEMA",
+    "name": "Gema Grahasarana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GEMS.JK",
+    "code": "GEMS",
+    "name": "Golden Energy Mines Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "GGRM.JK",
+    "code": "GGRM",
+    "name": "Gudang Garam Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "GGRP.JK",
+    "code": "GGRP",
+    "name": "Gunung Raja Paksi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GHON.JK",
+    "code": "GHON",
+    "name": "Gihon Telekomunikasi Indonesia",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GIAA.JK",
+    "code": "GIAA",
+    "name": "Garuda Indonesia (Persero) Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GJTL.JK",
+    "code": "GJTL",
+    "name": "Gajah Tunggal Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "GLOB.JK",
+    "code": "GLOB",
+    "name": "Globe Kita Terang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GLVA.JK",
+    "code": "GLVA",
+    "name": "Galva Technologies Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GMFI.JK",
+    "code": "GMFI",
+    "name": "Garuda Maintenance Facility Ae",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GMTD.JK",
+    "code": "GMTD",
+    "name": "Gowa Makassar Tourism Developm",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GOLD.JK",
+    "code": "GOLD",
+    "name": "Visi Telekomunikasi Infrastruk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GOLF.JK",
+    "code": "GOLF",
+    "name": "Intra Golflink Resorts Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "GOOD.JK",
+    "code": "GOOD",
+    "name": "Garudafood Putra Putri Jaya Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "GOTO.JK",
+    "code": "GOTO",
+    "name": "GoTo Gojek Tokopedia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GPRA.JK",
+    "code": "GPRA",
+    "name": "Perdana Gapuraprima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GPSO.JK",
+    "code": "GPSO",
+    "name": "Geoprima Solusi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GRIA.JK",
+    "code": "GRIA",
+    "name": "Ingria Pratama Capitalindo Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GRPH.JK",
+    "code": "GRPH",
+    "name": "Griptha Putra Persada Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GRPM.JK",
+    "code": "GRPM",
+    "name": "Graha Prima Mentari Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "GSMF.JK",
+    "code": "GSMF",
+    "name": "Equity Development Investment",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GTBO.JK",
+    "code": "GTBO",
+    "name": "Garda Tujuh Buana Tbk",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "GTRA.JK",
+    "code": "GTRA",
+    "name": "Grahaprima Suksesmandiri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GTSI.JK",
+    "code": "GTSI",
+    "name": "GTS Internasional Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GULA.JK",
+    "code": "GULA",
+    "name": "Aman Agrindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GUNA.JK",
+    "code": "GUNA",
+    "name": "Gunanusa Eramandiri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GWSA.JK",
+    "code": "GWSA",
+    "name": "Greenwood Sejahtera Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "GZCO.JK",
+    "code": "GZCO",
+    "name": "Gozco Plantations Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HADE.JK",
+    "code": "HADE",
+    "name": "Himalaya Energi Perkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HAIS.JK",
+    "code": "HAIS",
+    "name": "Hasnur Internasional Shipping",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HAJJ.JK",
+    "code": "HAJJ",
+    "name": "Arsy Buana Travelindo Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "HALO.JK",
+    "code": "HALO",
+    "name": "Haloni Jane Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HATM.JK",
+    "code": "HATM",
+    "name": "Habco Trans Maritima Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "HBAT.JK",
+    "code": "HBAT",
+    "name": "Minahasa Membangun Hebat Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "HDFA.JK",
+    "code": "HDFA",
+    "name": "Radana Bhaskara Finance Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HDIT.JK",
+    "code": "HDIT",
+    "name": "Hensel Davest Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HEAL.JK",
+    "code": "HEAL",
+    "name": "Medikaloka Hermina Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "HELI.JK",
+    "code": "HELI",
+    "name": "Jaya Trishindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HERO.JK",
+    "code": "HERO",
+    "name": "DFI Retail Nusantara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HEXA.JK",
+    "code": "HEXA",
+    "name": "Hexindo Adiperkasa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "HGII.JK",
+    "code": "HGII",
+    "name": "Hero Global Investment Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HILL.JK",
+    "code": "HILL",
+    "name": "Hillcon Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "HITS.JK",
+    "code": "HITS",
+    "name": "Humpuss Intermoda Transportasi",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HKMU.JK",
+    "code": "HKMU",
+    "name": "HK Metals Utama Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "HMSP.JK",
+    "code": "HMSP",
+    "name": "H.M. Sampoerna Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "HOKI.JK",
+    "code": "HOKI",
+    "name": "Buyung Poetra Sembada Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HOME.JK",
+    "code": "HOME",
+    "name": "Hotel Mandarine Regency Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HOMI.JK",
+    "code": "HOMI",
+    "name": "Grand House Mulia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HOPE.JK",
+    "code": "HOPE",
+    "name": "Harapan Duta Pertiwi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HOTL.JK",
+    "code": "HOTL",
+    "name": "Saraswati Griya Lestari Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "HRME.JK",
+    "code": "HRME",
+    "name": "Menteng Heritage Realty Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HRTA.JK",
+    "code": "HRTA",
+    "name": "Hartadinata Abadi Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "HRUM.JK",
+    "code": "HRUM",
+    "name": "Harum Energy Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "HUMI.JK",
+    "code": "HUMI",
+    "name": "Humpuss Maritim Internasional",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "HYGN.JK",
+    "code": "HYGN",
+    "name": "Ecocare Indo Pasifik Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IATA.JK",
+    "code": "IATA",
+    "name": "Karya Pacific Energy Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IBFN.JK",
+    "code": "IBFN",
+    "name": "Intan Baru Prana Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "IBOS.JK",
+    "code": "IBOS",
+    "name": "Indo Boga Sukses Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "IBST.JK",
+    "code": "IBST",
+    "name": "Inti Bangun Sejahtera Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ICBP.JK",
+    "code": "ICBP",
+    "name": "Indofood CBP Sukses Makmur Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ICON.JK",
+    "code": "ICON",
+    "name": "Island Concepts Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IDEA.JK",
+    "code": "IDEA",
+    "name": "Idea Indonesia Akademi Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "IDPR.JK",
+    "code": "IDPR",
+    "name": "Indonesia Pondasi Raya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IFII.JK",
+    "code": "IFII",
+    "name": "Indonesia Fibreboard Industry",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IFSH.JK",
+    "code": "IFSH",
+    "name": "Ifishdeco Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IGAR.JK",
+    "code": "IGAR",
+    "name": "Champion Pacific Indonesia Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IIKP.JK",
+    "code": "IIKP",
+    "name": "Inti Agri Resources Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IKAI.JK",
+    "code": "IKAI",
+    "name": "Intikeramik Alamasri Industri",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IKAN.JK",
+    "code": "IKAN",
+    "name": "Era Mandiri Cemerlang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IKBI.JK",
+    "code": "IKBI",
+    "name": "Sumi Indo Kabel Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IKPM.JK",
+    "code": "IKPM",
+    "name": "Ikapharmindo Putramas Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IMAS.JK",
+    "code": "IMAS",
+    "name": "Indomobil Sukses Internasional",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "IMJS.JK",
+    "code": "IMJS",
+    "name": "Indomobil Multi Jasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IMPC.JK",
+    "code": "IMPC",
+    "name": "Impack Pratama Industri Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "INAF.JK",
+    "code": "INAF",
+    "name": "Indofarma Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "INAI.JK",
+    "code": "INAI",
+    "name": "Indal Aluminium Industry Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INCF.JK",
+    "code": "INCF",
+    "name": "Indo Komoditi Korpora Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INCI.JK",
+    "code": "INCI",
+    "name": "Intanwijaya Internasional Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INCO.JK",
+    "code": "INCO",
+    "name": "Vale Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "INDF.JK",
+    "code": "INDF",
+    "name": "Indofood Sukses Makmur Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "INDO.JK",
+    "code": "INDO",
+    "name": "Royalindo Investa Wijaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INDR.JK",
+    "code": "INDR",
+    "name": "Indo-Rama Synthetics Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INDS.JK",
+    "code": "INDS",
+    "name": "Indospring Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INDX.JK",
+    "code": "INDX",
+    "name": "Tanah Laut Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INDY.JK",
+    "code": "INDY",
+    "name": "Indika Energy Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "INET.JK",
+    "code": "INET",
+    "name": "Sinergi Inti Andalan Prima Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INKP.JK",
+    "code": "INKP",
+    "name": "Indah Kiat Pulp & Paper Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "INOV.JK",
+    "code": "INOV",
+    "name": "Inocycle Technology Group Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INPC.JK",
+    "code": "INPC",
+    "name": "Bank Artha Graha Internasional",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INPP.JK",
+    "code": "INPP",
+    "name": "Indonesian Paradise Property T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INPS.JK",
+    "code": "INPS",
+    "name": "Indah Prakasa Sentosa Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "INRU.JK",
+    "code": "INRU",
+    "name": "Toba Pulp Lestari Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INTA.JK",
+    "code": "INTA",
+    "name": "Intraco Penta Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "INTD.JK",
+    "code": "INTD",
+    "name": "Inter Delta Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "INTP.JK",
+    "code": "INTP",
+    "name": "Indocement Tunggal Prakarsa Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "IOTF.JK",
+    "code": "IOTF",
+    "name": "Sumber Sinergi Makmur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IPAC.JK",
+    "code": "IPAC",
+    "name": "Era Graharealty Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "IPCC.JK",
+    "code": "IPCC",
+    "name": "Indonesia Kendaraan Terminal T",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "IPCM.JK",
+    "code": "IPCM",
+    "name": "Jasa Armada Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IPOL.JK",
+    "code": "IPOL",
+    "name": "Indopoly Swakarsa Industry Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IPPE.JK",
+    "code": "IPPE",
+    "name": "Indo Pureco Pratama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IPTV.JK",
+    "code": "IPTV",
+    "name": "MNC Vision Networks Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IRRA.JK",
+    "code": "IRRA",
+    "name": "Itama Ranoraya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "IRSX.JK",
+    "code": "IRSX",
+    "name": "Folago Global Nusantara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ISAP.JK",
+    "code": "ISAP",
+    "name": "Isra Presisi Indonesia Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "ISAT.JK",
+    "code": "ISAT",
+    "name": "Indosat Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ISEA.JK",
+    "code": "ISEA",
+    "name": "Indo American Seafoods Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ISSP.JK",
+    "code": "ISSP",
+    "name": "Steel Pipe Industry of Indones",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ITIC.JK",
+    "code": "ITIC",
+    "name": "Indonesian Tobacco Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ITMA.JK",
+    "code": "ITMA",
+    "name": "Sumber Energi Andalan Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ITMG.JK",
+    "code": "ITMG",
+    "name": "Indo Tambangraya Megah Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JARR.JK",
+    "code": "JARR",
+    "name": "Jhonlin Agro Raya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JAST.JK",
+    "code": "JAST",
+    "name": "Jasnita Telekomindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JATI.JK",
+    "code": "JATI",
+    "name": "Informasi Teknologi Indonesia",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JAWA.JK",
+    "code": "JAWA",
+    "name": "Jaya Agra Wattie Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JAYA.JK",
+    "code": "JAYA",
+    "name": "Armada Berjaya Trans Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JECC.JK",
+    "code": "JECC",
+    "name": "Jembo Cable Company Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JECX.JK",
+    "code": "JECX",
+    "name": "Nitrasanata Dharma Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JELI.JK",
+    "code": "JELI",
+    "name": "Niramas Utama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JGLE.JK",
+    "code": "JGLE",
+    "name": "Graha Andrasentra Propertindo",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JIHD.JK",
+    "code": "JIHD",
+    "name": "Jakarta International Hotels &",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JKON.JK",
+    "code": "JKON",
+    "name": "Jaya Konstruksi Manggala Prata",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JMAS.JK",
+    "code": "JMAS",
+    "name": "Asuransi Jiwa Syariah Jasa Mit",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "JPFA.JK",
+    "code": "JPFA",
+    "name": "Japfa Comfeed Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JRPT.JK",
+    "code": "JRPT",
+    "name": "Jaya Real Property Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JSKY.JK",
+    "code": "JSKY",
+    "name": "Sky Energy Indonesia Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "JSMR.JK",
+    "code": "JSMR",
+    "name": "Jasa Marga (Persero) Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JSPT.JK",
+    "code": "JSPT",
+    "name": "Jakarta Setiabudi Internasiona",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "JTPE.JK",
+    "code": "JTPE",
+    "name": "Jasuindo Tiga Perkasa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KAEF.JK",
+    "code": "KAEF",
+    "name": "Kimia Farma (Persero) Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KAQI.JK",
+    "code": "KAQI",
+    "name": "Jantra Grupo Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KARW.JK",
+    "code": "KARW",
+    "name": "Meratus Jasa Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KAYU.JK",
+    "code": "KAYU",
+    "name": "Darmi Bersaudara Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "KBAG.JK",
+    "code": "KBAG",
+    "name": "Karya Bersama Anugerah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KBLI.JK",
+    "code": "KBLI",
+    "name": "KMI Wire & Cable Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KBLM.JK",
+    "code": "KBLM",
+    "name": "Kabelindo Murni Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KBLV.JK",
+    "code": "KBLV",
+    "name": "First Media Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KBRI.JK",
+    "code": "KBRI",
+    "name": "Kertas Basuki Rachmat Indonesi",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "KDSI.JK",
+    "code": "KDSI",
+    "name": "Kedawung Setia Industrial Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KDTN.JK",
+    "code": "KDTN",
+    "name": "Puri Sentul Permai Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KEEN.JK",
+    "code": "KEEN",
+    "name": "Kencana Energi Lestari Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KEJU.JK",
+    "code": "KEJU",
+    "name": "Mulia Boga Raya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KETR.JK",
+    "code": "KETR",
+    "name": "Ketrosden Triasmitra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KIAS.JK",
+    "code": "KIAS",
+    "name": "Keramika Indonesia Assosiasi T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KICI.JK",
+    "code": "KICI",
+    "name": "Kedaung Indah Can Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KIJA.JK",
+    "code": "KIJA",
+    "name": "Kawasan Industri Jababeka Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KING.JK",
+    "code": "KING",
+    "name": "Hoffmen Cleanindo Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "KINO.JK",
+    "code": "KINO",
+    "name": "Kino Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KIOS.JK",
+    "code": "KIOS",
+    "name": "Kioson Komersial Indonesia Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KJEN.JK",
+    "code": "KJEN",
+    "name": "Krida Jaringan Nusantara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KKES.JK",
+    "code": "KKES",
+    "name": "Kusuma Kemindo Sentosa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KKGI.JK",
+    "code": "KKGI",
+    "name": "Resource Alam Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KLAS.JK",
+    "code": "KLAS",
+    "name": "Pelayaran Kurnia Lautan Semest",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KLBF.JK",
+    "code": "KLBF",
+    "name": "Kalbe Farma Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KLIN.JK",
+    "code": "KLIN",
+    "name": "Klinko Karya Imaji Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "KMDS.JK",
+    "code": "KMDS",
+    "name": "Kurniamitra Duta Sentosa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KMTR.JK",
+    "code": "KMTR",
+    "name": "Kirana Megatara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KOBX.JK",
+    "code": "KOBX",
+    "name": "Kobexindo Tractors Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KOCI.JK",
+    "code": "KOCI",
+    "name": "Kokoh Exa Nusantara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KOIN.JK",
+    "code": "KOIN",
+    "name": "Kokoh Inti Arebama Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KOKA.JK",
+    "code": "KOKA",
+    "name": "Koka Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KONI.JK",
+    "code": "KONI",
+    "name": "Perdana Bangun Pusaka Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KOPI.JK",
+    "code": "KOPI",
+    "name": "Mitra Energi Persada Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KOTA.JK",
+    "code": "KOTA",
+    "name": "DMS Propertindo Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KPIG.JK",
+    "code": "KPIG",
+    "name": "MNC Tourism Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "KRAS.JK",
+    "code": "KRAS",
+    "name": "Krakatau Steel (Persero) Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KREN.JK",
+    "code": "KREN",
+    "name": "Quantum Clovera Investama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KRYA.JK",
+    "code": "KRYA",
+    "name": "Bangun Karya Perkasa Jaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KSIX.JK",
+    "code": "KSIX",
+    "name": "Kentanix Supra International T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "KUAS.JK",
+    "code": "KUAS",
+    "name": "Ace Oldfields Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LABA.JK",
+    "code": "LABA",
+    "name": "Green Power Group Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LABS.JK",
+    "code": "LABS",
+    "name": "UBC Medical Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LAJU.JK",
+    "code": "LAJU",
+    "name": "Jasa Berdikari Logistics Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LAND.JK",
+    "code": "LAND",
+    "name": "Trimitra Propertindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LAPD.JK",
+    "code": "LAPD",
+    "name": "JSI Sinergi Internasional Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "LCKM.JK",
+    "code": "LCKM",
+    "name": "LCK Global Kedaton Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LEAD.JK",
+    "code": "LEAD",
+    "name": "Logindo Samudramakmur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LFLO.JK",
+    "code": "LFLO",
+    "name": "Imago Mulia Persada Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "LIFE.JK",
+    "code": "LIFE",
+    "name": "MSIG Life Insurance Indonesia",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LINK.JK",
+    "code": "LINK",
+    "name": "Link Net Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LION.JK",
+    "code": "LION",
+    "name": "Lion Metal Works Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LIVE.JK",
+    "code": "LIVE",
+    "name": "Homeco Victoria Makmur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LMAX.JK",
+    "code": "LMAX",
+    "name": "Lupromax Pelumas Indonesia Tbk",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "LMPI.JK",
+    "code": "LMPI",
+    "name": "Langgeng Makmur Industri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LMSH.JK",
+    "code": "LMSH",
+    "name": "Lionmesh Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LOPI.JK",
+    "code": "LOPI",
+    "name": "Logisticsplus International Tb",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "LPCK.JK",
+    "code": "LPCK",
+    "name": "Lippo Cikarang Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "LPGI.JK",
+    "code": "LPGI",
+    "name": "Lippo General Insurance Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LPIN.JK",
+    "code": "LPIN",
+    "name": "Multi Prima Sejahtera Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LPKR.JK",
+    "code": "LPKR",
+    "name": "Lippo Karawaci Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "LPLI.JK",
+    "code": "LPLI",
+    "name": "Star Pacific Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LPPF.JK",
+    "code": "LPPF",
+    "name": "MDS Retailing Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "LPPS.JK",
+    "code": "LPPS",
+    "name": "Lenox Pasifik Investama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LRNA.JK",
+    "code": "LRNA",
+    "name": "Eka Sari Lorena Transport Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LSIP.JK",
+    "code": "LSIP",
+    "name": "PP London Sumatra Indonesia Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "LTLS.JK",
+    "code": "LTLS",
+    "name": "Lautan Luas Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "LUCK.JK",
+    "code": "LUCK",
+    "name": "Sentral Mitra Informatika Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "LUCY.JK",
+    "code": "LUCY",
+    "name": "Lima Dua Lima Tiga Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "MAGP.JK",
+    "code": "MAGP",
+    "name": "Multi Agro Gemilang Plantation",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MAHA.JK",
+    "code": "MAHA",
+    "name": "Mandiri Herindo Adiperkasa Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MAIN.JK",
+    "code": "MAIN",
+    "name": "Malindo Feedmill Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MANG.JK",
+    "code": "MANG",
+    "name": "Manggung Polahraya Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "MAPA.JK",
+    "code": "MAPA",
+    "name": "Map Aktif Adiperkasa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MAPB.JK",
+    "code": "MAPB",
+    "name": "MAP Boga Adiperkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MAPI.JK",
+    "code": "MAPI",
+    "name": "Mitra Adiperkasa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MARI.JK",
+    "code": "MARI",
+    "name": "Mahaka Radio Integra Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "MARK.JK",
+    "code": "MARK",
+    "name": "Mark Dynamics Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MASB.JK",
+    "code": "MASB",
+    "name": "Bank Multiarta Sentosa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MAXI.JK",
+    "code": "MAXI",
+    "name": "Maxindo Karya Anugerah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MAYA.JK",
+    "code": "MAYA",
+    "name": "Bank Mayapada Internasional Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MBAP.JK",
+    "code": "MBAP",
+    "name": "Mitrabara Adiperdana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MBMA.JK",
+    "code": "MBMA",
+    "name": "Merdeka Battery Materials Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MBSS.JK",
+    "code": "MBSS",
+    "name": "Mitrabahtera Segara Sejati Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MBTO.JK",
+    "code": "MBTO",
+    "name": "Martina Berto Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MCAS.JK",
+    "code": "MCAS",
+    "name": "M Cash Integrasi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MCOL.JK",
+    "code": "MCOL",
+    "name": "Prima Andalan Mandiri Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MCOR.JK",
+    "code": "MCOR",
+    "name": "Bank China Construction Bank I",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MDIA.JK",
+    "code": "MDIA",
+    "name": "Intermedia Capital Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MDIY.JK",
+    "code": "MDIY",
+    "name": "Daya Intiguna Yasa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MDKA.JK",
+    "code": "MDKA",
+    "name": "Merdeka Copper Gold Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MDKI.JK",
+    "code": "MDKI",
+    "name": "Emdeki Utama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MDLA.JK",
+    "code": "MDLA",
+    "name": "Medela Potentia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MDLN.JK",
+    "code": "MDLN",
+    "name": "Modernland Realty Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MDRN.JK",
+    "code": "MDRN",
+    "name": "Modern Internasional Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "MEDC.JK",
+    "code": "MEDC",
+    "name": "Medco Energi Internasional Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MEDS.JK",
+    "code": "MEDS",
+    "name": "Hetzer Medical Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MEGA.JK",
+    "code": "MEGA",
+    "name": "Bank Mega Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MEJA.JK",
+    "code": "MEJA",
+    "name": "Harta Djaya Karya Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "MENN.JK",
+    "code": "MENN",
+    "name": "Menn Teknologi Indonesia Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "MERI.JK",
+    "code": "MERI",
+    "name": "Merry Riana Edukasi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MERK.JK",
+    "code": "MERK",
+    "name": "Merck Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "META.JK",
+    "code": "META",
+    "name": "Nusantara Infrastructure Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MFMI.JK",
+    "code": "MFMI",
+    "name": "Multifiling Mitra Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MGLV.JK",
+    "code": "MGLV",
+    "name": "NexAI Digital Infrastruktur Tb",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "MGNA.JK",
+    "code": "MGNA",
+    "name": "Magna Investama Mandiri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MGRO.JK",
+    "code": "MGRO",
+    "name": "Mahkota Group Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MHKI.JK",
+    "code": "MHKI",
+    "name": "Multi Hanna Kreasindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MICE.JK",
+    "code": "MICE",
+    "name": "Multi Indocitra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MIDI.JK",
+    "code": "MIDI",
+    "name": "Midi Utama Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MIKA.JK",
+    "code": "MIKA",
+    "name": "Mitra Keluarga Karyasehat Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MINA.JK",
+    "code": "MINA",
+    "name": "Sanurhasta Mitra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MINE.JK",
+    "code": "MINE",
+    "name": "Sinar Terang Mandiri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MIRA.JK",
+    "code": "MIRA",
+    "name": "Mitra International Resources",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MITI.JK",
+    "code": "MITI",
+    "name": "Mitra Investindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MKAP.JK",
+    "code": "MKAP",
+    "name": "Multikarya Asia Pasifik Raya T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MKNT.JK",
+    "code": "MKNT",
+    "name": "Remitra Global International T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MKPI.JK",
+    "code": "MKPI",
+    "name": "Metropolitan Kentjana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MKTR.JK",
+    "code": "MKTR",
+    "name": "Menthobi Karyatama Raya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MLBI.JK",
+    "code": "MLBI",
+    "name": "Multi Bintang Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MLIA.JK",
+    "code": "MLIA",
+    "name": "Mulia Industrindo Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MLPL.JK",
+    "code": "MLPL",
+    "name": "Multipolar Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MLPT.JK",
+    "code": "MLPT",
+    "name": "Multipolar Technology Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MMIX.JK",
+    "code": "MMIX",
+    "name": "Multi Medika Internasional Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MMLP.JK",
+    "code": "MMLP",
+    "name": "Mega Manunggal Property Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MNCN.JK",
+    "code": "MNCN",
+    "name": "Media Nusantara Citra Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MOLI.JK",
+    "code": "MOLI",
+    "name": "Madusari Murni Indah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MORA.JK",
+    "code": "MORA",
+    "name": "Ekamas Mora Republik Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MPIX.JK",
+    "code": "MPIX",
+    "name": "Mitra Pedagang Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MPMX.JK",
+    "code": "MPMX",
+    "name": "Mitra Pinasthika Mustika Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MPOW.JK",
+    "code": "MPOW",
+    "name": "Megapower Makmur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MPPA.JK",
+    "code": "MPPA",
+    "name": "Matahari Putra Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MPRO.JK",
+    "code": "MPRO",
+    "name": "Maha Properti Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MPXL.JK",
+    "code": "MPXL",
+    "name": "MPX Logistics International Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MRAT.JK",
+    "code": "MRAT",
+    "name": "Mustika Ratu Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MREI.JK",
+    "code": "MREI",
+    "name": "Maskapai Reasuransi Indonesia",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MSIE.JK",
+    "code": "MSIE",
+    "name": "Multisarana Intan Eduka Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "MSIN.JK",
+    "code": "MSIN",
+    "name": "MNC Digital Entertainment Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MSJA.JK",
+    "code": "MSJA",
+    "name": "Multi Spunindo Jaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MSKY.JK",
+    "code": "MSKY",
+    "name": "MNC Sky Vision Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MSTI.JK",
+    "code": "MSTI",
+    "name": "Mastersystem Infotama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MTDL.JK",
+    "code": "MTDL",
+    "name": "Metrodata Electronics Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MTEL.JK",
+    "code": "MTEL",
+    "name": "Dayamitra Telekomunikasi Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MTFN.JK",
+    "code": "MTFN",
+    "name": "Capitalinc Investment Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MTLA.JK",
+    "code": "MTLA",
+    "name": "Metropolitan Land Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MTMH.JK",
+    "code": "MTMH",
+    "name": "Murni Sadar Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MTPS.JK",
+    "code": "MTPS",
+    "name": "Meta Epsi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MTSM.JK",
+    "code": "MTSM",
+    "name": "Metro Realty Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MTWI.JK",
+    "code": "MTWI",
+    "name": "Malacca Trust Wuwungan Insuran",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MUTU.JK",
+    "code": "MUTU",
+    "name": "Mutuagung Lestari Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "MYOH.JK",
+    "code": "MYOH",
+    "name": "Samindo Resources Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MYOR.JK",
+    "code": "MYOR",
+    "name": "Mayora Indah Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "MYTX.JK",
+    "code": "MYTX",
+    "name": "Asia Pacific Investama Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "NAIK.JK",
+    "code": "NAIK",
+    "name": "Adiwarna Anugerah Abadi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NANO.JK",
+    "code": "NANO",
+    "name": "Nanotech Indonesia Global Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "NASA.JK",
+    "code": "NASA",
+    "name": "Andalan Perkasa Abadi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NASI.JK",
+    "code": "NASI",
+    "name": "Wahana Inti Makmur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NATO.JK",
+    "code": "NATO",
+    "name": "Olympus Strategic Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NAYZ.JK",
+    "code": "NAYZ",
+    "name": "Hassana Boga Sejahtera Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "NCKL.JK",
+    "code": "NCKL",
+    "name": "Trimegah Bangun Persada Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "NELY.JK",
+    "code": "NELY",
+    "name": "Pelayaran Nelly Dwi Putri Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NEST.JK",
+    "code": "NEST",
+    "name": "Esta Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NETV.JK",
+    "code": "NETV",
+    "name": "MDTV Media Technologies Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NFCX.JK",
+    "code": "NFCX",
+    "name": "NFC Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NICE.JK",
+    "code": "NICE",
+    "name": "Adhi Kartiko Pratama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NICK.JK",
+    "code": "NICK",
+    "name": "Charnic Capital Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NICL.JK",
+    "code": "NICL",
+    "name": "PAM Mineral Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "NIKL.JK",
+    "code": "NIKL",
+    "name": "Pelat Timah Nusantara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NINE.JK",
+    "code": "NINE",
+    "name": "Techno9 Indonesia Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "NIRO.JK",
+    "code": "NIRO",
+    "name": "City Retail Developments Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NISP.JK",
+    "code": "NISP",
+    "name": "Bank OCBC NISP Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "NOBU.JK",
+    "code": "NOBU",
+    "name": "Bank Nationalnobu Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "NPGF.JK",
+    "code": "NPGF",
+    "name": "Nusa Palapa Gemilang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NRCA.JK",
+    "code": "NRCA",
+    "name": "Nusa Raya Cipta Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "NSSS.JK",
+    "code": "NSSS",
+    "name": "Nusantara Sawit Sejahtera Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NTBK.JK",
+    "code": "NTBK",
+    "name": "Nusatama Berkah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NUSA.JK",
+    "code": "NUSA",
+    "name": "Sinergi Megah Internusa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "NZIA.JK",
+    "code": "NZIA",
+    "name": "Nusantara Almazia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "OASA.JK",
+    "code": "OASA",
+    "name": "Maharaksa Biru Energi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "OBAT.JK",
+    "code": "OBAT",
+    "name": "Brigit Biofarmaka Teknologi Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "OBMD.JK",
+    "code": "OBMD",
+    "name": "OBM Drilchem Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "OCAP.JK",
+    "code": "OCAP",
+    "name": "Onix Capital Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "OILS.JK",
+    "code": "OILS",
+    "name": "Indo Oil Perkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "OKAS.JK",
+    "code": "OKAS",
+    "name": "Ancora Indonesia Resources Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "OLIV.JK",
+    "code": "OLIV",
+    "name": "Atlas Nexus Group Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "OMED.JK",
+    "code": "OMED",
+    "name": "Jayamas Medica Industri Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "OMRE.JK",
+    "code": "OMRE",
+    "name": "Indonesia Prima Property Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "OPMS.JK",
+    "code": "OPMS",
+    "name": "Optima Prima Metal Sinergi Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PACK.JK",
+    "code": "PACK",
+    "name": "Abadi Nusantara Hijau Investam",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "PADA.JK",
+    "code": "PADA",
+    "name": "Personel Alih Daya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PADI.JK",
+    "code": "PADI",
+    "name": "Minna Padi Investama Sekuritas",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PALM.JK",
+    "code": "PALM",
+    "name": "Provident Investasi Bersama Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PAMG.JK",
+    "code": "PAMG",
+    "name": "Bima Sakti Pertiwi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PANI.JK",
+    "code": "PANI",
+    "name": "Pantai Indah Kapuk Dua Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PANR.JK",
+    "code": "PANR",
+    "name": "Panorama Sentrawisata Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PANS.JK",
+    "code": "PANS",
+    "name": "Panin Sekuritas Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PART.JK",
+    "code": "PART",
+    "name": "Cipta Perdana Lancar Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PBID.JK",
+    "code": "PBID",
+    "name": "Panca Budi Idaman Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PBRX.JK",
+    "code": "PBRX",
+    "name": "Pan Brothers Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PBSA.JK",
+    "code": "PBSA",
+    "name": "Paramita Bangun Sarana Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PCAR.JK",
+    "code": "PCAR",
+    "name": "Prima Cakrawala Abadi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PDES.JK",
+    "code": "PDES",
+    "name": "Destinasi Tirta Nusantara Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PDPP.JK",
+    "code": "PDPP",
+    "name": "Primadaya Plastisindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PEGE.JK",
+    "code": "PEGE",
+    "name": "Panca Global Kapital Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PEHA.JK",
+    "code": "PEHA",
+    "name": "Phapros Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PEVE.JK",
+    "code": "PEVE",
+    "name": "Penta Valent Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PGAS.JK",
+    "code": "PGAS",
+    "name": "Perusahaan Gas Negara (Persero",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PGEO.JK",
+    "code": "PGEO",
+    "name": "Pertamina Geothermal Energy Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PGJO.JK",
+    "code": "PGJO",
+    "name": "Bahtera Bumi Raya Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "PGLI.JK",
+    "code": "PGLI",
+    "name": "Pembangunan Graha Lestari Inda",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PGUN.JK",
+    "code": "PGUN",
+    "name": "Pradiksi Gunatama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PICO.JK",
+    "code": "PICO",
+    "name": "Pelangi Indah Canindo Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PIPA.JK",
+    "code": "PIPA",
+    "name": "Oxala Energy International Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PJAA.JK",
+    "code": "PJAA",
+    "name": "Pembangunan Jaya Ancol Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PJHB.JK",
+    "code": "PJHB",
+    "name": "Pelayaran Jaya Hidup Baru Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PKPK.JK",
+    "code": "PKPK",
+    "name": "Paragon Karya Perkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PLAN.JK",
+    "code": "PLAN",
+    "name": "Planet Properindo Jaya Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "PLIN.JK",
+    "code": "PLIN",
+    "name": "Plaza Indonesia Realty Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PMJS.JK",
+    "code": "PMJS",
+    "name": "Putra Mandiri Jembar Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PMMP.JK",
+    "code": "PMMP",
+    "name": "Panca Mitra Multiperdana Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "PMUI.JK",
+    "code": "PMUI",
+    "name": "Prima Multi Usaha Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PNBN.JK",
+    "code": "PNBN",
+    "name": "Bank Pan Indonesia Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PNBS.JK",
+    "code": "PNBS",
+    "name": "Bank Panin Dubai Syariah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PNGO.JK",
+    "code": "PNGO",
+    "name": "AEP Pinago Plantations Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PNIN.JK",
+    "code": "PNIN",
+    "name": "Paninvest Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PNLF.JK",
+    "code": "PNLF",
+    "name": "Panin Financial Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PNSE.JK",
+    "code": "PNSE",
+    "name": "Pudjiadi & Sons Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POLA.JK",
+    "code": "POLA",
+    "name": "Pool Advista Finance Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POLI.JK",
+    "code": "POLI",
+    "name": "Pollux Hotels Group Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POLL.JK",
+    "code": "POLL",
+    "name": "Pollux Properties Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POLU.JK",
+    "code": "POLU",
+    "name": "Golden Flower Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POLY.JK",
+    "code": "POLY",
+    "name": "Asia Pacific Fibers Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POOL.JK",
+    "code": "POOL",
+    "name": "Pool Advista Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PORT.JK",
+    "code": "PORT",
+    "name": "Nusantara Pelabuhan Handal Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POSA.JK",
+    "code": "POSA",
+    "name": "Bliss Properti Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "POWR.JK",
+    "code": "POWR",
+    "name": "Cikarang Listrindo Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PPGL.JK",
+    "code": "PPGL",
+    "name": "Prima Globalindo Logistik Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "PPRE.JK",
+    "code": "PPRE",
+    "name": "PP Presisi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PPRI.JK",
+    "code": "PPRI",
+    "name": "Paperocks Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PPRO.JK",
+    "code": "PPRO",
+    "name": "PP Properti Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PRAY.JK",
+    "code": "PRAY",
+    "name": "Famon Awal Bros Sedaya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PRDA.JK",
+    "code": "PRDA",
+    "name": "Prodia Widyahusada Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PRDL.JK",
+    "code": "PRDL",
+    "name": "Prodia Diagnostic Line Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PRIM.JK",
+    "code": "PRIM",
+    "name": "Royal Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PSAB.JK",
+    "code": "PSAB",
+    "name": "J Resources Asia Pasifik Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PSAT.JK",
+    "code": "PSAT",
+    "name": "Pancaran Samudera Transport Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PSDN.JK",
+    "code": "PSDN",
+    "name": "Prasidha Aneka Niaga Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PSGO.JK",
+    "code": "PSGO",
+    "name": "Palma Serasih Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PSKT.JK",
+    "code": "PSKT",
+    "name": "Red Planet Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PSSI.JK",
+    "code": "PSSI",
+    "name": "IMC Pelita Logistik Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PTBA.JK",
+    "code": "PTBA",
+    "name": "Bukit Asam (Persero) Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PTDU.JK",
+    "code": "PTDU",
+    "name": "Djasa Ubersakti Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "PTIS.JK",
+    "code": "PTIS",
+    "name": "Indo Straits Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PTMP.JK",
+    "code": "PTMP",
+    "name": "Mitra Pack Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PTMR.JK",
+    "code": "PTMR",
+    "name": "Master Print Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PTPP.JK",
+    "code": "PTPP",
+    "name": "PP (Persero) Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PTPS.JK",
+    "code": "PTPS",
+    "name": "Pulau Subur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PTPW.JK",
+    "code": "PTPW",
+    "name": "Pratama Widya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PTRO.JK",
+    "code": "PTRO",
+    "name": "Petrosea Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PTSN.JK",
+    "code": "PTSN",
+    "name": "Sat Nusapersada Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PTSP.JK",
+    "code": "PTSP",
+    "name": "Pioneerindo Gourmet Internatio",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PUDP.JK",
+    "code": "PUDP",
+    "name": "Pudjiadi Prestige Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PURA.JK",
+    "code": "PURA",
+    "name": "Putra Rajawali Kencana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PURE.JK",
+    "code": "PURE",
+    "name": "Trinitan Metals and Minerals T",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "PURI.JK",
+    "code": "PURI",
+    "name": "Puri Global Sukses Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PWON.JK",
+    "code": "PWON",
+    "name": "Pakuwon Jati Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "PYFA.JK",
+    "code": "PYFA",
+    "name": "Pyridam Farma Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "PZZA.JK",
+    "code": "PZZA",
+    "name": "Sarimelati Kencana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RAAM.JK",
+    "code": "RAAM",
+    "name": "Tripar Multivision Plus Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RAFI.JK",
+    "code": "RAFI",
+    "name": "Sari Kreasi Boga Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RAJA.JK",
+    "code": "RAJA",
+    "name": "Rukun Raharja Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "RALS.JK",
+    "code": "RALS",
+    "name": "Ramayana Lestari Sentosa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "RANC.JK",
+    "code": "RANC",
+    "name": "Supra Boga Lestari Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RANS.JK",
+    "code": "RANS",
+    "name": "Rans Entertainmen Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RATU.JK",
+    "code": "RATU",
+    "name": "Raharja Energi Cepu Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "RBMS.JK",
+    "code": "RBMS",
+    "name": "Ristia Bintang Mahkotasejati T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RCCC.JK",
+    "code": "RCCC",
+    "name": "Utama Radar Cahaya Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "RDTX.JK",
+    "code": "RDTX",
+    "name": "Roda Vivatex Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "REAL.JK",
+    "code": "REAL",
+    "name": "Repower Asia Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RELF.JK",
+    "code": "RELF",
+    "name": "Graha Mitra Asia Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "RELI.JK",
+    "code": "RELI",
+    "name": "Reliance Sekuritas Indonesia T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RGAS.JK",
+    "code": "RGAS",
+    "name": "Kian Santang Muliatama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RICY.JK",
+    "code": "RICY",
+    "name": "Ricky Putra Globalindo Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RIGS.JK",
+    "code": "RIGS",
+    "name": "Rig Tenders Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RIMO.JK",
+    "code": "RIMO",
+    "name": "Rimo International Lestari Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RISE.JK",
+    "code": "RISE",
+    "name": "Jaya Sukses Makmur Sentosa Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "RLCO.JK",
+    "code": "RLCO",
+    "name": "Abadi Lestari Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RMKE.JK",
+    "code": "RMKE",
+    "name": "RMK Energy Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "RMKO.JK",
+    "code": "RMKO",
+    "name": "Royaltama Mulia Kontraktorindo",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ROCK.JK",
+    "code": "ROCK",
+    "name": "Rockfields Properti Indonesia",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RODA.JK",
+    "code": "RODA",
+    "name": "Pikko Land Development Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RONY.JK",
+    "code": "RONY",
+    "name": "Aracord Nusantara Group Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ROTI.JK",
+    "code": "ROTI",
+    "name": "Nippon Indosari Corpindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RSCH.JK",
+    "code": "RSCH",
+    "name": "Charlie Hospital Semarang Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RSGK.JK",
+    "code": "RSGK",
+    "name": "Kedoya Adyaraya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RUIS.JK",
+    "code": "RUIS",
+    "name": "Radiant Utama Interinsco Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "RUNS.JK",
+    "code": "RUNS",
+    "name": "Global Sukses Solusi Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "SAFE.JK",
+    "code": "SAFE",
+    "name": "Steady Safe Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SAGE.JK",
+    "code": "SAGE",
+    "name": "Saptausaha Gemilangindah Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SAME.JK",
+    "code": "SAME",
+    "name": "Sarana Meditama Metropolitan T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SAMF.JK",
+    "code": "SAMF",
+    "name": "Saraswanti Anugerah Makmur Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SAPX.JK",
+    "code": "SAPX",
+    "name": "Satria Antaran Prima Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SATU.JK",
+    "code": "SATU",
+    "name": "Kota Satu Properti Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SBMA.JK",
+    "code": "SBMA",
+    "name": "Surya Biru Murni Acetylene Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SCCO.JK",
+    "code": "SCCO",
+    "name": "Supreme Cable Manufacturing &",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SCMA.JK",
+    "code": "SCMA",
+    "name": "Surya Citra Media Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SCNP.JK",
+    "code": "SCNP",
+    "name": "Selaras Citra Nusantara Perkas",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SCPI.JK",
+    "code": "SCPI",
+    "name": "Organon Pharma Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SDMU.JK",
+    "code": "SDMU",
+    "name": "Sidomulyo Selaras Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SDPC.JK",
+    "code": "SDPC",
+    "name": "Millennium Pharmacon Internati",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SDRA.JK",
+    "code": "SDRA",
+    "name": "Bank Woori Saudara Indonesia 1",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SEMA.JK",
+    "code": "SEMA",
+    "name": "Semacom Integrated Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SFAN.JK",
+    "code": "SFAN",
+    "name": "Surya Fajar Capital Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SGER.JK",
+    "code": "SGER",
+    "name": "Sumber Global Energy Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SGRO.JK",
+    "code": "SGRO",
+    "name": "Prime Agri Resources Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SHID.JK",
+    "code": "SHID",
+    "name": "Hotel Sahid Jaya International",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SHIP.JK",
+    "code": "SHIP",
+    "name": "Sillo Maritime Perdana Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SICO.JK",
+    "code": "SICO",
+    "name": "Sigma Energy Compressindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SIDO.JK",
+    "code": "SIDO",
+    "name": "Industri Jamu dan Farmasi Sido",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SILO.JK",
+    "code": "SILO",
+    "name": "Siloam International Hospitals",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SIMA.JK",
+    "code": "SIMA",
+    "name": "Siwani Makmur Tbk",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "SIMP.JK",
+    "code": "SIMP",
+    "name": "Salim Ivomas Pratama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SINI.JK",
+    "code": "SINI",
+    "name": "Singaraja Putra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SIPD.JK",
+    "code": "SIPD",
+    "name": "Sreeya Sewu Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SKBM.JK",
+    "code": "SKBM",
+    "name": "Sekar Bumi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SKLT.JK",
+    "code": "SKLT",
+    "name": "Sekar Laut Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SKRN.JK",
+    "code": "SKRN",
+    "name": "Superkrane Mitra Utama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SLIS.JK",
+    "code": "SLIS",
+    "name": "Gaya Abadi Sempurna Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMAR.JK",
+    "code": "SMAR",
+    "name": "Sinar Mas Agro Resources and T",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SMBR.JK",
+    "code": "SMBR",
+    "name": "Semen Baturaja (Persero) Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMCB.JK",
+    "code": "SMCB",
+    "name": "Solusi Bangun Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMDM.JK",
+    "code": "SMDM",
+    "name": "Suryamas Dutamakmur Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMDR.JK",
+    "code": "SMDR",
+    "name": "Samudera Indonesia  Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SMGA.JK",
+    "code": "SMGA",
+    "name": "Sumber Mineral Global Abadi Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMGR.JK",
+    "code": "SMGR",
+    "name": "Semen Indonesia (Persero) Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SMIL.JK",
+    "code": "SMIL",
+    "name": "Sarana Mitra Luas Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMKL.JK",
+    "code": "SMKL",
+    "name": "Satyamitra Kemas Lestari Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMKM.JK",
+    "code": "SMKM",
+    "name": "Sumber Mas Konstruksi Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "SMLE.JK",
+    "code": "SMLE",
+    "name": "Sinergi Multi Lestarindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMMA.JK",
+    "code": "SMMA",
+    "name": "Sinarmas Multiartha Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMMT.JK",
+    "code": "SMMT",
+    "name": "Golden Eagle Energy Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMRA.JK",
+    "code": "SMRA",
+    "name": "Summarecon Agung Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SMRU.JK",
+    "code": "SMRU",
+    "name": "SMR Utama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SMSM.JK",
+    "code": "SMSM",
+    "name": "Selamat Sempurna Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SNLK.JK",
+    "code": "SNLK",
+    "name": "Sunter Lakeside Hotel Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SOCI.JK",
+    "code": "SOCI",
+    "name": "Soechi Lines Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SOFA.JK",
+    "code": "SOFA",
+    "name": "Solusi Environment Asia Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "SOHO.JK",
+    "code": "SOHO",
+    "name": "Soho Global Health Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SOLA.JK",
+    "code": "SOLA",
+    "name": "Xolare RCR Energy Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SONA.JK",
+    "code": "SONA",
+    "name": "Sona Topas Tourism Industry Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SOSS.JK",
+    "code": "SOSS",
+    "name": "ALSOK Indonesia Services Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SOTS.JK",
+    "code": "SOTS",
+    "name": "Satria Mega Kencana Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SOUL.JK",
+    "code": "SOUL",
+    "name": "Mitra Tirta Buwana Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "SPMA.JK",
+    "code": "SPMA",
+    "name": "Suparma Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SPRE.JK",
+    "code": "SPRE",
+    "name": "Soraya Berjaya Indonesia Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "SPTO.JK",
+    "code": "SPTO",
+    "name": "Surya Pertiwi Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SQMI.JK",
+    "code": "SQMI",
+    "name": "Wilton Makmur Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SRAJ.JK",
+    "code": "SRAJ",
+    "name": "Sejahteraraya Anugrahjaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SRSN.JK",
+    "code": "SRSN",
+    "name": "Indo Acidatama Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SRTG.JK",
+    "code": "SRTG",
+    "name": "Saratoga Investama Sedaya Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SSIA.JK",
+    "code": "SSIA",
+    "name": "Surya Semesta Internusa Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SSMS.JK",
+    "code": "SSMS",
+    "name": "Sawit Sumbermas Sarana Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SSTM.JK",
+    "code": "SSTM",
+    "name": "Sunson Textile Manufacture Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "STAA.JK",
+    "code": "STAA",
+    "name": "Sumber Tani Agung Resources Tb",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "STAR.JK",
+    "code": "STAR",
+    "name": "Calculus Global Ventures Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "STRK.JK",
+    "code": "STRK",
+    "name": "Lovina Beach Brewery Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "STTP.JK",
+    "code": "STTP",
+    "name": "Siantar Top Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SULI.JK",
+    "code": "SULI",
+    "name": "SLJ Global Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SUNI.JK",
+    "code": "SUNI",
+    "name": "Sunindo Pratama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "SUPA.JK",
+    "code": "SUPA",
+    "name": "Super Bank Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SUPR.JK",
+    "code": "SUPR",
+    "name": "Solusi Tunas Pratama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SURE.JK",
+    "code": "SURE",
+    "name": "Super Energy Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SURI.JK",
+    "code": "SURI",
+    "name": "Maja Agung Latexindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SWAT.JK",
+    "code": "SWAT",
+    "name": "Sriwahana Adityakarta Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "SWID.JK",
+    "code": "SWID",
+    "name": "Saraswanti Indoland Developmen",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TALF.JK",
+    "code": "TALF",
+    "name": "Tunas Alfin Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TAMA.JK",
+    "code": "TAMA",
+    "name": "Lancartama Sejati Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TAMU.JK",
+    "code": "TAMU",
+    "name": "Pelayaran Tamarin Samudra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TAPG.JK",
+    "code": "TAPG",
+    "name": "Triputra Agro Persada Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TARA.JK",
+    "code": "TARA",
+    "name": "Agung Semesta Sejahtera Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TAXI.JK",
+    "code": "TAXI",
+    "name": "Express Transindo Utama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TAYS.JK",
+    "code": "TAYS",
+    "name": "Jaya Swarasa Agung Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TBIG.JK",
+    "code": "TBIG",
+    "name": "Tower Bersama Infrastructure T",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TBLA.JK",
+    "code": "TBLA",
+    "name": "Tunas Baru Lampung Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TBMS.JK",
+    "code": "TBMS",
+    "name": "Tembaga Mulia Semanan Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TCID.JK",
+    "code": "TCID",
+    "name": "Mandom Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TCPI.JK",
+    "code": "TCPI",
+    "name": "Transcoal Pacific Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TEBE.JK",
+    "code": "TEBE",
+    "name": "Dana Brata Luhur Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TECH.JK",
+    "code": "TECH",
+    "name": "Indosterling Technomedia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TFAS.JK",
+    "code": "TFAS",
+    "name": "Telefast Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TFCO.JK",
+    "code": "TFCO",
+    "name": "Tifico Fiber Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TGKA.JK",
+    "code": "TGKA",
+    "name": "Tigaraksa Satria Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TGRA.JK",
+    "code": "TGRA",
+    "name": "Terregra Asia Energy Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TGUK.JK",
+    "code": "TGUK",
+    "name": "Platinum Wahab Nusantara Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TIFA.JK",
+    "code": "TIFA",
+    "name": "KDB Tifa Finance Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TINS.JK",
+    "code": "TINS",
+    "name": "TIMAH (Persero) Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TIRA.JK",
+    "code": "TIRA",
+    "name": "Tira Austenite Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TIRT.JK",
+    "code": "TIRT",
+    "name": "Tirta Mahakam Resources Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TKIM.JK",
+    "code": "TKIM",
+    "name": "Pabrik Kertas Tjiwi Kimia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TLDN.JK",
+    "code": "TLDN",
+    "name": "Teladan Prima Agro Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TLKM.JK",
+    "code": "TLKM",
+    "name": "Telkom Indonesia (Persero) Tbk",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TMAS.JK",
+    "code": "TMAS",
+    "name": "Temas Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TMPO.JK",
+    "code": "TMPO",
+    "name": "Tempo Intimedia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TNCA.JK",
+    "code": "TNCA",
+    "name": "Trimuda Nuansa Citra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TOBA.JK",
+    "code": "TOBA",
+    "name": "TBS Energi Utama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TOOL.JK",
+    "code": "TOOL",
+    "name": "Rohartindo Nusantara Luas Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TOPS.JK",
+    "code": "TOPS",
+    "name": "Totalindo Eka Persada Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "TOSK.JK",
+    "code": "TOSK",
+    "name": "Topindo Solusi Komunika Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TOTL.JK",
+    "code": "TOTL",
+    "name": "Total Bangun Persada Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TOTO.JK",
+    "code": "TOTO",
+    "name": "Surya Toto Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TOWR.JK",
+    "code": "TOWR",
+    "name": "Sarana Menara Nusantara Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TPIA.JK",
+    "code": "TPIA",
+    "name": "Chandra Asri Pacific Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TPMA.JK",
+    "code": "TPMA",
+    "name": "Trans Power Marine Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TRAM.JK",
+    "code": "TRAM",
+    "name": "Trada Alam Minera Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRGU.JK",
+    "code": "TRGU",
+    "name": "Cerestar Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRIM.JK",
+    "code": "TRIM",
+    "name": "Trimegah Sekuritas Indonesia T",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TRIN.JK",
+    "code": "TRIN",
+    "name": "Perintis Triniti Properti Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRIO.JK",
+    "code": "TRIO",
+    "name": "Trikomsel Oke Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRIS.JK",
+    "code": "TRIS",
+    "name": "Trisula International Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRJA.JK",
+    "code": "TRJA",
+    "name": "Transkon Jaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRON.JK",
+    "code": "TRON",
+    "name": "Teknologi Karya Digital Nusa T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRST.JK",
+    "code": "TRST",
+    "name": "Trias Sentosa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRUE.JK",
+    "code": "TRUE",
+    "name": "Triniti Dinamik Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRUK.JK",
+    "code": "TRUK",
+    "name": "Guna Timur Raya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TRUS.JK",
+    "code": "TRUS",
+    "name": "Trust Finance Indonesia Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "TSPC.JK",
+    "code": "TSPC",
+    "name": "Tempo Scan Pacific Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TUGU.JK",
+    "code": "TUGU",
+    "name": "Asuransi Tugu Pratama Indonesi",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "TYRE.JK",
+    "code": "TYRE",
+    "name": "King Tire Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "UANG.JK",
+    "code": "UANG",
+    "name": "Pakuan Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "UCID.JK",
+    "code": "UCID",
+    "name": "Uni-Charm Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "UDNG.JK",
+    "code": "UDNG",
+    "name": "Agro Bahari Nusantara Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "UFOE.JK",
+    "code": "UFOE",
+    "name": "Damai Sejahtera Abadi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ULTJ.JK",
+    "code": "ULTJ",
+    "name": "Ultrajaya Milk Industry & Trad",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "UNIC.JK",
+    "code": "UNIC",
+    "name": "Unggul Indah Cahaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "UNIQ.JK",
+    "code": "UNIQ",
+    "name": "Ulima Nitra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "UNSP.JK",
+    "code": "UNSP",
+    "name": "Bakrie Sumatera Plantations Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "UNTD.JK",
+    "code": "UNTD",
+    "name": "Terang Dunia Internusa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "UNTR.JK",
+    "code": "UNTR",
+    "name": "United Tractors Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "UNVR.JK",
+    "code": "UNVR",
+    "name": "Unilever Indonesia Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "URBN.JK",
+    "code": "URBN",
+    "name": "Urban Jakarta Propertindo Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "UVCR.JK",
+    "code": "UVCR",
+    "name": "Trimegah Karya Pratama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VAST.JK",
+    "code": "VAST",
+    "name": "Vastland Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VERN.JK",
+    "code": "VERN",
+    "name": "Verona Indah Pictures Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VICI.JK",
+    "code": "VICI",
+    "name": "Victoria Care Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VICO.JK",
+    "code": "VICO",
+    "name": "Victoria Investama Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "VINS.JK",
+    "code": "VINS",
+    "name": "Victoria Insurance Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VISI.JK",
+    "code": "VISI",
+    "name": "Satu Visi Putra Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VIVA.JK",
+    "code": "VIVA",
+    "name": "Visi Media Asia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VKTR.JK",
+    "code": "VKTR",
+    "name": "VKTR Teknologi Mobilitas Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VOKS.JK",
+    "code": "VOKS",
+    "name": "Voksel Electric Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VRNA.JK",
+    "code": "VRNA",
+    "name": "Mizuho Leasing Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "VTNY.JK",
+    "code": "VTNY",
+    "name": "Venteny Fortuna International",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WAPO.JK",
+    "code": "WAPO",
+    "name": "Wahana Pronatural Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WBSA.JK",
+    "code": "WBSA",
+    "name": "BSA Logistics Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WEGE.JK",
+    "code": "WEGE",
+    "name": "Wijaya Karya Bangunan Gedung T",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WEHA.JK",
+    "code": "WEHA",
+    "name": "WEHA Transportasi Indonesia Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WGSH.JK",
+    "code": "WGSH",
+    "name": "Wira Global Solusi Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "WICO.JK",
+    "code": "WICO",
+    "name": "Wicaksana Overseas Internation",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "WIDI.JK",
+    "code": "WIDI",
+    "name": "Widiant Jaya Krenindo Tbk.",
+    "sector": "Akselerasi"
+  },
+  {
+    "symbol": "WIFI.JK",
+    "code": "WIFI",
+    "name": "Solusi Sinergi Digital Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WIIM.JK",
+    "code": "WIIM",
+    "name": "Wismilak Inti Makmur Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "WIKA.JK",
+    "code": "WIKA",
+    "name": "Wijaya Karya (Persero) Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WINE.JK",
+    "code": "WINE",
+    "name": "Hatten Bali Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WINR.JK",
+    "code": "WINR",
+    "name": "Winner Nusantara Jaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WINS.JK",
+    "code": "WINS",
+    "name": "Wintermar Offshore Marine Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "WIRG.JK",
+    "code": "WIRG",
+    "name": "WIR ASIA Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WMPP.JK",
+    "code": "WMPP",
+    "name": "Widodo Makmur Perkasa Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WMUU.JK",
+    "code": "WMUU",
+    "name": "Widodo Makmur Unggas Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WOMF.JK",
+    "code": "WOMF",
+    "name": "Wahana Ottomitra Multiartha Tb",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WOOD.JK",
+    "code": "WOOD",
+    "name": "Integra Indocabinet Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "WOWS.JK",
+    "code": "WOWS",
+    "name": "Ginting Jaya Energi Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WSBP.JK",
+    "code": "WSBP",
+    "name": "Waskita Beton Precast Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WSKT.JK",
+    "code": "WSKT",
+    "name": "Waskita Karya (Persero) Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "WTON.JK",
+    "code": "WTON",
+    "name": "Wijaya Karya Beton Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "YELO.JK",
+    "code": "YELO",
+    "name": "Yelooo Integra Datanet Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "YOII.JK",
+    "code": "YOII",
+    "name": "Asuransi Digital Bersama Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "YPAS.JK",
+    "code": "YPAS",
+    "name": "Yanaprima Hastapersada Tbk",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "YULE.JK",
+    "code": "YULE",
+    "name": "Yulie Sekuritas Indonesia Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "YUPI.JK",
+    "code": "YUPI",
+    "name": "Yupi Indo Jelly Gum Tbk.",
+    "sector": "Utama"
+  },
+  {
+    "symbol": "ZATA.JK",
+    "code": "ZATA",
+    "name": "Bersama Zatta Jaya Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ZBRA.JK",
+    "code": "ZBRA",
+    "name": "Dosni Roha Indonesia Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "ZINC.JK",
+    "code": "ZINC",
+    "name": "Kapuas Prima Coal Tbk.",
+    "sector": "Pemantauan Khusus"
+  },
+  {
+    "symbol": "ZONE.JK",
+    "code": "ZONE",
+    "name": "Mega Perintis Tbk.",
+    "sector": "Pengembangan"
+  },
+  {
+    "symbol": "ZYRX.JK",
+    "code": "ZYRX",
+    "name": "Zyrexindo Mandiri Buana Tbk.",
+    "sector": "Pengembangan"
+  }
+]
